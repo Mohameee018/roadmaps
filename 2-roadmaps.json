@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "oracle-fusion-technical",
+    "title": "Oracle Fusion Technical Consultant",
+    "category": "DEVELOPMENT",
+    "level": "Beginner to Job-ready",
+    "duration": "9-12 months",
+    "description": "The technical side of Oracle Fusion Cloud ERP: SQL and PL/SQL, reports, data loading, integrations and extensions. Built around what Cairo postings actually ask for.",
+    "outcome": "A Fusion technical portfolio - SQL and PL/SQL work, two reports, an FBDI load and two working integrations - plus the vocabulary to interview for a junior Oracle Fusion technical consultant role.",
+    "stops": [
+      {
+        "title": "Programming fundamentals and Git",
+        "skill": "Write code before you touch an ERP",
+        "detail": "Variables, conditions, loops, functions, arrays, objects and debugging, in JavaScript so the same thinking carries into REST and Visual Builder later. Then Git and GitHub: commits, branches, pull requests, and a README that explains what a project does.",
+        "task": "Write two small programs from scratch - one that cleans a messy CSV and one that converts it to JSON - and put both on GitHub with real commit history.",
+        "portfolio": "Two GitHub repos, each with a README",
+        "requirement": "None, start here",
+        "resources": [
+          {
+            "label": "Elzero: Learn JavaScript in Arabic (full playlist)",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"
+          },
+          {
+            "label": "Elzero: Git and GitHub course (Arabic)",
+            "url": "https://elzero.org/courses/git-and-github"
+          }
+        ],
+        "duration": "3-4 weeks"
+      },
+      {
+        "title": "SQL and relational databases",
+        "skill": "The one skill every Oracle posting tests",
+        "detail": "SELECT, joins, GROUP BY, subqueries, window functions, indexes and reading an execution plan. Practise on Oracle Database Free or Oracle Live SQL, not on MySQL: the dialect and the optimiser are what interviewers probe.",
+        "task": "Model a small sales schema and write 25 queries against it, including three that need a window function and one you make faster with an index.",
+        "portfolio": "SQL workbook repo: schema, queries, results",
+        "requirement": "Milestone 1",
+        "resources": [
+          {
+            "label": "Omar El-Taher: SQL from zero to professional (Arabic, 3.5h)",
+            "url": "https://www.youtube.com/watch?v=tglqvWmH4AM"
+          }
+        ],
+        "duration": "4-6 weeks",
+        "certificate": {
+          "name": "Fusion Cloud Applications ERP Process Essentials",
+          "code": "1Z0-1160-1",
+          "provider": "Oracle",
+          "cost": "Free",
+          "note": "60 minutes, 25 questions, 65% to pass. Free, and the cheapest way into the Fusion domain: it covers the business processes (finance, procurement, projects) that every technical task sits on.",
+          "link": "https://mylearn.oracle.com/ou/exam-unproctored/oracle-fusion-cloud-applications-erp-foundations-associate-rel-1-1z0-1160-1/146907/240495",
+          "linkLabel": "Open this exam on Oracle MyLearn"
+        }
+      },
+      {
+        "title": "PL/SQL",
+        "skill": "Procedures, functions, cursors and triggers",
+        "detail": "Anonymous blocks, procedures, functions, packages, cursors, exception handling and triggers. This is the layer that Fusion extensions, data fixes and custom validations are written in.",
+        "task": "Build a package that validates and loads a CSV into three related tables with row-level error logging, plus a trigger that stamps audit columns.",
+        "portfolio": "PL/SQL package repo with a run script",
+        "requirement": "Milestone 2",
+        "resources": [
+          {
+            "label": "NIC IT ACADEMY: Oracle PL/SQL full course (11h)",
+            "url": "https://www.youtube.com/watch?v=9ic3KEH4Ah4"
+          }
+        ],
+        "duration": "4-6 weeks"
+      },
+      {
+        "title": "Oracle Cloud foundations",
+        "skill": "Know the platform Fusion runs on",
+        "detail": "OCI regions, compartments, IAM policies, compute, storage, networking basics and the Free Tier. Enough to explain where a Fusion pod lives, how SSO and networking reach it, and what an integration actually runs on.",
+        "task": "Open a Free Tier account, create a compartment and a policy, deploy one compute instance, and write a one-page architecture note.",
+        "portfolio": "One-page OCI architecture note",
+        "requirement": "None",
+        "duration": "2-3 weeks",
+        "certificate": {
+          "name": "OCI Foundations Associate",
+          "code": "1Z0-1085-26",
+          "provider": "Oracle",
+          "cost": "Free",
+          "note": "60 minutes, 40 questions, 65% to pass. Free, entry level, no technical background required.",
+          "link": "https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-foundations-associate-1z0-1085-26/163541/271368",
+          "linkLabel": "Open this exam on Oracle MyLearn"
+        },
+        "resources": [
+          {
+            "label": "Oracle Cloud Free Tier - the account this step needs",
+            "url": "https://www.oracle.com/cloud/free/"
+          }
+        ]
+      },
+      {
+        "title": "REST APIs, JSON and Postman",
+        "skill": "How everything talks to Fusion",
+        "detail": "HTTP verbs, status codes, auth headers, pagination and JSON payloads. Collections, variables and environments in Postman, then reading Fusion's own REST documentation and the erpIntegrations endpoint.",
+        "task": "Call five endpoints from Fusion's REST documentation, export the Postman collection, and write up one call that needed pagination and one that needed a request payload.",
+        "portfolio": "Exported Postman collection plus short notes",
+        "requirement": "None",
+        "resources": [
+          {
+            "label": "freeCodeCamp: Postman and API testing (2h)",
+            "url": "https://www.youtube.com/watch?v=VywxIQ2ZXw4"
+          }
+        ],
+        "duration": "2-3 weeks"
+      },
+      {
+        "title": "Fusion reports: BI Publisher and OTBI",
+        "skill": "The most common day-one task in a Fusion technical job",
+        "detail": "OTBI for subject-area analysis, dashboards and prompts; BI Publisher for data models, RTF and eText layouts, bursting and scheduled delivery. Learn which request belongs to which tool.",
+        "task": "Build one OTBI analysis with a dashboard prompt, and one BI Publisher report with an RTF layout and a scheduled delivery.",
+        "portfolio": "Two reports, screenshots, and the BI Publisher data model XML",
+        "requirement": "Milestone 2",
+        "resources": [
+          {
+            "label": "Tech Leads IT: BI Publisher (1.5h)",
+            "url": "https://www.youtube.com/watch?v=HLtCvbJFWas"
+          },
+          {
+            "label": "Fusion Gurukool: OTBI (2h20)",
+            "url": "https://www.youtube.com/watch?v=pNYJzatOCGQ"
+          }
+        ],
+        "duration": "4-6 weeks"
+      },
+      {
+        "title": "Data loading: FBDI and HDL",
+        "skill": "Getting data in and out without touching the UI",
+        "detail": "FBDI templates, the macro-enabled spreadsheet, UCM upload, the load interface and the import job, plus HDL for HCM. The real skill is reading a rejected row and knowing why.",
+        "task": "Load 200 suppliers through FBDI end to end, then write up the three most common rejections you hit and how you fixed each one.",
+        "portfolio": "FBDI load pack: templates, job logs, error write-up",
+        "requirement": "Milestones 2 and 3",
+        "resources": [
+          {
+            "label": "Tech Leads IT: FBDI and HDL (55 min)",
+            "url": "https://www.youtube.com/watch?v=YSkhCBH7ro8"
+          }
+        ],
+        "duration": "3-4 weeks"
+      },
+      {
+        "title": "Oracle Integration Cloud",
+        "skill": "Connect Fusion to everything else",
+        "detail": "Integrations, connections, app-driven and scheduled orchestration, mappings, lookups, fault handling and the OIC monitoring console. This is where the technical consultant title starts to mean something.",
+        "task": "Build two integrations: a scheduled one that pulls Fusion invoices and posts them to a REST endpoint, and an app-driven one that creates a Fusion record when an external event fires. Both with fault handling.",
+        "portfolio": "Two exported integration archives plus a design note",
+        "requirement": "Milestone 5",
+        "resources": [
+          {
+            "label": "Fox Oracle Apps: Oracle Integration Cloud (15 days)",
+            "url": "https://www.youtube.com/watch?v=lvQDvxcWPbc"
+          }
+        ],
+        "duration": "5-7 weeks",
+        "certificate": {
+          "name": "OCI Application Integration Professional",
+          "code": "1Z0-1042-26",
+          "provider": "Oracle",
+          "cost": "Paid exam",
+          "note": "90 minutes, 50 questions, 68% to pass. Paid, and not required for a first job - take it once you have built the two integrations above.",
+          "link": "https://mylearn.oracle.com/ou/exam/oracle-cloud-infrastructure-application-integration-professional-1z0-1042-26/163295/161760/271311",
+          "linkLabel": "Open this exam on Oracle MyLearn"
+        }
+      },
+      {
+        "title": "Visual Builder extensions",
+        "skill": "Custom UI inside Fusion without forking it",
+        "detail": "VBCS projects, REST-backed business objects, page design, and embedding an extension into a Fusion page with the App UI extension framework. Also when you should say no to customising.",
+        "task": "Build one VBCS app that reads and writes a Fusion business object, then embed it as an extension inside a Fusion page.",
+        "portfolio": "VBCS app plus a screenshot of it embedded in Fusion",
+        "requirement": "Milestone 5",
+        "resources": [
+          {
+            "label": "BEENUM: Visual Builder from scratch (3h)",
+            "url": "https://www.youtube.com/watch?v=cxfJ_v-9NvM"
+          },
+          {
+            "label": "Elzero: HTML in Arabic (only if you need it first)",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji"
+          },
+          {
+            "label": "Elzero: CSS in Arabic (only if you need it first)",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"
+          }
+        ],
+        "duration": "4-5 weeks"
+      },
+      {
+        "title": "What comes next",
+        "skill": "Stay current after the first job",
+        "detail": "Redwood UX in Fusion, AI agents and the Fusion AI Agent Studio, Autonomous Database, and where the Oracle ecosystem is heading. Follow Oracle's own release notes rather than course sites, which lag by a year.",
+        "task": "Write a one-page note on what you would learn next and why, based on Oracle's current release notes.",
+        "portfolio": "One-page direction note",
+        "requirement": "None",
+        "duration": "ongoing"
+      }
+    ],
+    "cover": "/covers/oracle-fusion-technical.svg"
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity",
+    "category": "SECURITY",
+    "level": "Beginner to Job-ready",
+    "duration": "10-14 months",
+    "description": "The defensive-first route from zero to a hireable junior: networks, Linux, security fundamentals, SOC work, web application security and real labs. Free resources only, no international card needed.",
+    "outcome": "A junior-ready security portfolio: 20 web security labs, 10 room write-ups, 5 machines, 15 triaged alerts, two scripts and one polished incident report - the evidence a SOC or analyst interview asks for.",
+    "cover": "/covers/cybersecurity.svg",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z\"/><path d=\"m8.5 12 2.5 2.5 4.5-4.5\"/></svg>",
+    "stops": [
+      {
+        "title": "How computers and networks actually work",
+        "skill": "The base every security interview starts from",
+        "detail": "Packets, IP addressing, DNS, HTTP, ports and the OSI model, then what an operating system really does with processes, files and permissions. You cannot spot what is wrong on a network you do not understand.",
+        "task": "Draw the path of one HTTPS request from your browser to a server, then capture that same traffic in Wireshark and label every hop.",
+        "portfolio": "A one-page network diagram plus a Wireshark capture write-up",
+        "requirement": "None, start here",
+        "resources": [
+          {
+            "label": "Cisco Networking Academy - Networking Basics (free, self-paced)",
+            "url": "https://www.netacad.com/courses/networking-basics"
+          },
+          {
+            "label": "Microsoft Security 101 - the vocabulary in one place (free)",
+            "url": "https://www.microsoft.com/en-us/security/business/security-101"
+          }
+        ],
+        "duration": "4-5 weeks"
+      },
+      {
+        "title": "Linux from the terminal up",
+        "skill": "Where the tools actually live",
+        "detail": "Files, permissions, users, processes, services, logs, pipes and package management in a Debian or Kali shell. Almost every security tool is Linux-first and most incident triage happens on a Linux box.",
+        "task": "Finish OverTheWire Bandit to level 20 and keep a notes file with the command that solved each level and why it worked.",
+        "portfolio": "Bandit write-up repo with one note per level",
+        "requirement": "Milestone 1",
+        "resources": [
+          {
+            "label": "OverTheWire: Bandit - 34 free levels, no card",
+            "url": "https://overthewire.org/wargames/bandit/"
+          },
+          {
+            "label": "Linux for Ethical Hackers - The Cyber Mentor (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=lZAoFs75_cs"
+          }
+        ],
+        "duration": "3-4 weeks"
+      },
+      {
+        "title": "Security fundamentals and the threat landscape",
+        "skill": "The vocabulary and the attacker's playbook",
+        "detail": "CIA triad, authentication, risk, malware families, phishing and social engineering, the stages of an attack, and the control that stops each one. Professor Messer's free Security+ course covers exactly the ground entry-level job ads name.",
+        "task": "Write a one-page threat model for a small company: five assets, three likely attacks, one control for each.",
+        "portfolio": "Threat model document",
+        "requirement": "Milestones 1-2",
+        "resources": [
+          {
+            "label": "Professor Messer - CompTIA Security+ SY0-701 full course (free)",
+            "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/"
+          },
+          {
+            "label": "Cisco Networking Academy - Introduction to Cybersecurity (free)",
+            "url": "https://www.netacad.com/courses/introduction-to-cybersecurity"
+          },
+          {
+            "label": "Google Cybersecurity Certificate - Coursera, audit free",
+            "url": "https://www.coursera.org/professional-certificates/google-cybersecurity"
+          }
+        ],
+        "duration": "4-6 weeks",
+        "certificate": {
+          "name": "CompTIA Security+",
+          "code": "SY0-701",
+          "provider": "CompTIA",
+          "cost": "Paid exam",
+          "note": "Optional, and not required for a first job. Take it once the fundamentals above feel solid: it is the single most requested certificate in SOC and analyst postings, and the one certificate worth paying for on this path.",
+          "link": "https://www.comptia.org/certifications/security",
+          "linkLabel": "Find this exam"
+        }
+      },
+      {
+        "title": "Blue team: how a SOC actually works",
+        "skill": "The job most juniors get first",
+        "detail": "Alert queues, triage, SIEM queries, log sources, MITRE ATT&CK, escalation paths and how to write an incident note a senior can act on. Defensive work is the shortest route from zero to a paid junior role.",
+        "task": "Work 15 free LetsDefend alerts and write a triage note for each: verdict, evidence, next step.",
+        "portfolio": "Alert triage notes plus one full incident report",
+        "requirement": "Milestone 3",
+        "resources": [
+          {
+            "label": "LetsDefend - free tier with real alert triage",
+            "url": "https://app.letsdefend.io/pricing"
+          },
+          {
+            "label": "TryHackMe - SOC Level 1 path (free rooms, no card)",
+            "url": "https://tryhackme.com/path/outline/soclevel1"
+          }
+        ],
+        "duration": "6-8 weeks"
+      },
+      {
+        "title": "Web application security",
+        "skill": "The attack surface you will meet most",
+        "detail": "The OWASP Top 10 by hand: injection, broken access control, XSS, SSRF and authentication flaws. PortSwigger's labs are free, need no card, and are the same labs interviewers have usually done themselves.",
+        "task": "Solve 20 PortSwigger apprentice labs and keep a short note per lab: payload, why it worked, how to fix it.",
+        "portfolio": "Write-ups for 20 labs",
+        "requirement": "Milestone 3",
+        "resources": [
+          {
+            "label": "PortSwigger Web Security Academy - free labs, no card",
+            "url": "https://portswigger.net/web-security"
+          },
+          {
+            "label": "OWASP Top 10 - the reference list",
+            "url": "https://owasp.org/Top10/"
+          }
+        ],
+        "duration": "5-6 weeks"
+      },
+      {
+        "title": "Hands-on labs: your first boxes",
+        "skill": "Practice that shows up in interviews",
+        "detail": "Enumerate, exploit and escalate on machines built to be broken. Start on the free rooms; no paid subscription is needed to build a portfolio that gets replies.",
+        "task": "Finish 10 beginner rooms on TryHackMe and 5 easy Hack The Box Starting Point machines, with a write-up each.",
+        "portfolio": "10 room write-ups and 5 machine write-ups",
+        "requirement": "Milestones 2 and 5",
+        "resources": [
+          {
+            "label": "TryHackMe - free rooms",
+            "url": "https://tryhackme.com/"
+          },
+          {
+            "label": "Hack The Box - free tier and Starting Point",
+            "url": "https://www.hackthebox.com/"
+          }
+        ],
+        "duration": "6-8 weeks",
+        "certificate": {
+          "name": "eJPT - Junior Penetration Tester",
+          "code": "eJPT",
+          "provider": "INE Security",
+          "cost": "Paid exam voucher",
+          "note": "Optional and practical. Only worth it if the labs above pulled you toward penetration testing rather than the SOC; it is a hands-on exam, not a multiple choice one.",
+          "link": "https://security.ine.com/certifications/ejpt-certification/",
+          "linkLabel": "Find this exam"
+        }
+      },
+      {
+        "title": "Scripting: Python and Bash for security work",
+        "skill": "Automate the boring half of the job",
+        "detail": "Read a log, parse it, call an API, loop over hosts. Scripting is what turns a one-off command into a tool you can show, and it is the skill that separates an analyst from someone who only clicks in a console.",
+        "task": "Write two scripts: one that parses an auth log and flags failed logins per IP, one that queries a public API and saves results to CSV.",
+        "portfolio": "Two small security scripts on GitHub",
+        "requirement": "Milestone 2",
+        "resources": [
+          {
+            "label": "Automate the Boring Stuff with Python - free online book, Al Sweigart",
+            "url": "https://automatetheboringstuff.com/"
+          }
+        ],
+        "duration": "4-5 weeks"
+      },
+      {
+        "title": "Cloud and identity basics",
+        "skill": "Where new systems now live",
+        "detail": "Shared responsibility, IAM, MFA, conditional access and cloud logging. Microsoft's SC-900 material is free and maps directly to the vocabulary most enterprise SOCs use day to day.",
+        "task": "Complete the SC-900 learning paths on Microsoft Learn and write a one-page IAM checklist for a 50-person company.",
+        "portfolio": "IAM checklist",
+        "requirement": "Milestone 3",
+        "resources": [
+          {
+            "label": "Microsoft Learn - SC-900 learning paths (free)",
+            "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+          }
+        ],
+        "duration": "3-4 weeks",
+        "certificate": {
+          "name": "Microsoft Security, Compliance and Identity Fundamentals",
+          "code": "SC-900",
+          "provider": "Microsoft",
+          "cost": "Paid exam",
+          "note": "Optional, cheap, and the easiest credential to add while you study: one exam, mostly vocabulary, and it signals cloud awareness on a CV.",
+          "link": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+          "linkLabel": "Find this exam"
+        }
+      },
+      {
+        "title": "Pick your specialization",
+        "skill": "Blue team, red team, or governance",
+        "detail": "SOC analyst is the realistic first job and the one this path is built for. Penetration testing needs the same base plus deeper exploitation and report writing. GRC needs policy and audit skills. Choose after the labs, not before.",
+        "task": "Write a one-page decision: target role, three real job ads you would apply to, and the gap you still have for each.",
+        "portfolio": "Career decision note",
+        "requirement": "Milestones 4-6",
+        "duration": "1 week"
+      },
+      {
+        "title": "Home lab and portfolio",
+        "skill": "Evidence you can actually do the work",
+        "detail": "A small lab (VirtualBox or a free cloud tier), a public repo of your write-ups, and one polished incident report. Hiring managers in Cairo ask for exactly this, and almost no junior candidate has it.",
+        "task": "Publish a portfolio repo: your 5 best write-ups, 2 scripts, 1 incident report, and a README that explains each.",
+        "portfolio": "Public portfolio repo",
+        "requirement": "Milestones 4-8",
+        "duration": "2-3 weeks"
+      },
+      {
+        "title": "Apply and keep current",
+        "skill": "Stay employable after the first job",
+        "detail": "CV, LinkedIn, interview practice, and the handful of sources worth following: vendor advisories, SANS diaries and Krebs. Security changes monthly; the habit matters more than any single course.",
+        "task": "Apply to 10 junior SOC or analyst postings and log every rejection reason you get.",
+        "portfolio": "Application log",
+        "requirement": "Milestones 9-10",
+        "duration": "ongoing"
+      }
+    ]
+  },
+  {
+    "id": "uiux",
+    "title": "UI/UX Designer",
+    "category": "DESIGN",
+    "level": "Beginner to Intermediate",
+    "duration": "4–6 months",
+    "description": "Understand users, shape ideas and design digital products with purpose.",
+    "outcome": "Two detailed product case studies and a clickable prototype.",
+    "stops": [
+      {
+        "title": "Design Thinking",
+        "skill": "Understand problems and users",
+        "detail": "Research, interviews, personas and journey mapping.",
+        "task": "Interview three potential users.",
+        "portfolio": "Research snapshot",
+        "duration": "2 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "IBM Enterprise Design Thinking - the framework and free SkillsBuild course",
+            "url": "https://www.ibm.com/design/thinking/"
+          },
+          {
+            "label": "Nielsen Norman Group - Design Thinking 101",
+            "url": "https://www.nngroup.com/articles/design-thinking/"
+          }
+        ]
+      },
+      {
+        "title": "Visual Design",
+        "skill": "Use layout, type and color",
+        "detail": "Hierarchy, spacing, typography, color systems and grids.",
+        "task": "Create a visual system and responsive screens.",
+        "portfolio": "Visual style guide",
+        "duration": "3 weeks",
+        "requirement": "Not required",
+        "resources": [
+          {
+            "label": "Material Design 3 - layout, type and colour guidelines (free)",
+            "url": "https://m3.material.io/"
+          },
+          {
+            "label": "Butterick's Practical Typography - free online book",
+            "url": "https://practicaltypography.com/"
+          }
+        ]
+      },
+      {
+        "title": "Figma & Components",
+        "skill": "Design reusable interface systems",
+        "detail": "Auto layout, components, variants and prototyping.",
+        "task": "Design a component library and clickable flow.",
+        "portfolio": "Figma prototype",
+        "duration": "3–4 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Figma for UI/UX Design - 6-hour course (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU"
+          },
+          {
+            "label": "Figma Best Practices - components, auto layout, variables",
+            "url": "https://www.figma.com/best-practices/"
+          }
+        ]
+      },
+      {
+        "title": "UX Case Study",
+        "skill": "Turn research into product decisions",
+        "detail": "Information architecture, wireframes, usability testing and iteration.",
+        "task": "Test a prototype with five users.",
+        "portfolio": "UX case study",
+        "duration": "4 weeks",
+        "requirement": "Not required",
+        "resources": [
+          {
+            "label": "Google UX Design Professional Certificate - Coursera, audit free",
+            "url": "https://www.coursera.org/professional-certificates/google-ux-design"
+          },
+          {
+            "label": "Nielsen Norman Group - UX case study articles",
+            "url": "https://www.nngroup.com/topic/case-studies/"
+          }
+        ]
+      },
+      {
+        "title": "Portfolio & Handoff",
+        "skill": "Present and hand off your work",
+        "detail": "Case-study storytelling, specs, developer handoff and interviews.",
+        "task": "Publish two complete case studies.",
+        "portfolio": "UI/UX portfolio",
+        "duration": "2–3 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Figma - Guide to developer handoff",
+            "url": "https://www.figma.com/best-practices/guide-to-developer-handoff/"
+          },
+          {
+            "label": "Nielsen Norman Group - UX articles on usability, process and careers",
+            "url": "https://www.nngroup.com/articles/"
+          }
+        ]
+      }
+    ],
+    "cover": "/covers/uiux.svg"
+  },
+  {
+    "id": "data",
+    "title": "Data Analyst",
+    "category": "DATA",
+    "level": "Beginner to Job-ready",
+    "duration": "5–7 months",
+    "description": "Turn raw data into clear answers, useful dashboards and confident decisions.",
+    "outcome": "SQL analysis, a cleaned dataset and an interactive dashboard.",
+    "stops": [
+      {
+        "title": "Analytical Thinking",
+        "skill": "Ask useful questions with data",
+        "detail": "Metrics, data types, structured problem solving and statistics.",
+        "task": "Write five questions a dataset could answer.",
+        "portfolio": "Analysis brief",
+        "duration": "2 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Google Data Analytics Professional Certificate - Coursera, audit free",
+            "url": "https://www.coursera.org/professional-certificates/google-data-analytics"
+          }
+        ]
+      },
+      {
+        "title": "Spreadsheets",
+        "skill": "Clean and explore tabular data",
+        "detail": "Formulas, lookup functions, pivot tables and data cleaning.",
+        "task": "Clean a messy dataset and summarize findings.",
+        "portfolio": "Spreadsheet analysis",
+        "duration": "3 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Microsoft Excel Tutorial for Beginners - full course, 2.5h (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=Vl0H-qTclOg"
+          }
+        ]
+      },
+      {
+        "title": "SQL",
+        "skill": "Query relational databases",
+        "detail": "SELECT, JOIN, GROUP BY, subqueries, CTEs and window functions.",
+        "task": "Answer business questions using a public dataset.",
+        "portfolio": "SQL project",
+        "duration": "4–5 weeks",
+        "requirement": "Not required",
+        "resources": [
+          {
+            "label": "SQL Tutorial - full database course, 4h, Mike Dane (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY"
+          }
+        ]
+      },
+      {
+        "title": "Python for Data",
+        "skill": "Explore data with Python",
+        "detail": "Python, pandas, NumPy and exploratory data analysis.",
+        "task": "Analyze and visualize a dataset.",
+        "portfolio": "Analysis notebook",
+        "duration": "5 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Data Analysis with Python - 4h, Santiago Basulto (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=r-uOLxNrNk8"
+          }
+        ]
+      },
+      {
+        "title": "Dashboards & Storytelling",
+        "skill": "Communicate insights clearly",
+        "detail": "Dashboard design, chart selection and storytelling.",
+        "task": "Build a dashboard and insight summary.",
+        "portfolio": "Published dashboard",
+        "duration": "4 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Design effective reports in Power BI - Microsoft Learn, free",
+            "url": "https://learn.microsoft.com/en-us/training/paths/visualize-data-power-bi/"
+          },
+          {
+            "label": "Data Analyst Bootcamp - Tableau, Power BI, Python, Excel (freeCodeCamp)",
+            "url": "https://www.youtube.com/watch?v=PSNXoAs2FtQ"
+          }
+        ]
+      }
+    ],
+    "cover": "/covers/data.svg"
+  },
+  {
+    "id": "elzero-front-end",
+    "title": "Front-End Development",
+    "category": "DEVELOPMENT",
+    "level": "15 courses",
+    "duration": "495 lessons",
+    "description": "Front-End Development Roadmap",
+    "outcome": "Elzero's own Front-End Development roadmap: 15 courses in his order, each step linking to his lessons on elzero.org.",
+    "cover": "/covers/elzero-front-end.svg",
+    "source": {
+      "name": "Elzero Academy",
+      "url": "https://elzero.org/roadmaps/front-end-development"
+    },
+    "statusLabel": "",
+    "stops": [
+      {
+        "title": "HTML",
+        "skill": "Hypertext Markup Language",
+        "badge": "Main Skill",
+        "stats": "37 Lessons 47 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: HTML course",
+            "url": "https://elzero.org/courses/html"
+          }
+        ]
+      },
+      {
+        "title": "CSS",
+        "skill": "Cascading Style Sheets",
+        "badge": "Main Skill",
+        "stats": "88 Lessons 99 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: CSS course",
+            "url": "https://elzero.org/courses/css"
+          }
+        ]
+      },
+      {
+        "title": "4 Practical Templates",
+        "skill": "4 Practical Templates With HTML And CSS",
+        "badge": "Practice",
+        "stats": "4 Applications",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: 4 Practical Templates course",
+            "url": "https://elzero.org/courses/practical-html-css-4-templates"
+          }
+        ]
+      },
+      {
+        "title": "JavaScript",
+        "skill": "Learn JavaScript, AJAX, JSON, DOM, BOM and API",
+        "badge": "Main Skill",
+        "stats": "188 Lessons 169 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: JavaScript course",
+            "url": "https://elzero.org/courses/javascript-bootcamp"
+          }
+        ]
+      },
+      {
+        "title": "Special JS Template",
+        "skill": "Build An Interactive Website With HTML, CSS And JavaScript",
+        "badge": "Practice",
+        "stats": "1 Application",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Special JS Template course",
+            "url": "https://elzero.org/courses/special-js-template"
+          }
+        ]
+      },
+      {
+        "title": "Front-End Tutorials",
+        "skill": "Practice Front-End Development With HTML CSS And JavaScript",
+        "badge": "Practice",
+        "stats": "35 Applications",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Front-End Tutorials course",
+            "url": "https://elzero.org/courses/front-end-tutorials"
+          }
+        ]
+      },
+      {
+        "title": "Command Line",
+        "skill": "Master Commands and Build Simple Bash Scripts",
+        "badge": "Extra Skill",
+        "stats": "27 Lessons 40 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Command Line course",
+            "url": "https://elzero.org/courses/command-line"
+          }
+        ]
+      },
+      {
+        "title": "Reactjs",
+        "skill": "Learn Reactjs And Build Interactive User Interfaces",
+        "badge": "Main Skill",
+        "stats": "56 Lessons 51 Assignments",
+        "status": "IN PROGRESS",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Reactjs course",
+            "url": "https://elzero.org/courses/reactjs"
+          }
+        ]
+      },
+      {
+        "title": "Jest",
+        "skill": "Learn Unit Testing With Jestjs",
+        "badge": "Extra Skill",
+        "stats": "20 Lessons 23 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Jest course",
+            "url": "https://elzero.org/courses/jest"
+          }
+        ]
+      },
+      {
+        "title": "TypeScript",
+        "skill": "Learn Typescript",
+        "badge": "Extra Skill",
+        "stats": "38 Lessons 36 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: TypeScript course",
+            "url": "https://elzero.org/courses/typescript"
+          }
+        ]
+      },
+      {
+        "title": "Git & GitHub",
+        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "badge": "Extra Skill",
+        "stats": "20 Lessons 19 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Git & GitHub course",
+            "url": "https://elzero.org/courses/git-and-github"
+          }
+        ]
+      },
+      {
+        "title": "Pugjs",
+        "skill": "Learn Pugjs And Build Reusable HTML Templates",
+        "badge": "Extra Skill",
+        "stats": "1 Lesson",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Pugjs course",
+            "url": "https://elzero.org/courses/pugjs"
+          }
+        ]
+      },
+      {
+        "title": "SASS",
+        "skill": "Syntactically Awesome Style Sheets",
+        "badge": "Extra Skill",
+        "stats": "19 Lessons 39 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: SASS course",
+            "url": "https://elzero.org/courses/sass"
+          }
+        ]
+      },
+      {
+        "title": "Sass Template",
+        "skill": "Practice Sass By Building A Complete Website",
+        "badge": "Practice",
+        "stats": "1 Application",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Sass Template course",
+            "url": "https://elzero.org/courses/sass-template"
+          }
+        ]
+      },
+      {
+        "title": "Gulpjs",
+        "skill": "Automate Repetitive Development Tasks With Gulpjs",
+        "badge": "Extra Skill",
+        "stats": "1 Lesson",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Gulpjs course",
+            "url": "https://elzero.org/courses/gulpjs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elzero-cpp",
+    "title": "Fundamentals of Programming With C++",
+    "category": "DEVELOPMENT",
+    "level": "4 courses",
+    "duration": "173 lessons",
+    "description": "Learn Fundamentals of Programming With C++",
+    "outcome": "Elzero's own Fundamentals of Programming With C++ roadmap: 4 courses in his order, each step linking to his lessons on elzero.org.",
+    "cover": "/covers/elzero-cpp.svg",
+    "source": {
+      "name": "Elzero Academy",
+      "url": "https://elzero.org/roadmaps/fundamentals-of-programming-with-cpp"
+    },
+    "statusLabel": "MORE COURSES COMING",
+    "stops": [
+      {
+        "title": "C++",
+        "skill": "Learn Fundamentals of Programming WIth C++",
+        "badge": "Main Skill",
+        "stats": "78 Lessons 114 Assignments",
+        "status": "IN PROGRESS",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: C++ course",
+            "url": "https://elzero.org/courses/cpp"
+          }
+        ]
+      },
+      {
+        "title": "Problems Solving [ Level 1 ] With C++",
+        "skill": "Practice Problem Solving With C++ On Codewars",
+        "badge": "Main Skill",
+        "stats": "35 Lessons",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Problems Solving [ Level 1 ] With C++ course",
+            "url": "https://elzero.org/courses/problems-solving-level-one"
+          }
+        ]
+      },
+      {
+        "title": "Problems Solving [ Level 2 ] With C++",
+        "skill": "Practice Problem Solving With C++ On Codewars",
+        "badge": "Main Skill",
+        "stats": "32 Lessons",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Problems Solving [ Level 2 ] With C++ course",
+            "url": "https://elzero.org/courses/problems-solving-level-two"
+          }
+        ]
+      },
+      {
+        "title": "Implement Functions [ Level 1 ] With C++",
+        "skill": "Build Common Functions From Scratch With C++",
+        "badge": "Main Skill",
+        "stats": "28 Lessons",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Implement Functions [ Level 1 ] With C++ course",
+            "url": "https://elzero.org/courses/implement-functions-lvl1-with-cpp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elzero-php",
+    "title": "PHP Back-End Development",
+    "category": "DEVELOPMENT",
+    "level": "5 courses",
+    "duration": "240 lessons",
+    "description": "PHP Back-End Development Roadmap",
+    "outcome": "Elzero's own PHP Back-End Development roadmap: 5 courses in his order, each step linking to his lessons on elzero.org.",
+    "cover": "/covers/elzero-php.svg",
+    "source": {
+      "name": "Elzero Academy",
+      "url": "https://elzero.org/roadmaps/php-back-end-development"
+    },
+    "statusLabel": "MORE COURSES COMING",
+    "stops": [
+      {
+        "title": "HTML",
+        "skill": "Hypertext Markup Language",
+        "badge": "Main Skill",
+        "stats": "37 Lessons 47 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: HTML course",
+            "url": "https://elzero.org/courses/html"
+          }
+        ]
+      },
+      {
+        "title": "PHP",
+        "skill": "Learn PHP Essential Training",
+        "badge": "Main Skill",
+        "stats": "105 Lessons 100 Assignments",
+        "status": "IN PROGRESS",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: PHP course",
+            "url": "https://elzero.org/courses/php"
+          }
+        ]
+      },
+      {
+        "title": "MySQL",
+        "skill": "Learn MySQL Essential Training",
+        "badge": "Main Skill",
+        "stats": "51 Lessons 51 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: MySQL course",
+            "url": "https://elzero.org/courses/mysql"
+          }
+        ]
+      },
+      {
+        "title": "Command Line",
+        "skill": "Master Commands and Build Simple Bash Scripts",
+        "badge": "Extra Skill",
+        "stats": "27 Lessons 40 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Command Line course",
+            "url": "https://elzero.org/courses/command-line"
+          }
+        ]
+      },
+      {
+        "title": "Git & GitHub",
+        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "badge": "Extra Skill",
+        "stats": "20 Lessons 19 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Git & GitHub course",
+            "url": "https://elzero.org/courses/git-and-github"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elzero-python",
+    "title": "Python Web Development",
+    "category": "DEVELOPMENT",
+    "level": "7 courses",
+    "duration": "563 lessons",
+    "description": "Python Web Development Roadmap",
+    "outcome": "Elzero's own Python Web Development roadmap: 7 courses in his order, each step linking to his lessons on elzero.org.",
+    "cover": "/covers/elzero-python.svg",
+    "source": {
+      "name": "Elzero Academy",
+      "url": "https://elzero.org/roadmaps/python-web-development"
+    },
+    "statusLabel": "MORE COURSES COMING",
+    "stops": [
+      {
+        "title": "Command Line",
+        "skill": "Master Commands and Build Simple Bash Scripts",
+        "badge": "Extra Skill",
+        "stats": "27 Lessons 40 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Command Line course",
+            "url": "https://elzero.org/courses/command-line"
+          }
+        ]
+      },
+      {
+        "title": "Python",
+        "skill": "Mastering Python",
+        "badge": "Main Skill",
+        "stats": "152 Lessons 150 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Python course",
+            "url": "https://elzero.org/courses/python"
+          }
+        ]
+      },
+      {
+        "title": "MySQL",
+        "skill": "Learn MySQL Essential Training",
+        "badge": "Main Skill",
+        "stats": "51 Lessons 51 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: MySQL course",
+            "url": "https://elzero.org/courses/mysql"
+          }
+        ]
+      },
+      {
+        "title": "HTML",
+        "skill": "Hypertext Markup Language",
+        "badge": "Main Skill",
+        "stats": "37 Lessons 47 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: HTML course",
+            "url": "https://elzero.org/courses/html"
+          }
+        ]
+      },
+      {
+        "title": "CSS",
+        "skill": "Cascading Style Sheets",
+        "badge": "Main Skill",
+        "stats": "88 Lessons 99 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: CSS course",
+            "url": "https://elzero.org/courses/css"
+          }
+        ]
+      },
+      {
+        "title": "JavaScript",
+        "skill": "Learn JavaScript, AJAX, JSON, DOM, BOM and API",
+        "badge": "Main Skill",
+        "stats": "188 Lessons 169 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: JavaScript course",
+            "url": "https://elzero.org/courses/javascript-bootcamp"
+          }
+        ]
+      },
+      {
+        "title": "Git & GitHub",
+        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "badge": "Extra Skill",
+        "stats": "20 Lessons 19 Assignments",
+        "detail": "",
+        "resources": [
+          {
+            "label": "Elzero: Git & GitHub course",
+            "url": "https://elzero.org/courses/git-and-github"
+          }
+        ]
+      }
+    ]
+  }
+]
