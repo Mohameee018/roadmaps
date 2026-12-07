@@ -1,0 +1,390 @@
+[
+  {
+    "id": "oracle-fusion-technical",
+    "title": "Oracle Fusion Technical Consultant",
+    "category": "DEVELOPMENT",
+    "level": "Beginner to Job-ready",
+    "duration": "9-12 months",
+    "description": "The technical side of Oracle Fusion Cloud ERP: SQL and PL/SQL, reports, data loading, integrations and extensions. Built around what Cairo postings actually ask for.",
+    "outcome": "A Fusion technical portfolio - SQL and PL/SQL work, two reports, an FBDI load and two working integrations - plus the vocabulary to interview for a junior Oracle Fusion technical consultant role.",
+    "stops": [
+      {
+        "title": "Programming fundamentals and Git",
+        "skill": "Write code before you touch an ERP",
+        "detail": "Variables, conditions, loops, functions, arrays, objects and debugging, in JavaScript so the same thinking carries into REST and Visual Builder later. Then Git and GitHub: commits, branches, pull requests, and a README that explains what a project does.",
+        "task": "Write two small programs from scratch - one that cleans a messy CSV and one that converts it to JSON - and put both on GitHub with real commit history.",
+        "portfolio": "Two GitHub repos, each with a README",
+        "requirement": "None, start here",
+        "resources": [
+          {
+            "label": "Elzero: Learn JavaScript in Arabic",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"
+          }
+        ],
+        "duration": "3-4 weeks"
+      },
+      {
+        "title": "SQL and relational databases",
+        "skill": "The one skill every Oracle posting tests",
+        "detail": "SELECT, joins, GROUP BY, subqueries, window functions, indexes and reading an execution plan. Practise on Oracle Database Free or Oracle Live SQL, not on MySQL: the dialect and the optimiser are what interviewers probe.",
+        "task": "Model a small sales schema and write 25 queries against it, including three that need a window function and one you make faster with an index.",
+        "portfolio": "SQL workbook repo: schema, queries, results",
+        "requirement": "Milestone 1",
+        "resources": [
+          {
+            "label": "SQL course",
+            "url": "https://www.youtube.com/watch?v=tglqvWmH4AM"
+          }
+        ],
+        "duration": "4-6 weeks",
+        "certificate": {
+          "name": "Fusion Cloud ERP Process Essentials",
+          "code": "1Z0-1160-1",
+          "provider": "Oracle",
+          "cost": "Free",
+          "note": "60 minutes, 25 questions, 65% to pass. Free, and the cheapest way into the Fusion domain: it covers the business processes (finance, procurement, projects) that every technical task sits on. Valid 24 months.",
+          "link": "https://www.oracle.com/education/certification/certification-exam-list/",
+          "linkLabel": "Find this exam on Oracle University"
+        }
+      },
+      {
+        "title": "PL/SQL",
+        "skill": "Procedures, functions, cursors and triggers",
+        "detail": "Anonymous blocks, procedures, functions, packages, cursors, exception handling and triggers. This is the layer that Fusion extensions, data fixes and custom validations are written in.",
+        "task": "Build a package that validates and loads a CSV into three related tables with row-level error logging, plus a trigger that stamps audit columns.",
+        "portfolio": "PL/SQL package repo with a run script",
+        "requirement": "Milestone 2",
+        "resources": [
+          {
+            "label": "PL/SQL course",
+            "url": "https://www.youtube.com/watch?v=9ic3KEH4Ah4"
+          }
+        ],
+        "duration": "4-6 weeks"
+      },
+      {
+        "title": "Oracle Cloud foundations",
+        "skill": "Know the platform Fusion runs on",
+        "detail": "OCI regions, compartments, IAM policies, compute, storage, networking basics and the Free Tier. Enough to explain where a Fusion pod lives, how SSO and networking reach it, and what an integration actually runs on.",
+        "task": "Open a Free Tier account, create a compartment and a policy, deploy one compute instance, and write a one-page architecture note.",
+        "portfolio": "One-page OCI architecture note",
+        "requirement": "None",
+        "duration": "2-3 weeks",
+        "certificate": {
+          "name": "OCI Foundations Associate",
+          "code": "1Z0-1085-26",
+          "provider": "Oracle",
+          "cost": "Free",
+          "note": "60 minutes, 40 questions, 65% to pass. Free, entry level, no technical background required. Valid 24 months.",
+          "link": "https://www.oracle.com/education/certification/certification-exam-list/",
+          "linkLabel": "Find this exam on Oracle University"
+        }
+      },
+      {
+        "title": "REST APIs, JSON and Postman",
+        "skill": "How everything talks to Fusion",
+        "detail": "HTTP verbs, status codes, auth headers, pagination and JSON payloads. Collections, variables and environments in Postman, then reading Fusion's own REST documentation and the erpIntegrations endpoint.",
+        "task": "Call five endpoints from Fusion's REST documentation, export the Postman collection, and write up one call that needed pagination and one that needed a request payload.",
+        "portfolio": "Exported Postman collection plus short notes",
+        "requirement": "None",
+        "resources": [
+          {
+            "label": "Postman and APIs course",
+            "url": "https://www.youtube.com/watch?v=VywxIQ2ZXw4"
+          }
+        ],
+        "duration": "2-3 weeks"
+      },
+      {
+        "title": "Fusion reports: BI Publisher and OTBI",
+        "skill": "The most common day-one task in a Fusion technical job",
+        "detail": "OTBI for subject-area analysis, dashboards and prompts; BI Publisher for data models, RTF and eText layouts, bursting and scheduled delivery. Learn which request belongs to which tool.",
+        "task": "Build one OTBI analysis with a dashboard prompt, and one BI Publisher report with an RTF layout and a scheduled delivery.",
+        "portfolio": "Two reports, screenshots, and the BI Publisher data model XML",
+        "requirement": "Milestone 2",
+        "resources": [
+          {
+            "label": "BI Publisher course",
+            "url": "https://www.youtube.com/watch?v=HLtCvbJFWas"
+          },
+          {
+            "label": "OTBI course",
+            "url": "https://www.youtube.com/watch?v=pNYJzatOCGQ"
+          }
+        ],
+        "duration": "4-6 weeks"
+      },
+      {
+        "title": "Data loading: FBDI and HDL",
+        "skill": "Getting data in and out without touching the UI",
+        "detail": "FBDI templates, the macro-enabled spreadsheet, UCM upload, the load interface and the import job, plus HDL for HCM. The real skill is reading a rejected row and knowing why.",
+        "task": "Load 200 suppliers through FBDI end to end, then write up the three most common rejections you hit and how you fixed each one.",
+        "portfolio": "FBDI load pack: templates, job logs, error write-up",
+        "requirement": "Milestones 2 and 3",
+        "resources": [
+          {
+            "label": "FBDI course",
+            "url": "https://www.youtube.com/watch?v=YSkhCBH7ro8"
+          }
+        ],
+        "duration": "3-4 weeks"
+      },
+      {
+        "title": "Oracle Integration Cloud",
+        "skill": "Connect Fusion to everything else",
+        "detail": "Integrations, connections, app-driven and scheduled orchestration, mappings, lookups, fault handling and the OIC monitoring console. This is where the technical consultant title starts to mean something.",
+        "task": "Build two integrations: a scheduled one that pulls Fusion invoices and posts them to a REST endpoint, and an app-driven one that creates a Fusion record when an external event fires. Both with fault handling.",
+        "portfolio": "Two exported integration archives plus a design note",
+        "requirement": "Milestone 5",
+        "resources": [
+          {
+            "label": "OIC course",
+            "url": "https://www.youtube.com/watch?v=lvQDvxcWPbc"
+          }
+        ],
+        "duration": "5-7 weeks",
+        "certificate": {
+          "name": "OCI Application Integration Professional",
+          "code": "1Z0-1042-26",
+          "provider": "Oracle",
+          "cost": "USD 245",
+          "note": "90 minutes, 50 questions, 68% to pass. Paid, and not required for a first job - take it once you have built the two integrations above. Valid 24 months.",
+          "link": "https://www.oracle.com/education/certification/certification-exam-list/",
+          "linkLabel": "Find this exam on Oracle University"
+        }
+      },
+      {
+        "title": "Visual Builder extensions",
+        "skill": "Custom UI inside Fusion without forking it",
+        "detail": "VBCS projects, REST-backed business objects, page design, and embedding an extension into a Fusion page with the App UI extension framework. Also when you should say no to customising.",
+        "task": "Build one VBCS app that reads and writes a Fusion business object, then embed it as an extension inside a Fusion page.",
+        "portfolio": "VBCS app plus a screenshot of it embedded in Fusion",
+        "requirement": "Milestone 5",
+        "resources": [
+          {
+            "label": "Visual Builder course",
+            "url": "https://www.youtube.com/watch?v=cxfJ_v-9NvM"
+          }
+        ],
+        "duration": "4-5 weeks"
+      },
+      {
+        "title": "What comes next",
+        "skill": "Stay current after the first job",
+        "detail": "Redwood UX in Fusion, AI agents and the Fusion AI Agent Studio, Autonomous Database, and where the Oracle ecosystem is heading. Follow Oracle's own release notes rather than course sites, which lag by a year.",
+        "task": "Write a one-page note on what you would learn next and why, based on Oracle's current release notes.",
+        "portfolio": "One-page direction note",
+        "requirement": "None",
+        "duration": "ongoing"
+      }
+    ]
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend Developer",
+    "category": "DEVELOPMENT",
+    "level": "Beginner to Job-ready",
+    "duration": "6–9 months",
+    "description": "Build accessible, responsive interfaces and turn ideas into real products.",
+    "outcome": "A portfolio of 3–4 deployed projects and the skills to apply for junior frontend roles.",
+    "stops": [
+      {
+        "title": "Web Foundations",
+        "skill": "Understand how the web works",
+        "detail": "Browser, websites, URLs, HTTP, HTML, CSS and JavaScript.",
+        "task": "Build a semantic profile page.",
+        "portfolio": "Personal profile page",
+        "duration": "2 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Elzero: Web Foundations",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji"
+          }
+        ]
+      },
+      {
+        "title": "HTML & CSS",
+        "skill": "Create responsive web layouts",
+        "detail": "Semantic HTML, forms, Flexbox, Grid, responsive design and accessibility.",
+        "task": "Recreate two responsive website sections.",
+        "portfolio": "Responsive landing page",
+        "duration": "4–5 weeks",
+        "requirement": "Not required",
+        "resources": [
+          {
+            "label": "Elzero: HTML & CSS",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"
+          }
+        ]
+      },
+      {
+        "title": "JavaScript",
+        "skill": "Build interactive experiences",
+        "detail": "Variables, functions, arrays, objects, DOM, events, async JavaScript and APIs.",
+        "task": "Build a task manager and a small API app.",
+        "portfolio": "Interactive JavaScript app",
+        "duration": "6–8 weeks",
+        "requirement": "Optional",
+        "resources": [
+          {
+            "label": "Elzero: JavaScript",
+            "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv"
+          }
+        ]
+      },
+      {
+        "title": "Git & GitHub",
+        "skill": "Collaborate and track your work",
+        "detail": "Commits, branches, pull requests and clear README files.",
+        "task": "Publish projects with documentation.",
+        "portfolio": "GitHub profile",
+        "playlist": "https://www.youtube.com/results?search_query=git+github+course",
+        "duration": "1 week",
+        "requirement": "Not required"
+      },
+      {
+        "title": "React",
+        "skill": "Build component-based applications",
+        "detail": "Components, props, state, hooks, routing and API integration.",
+        "task": "Build a multi-page dashboard.",
+        "portfolio": "React application",
+        "playlist": "https://www.youtube.com/results?search_query=react+full+course",
+        "duration": "5–7 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "Production & Portfolio",
+        "skill": "Ship polished real-world projects",
+        "detail": "Performance, testing, deployment, accessibility and interview preparation.",
+        "task": "Deploy three strong projects with case studies.",
+        "portfolio": "Portfolio + live projects",
+        "playlist": "https://www.youtube.com/results?search_query=frontend+portfolio+career+guide",
+        "duration": "3–4 weeks",
+        "requirement": "Optional"
+      }
+    ]
+  },
+  {
+    "id": "uiux",
+    "title": "UI/UX Designer",
+    "category": "DESIGN",
+    "level": "Beginner to Intermediate",
+    "duration": "4–6 months",
+    "description": "Understand users, shape ideas and design digital products with purpose.",
+    "outcome": "Two detailed product case studies and a clickable prototype.",
+    "stops": [
+      {
+        "title": "Design Thinking",
+        "skill": "Understand problems and users",
+        "detail": "Research, interviews, personas and journey mapping.",
+        "task": "Interview three potential users.",
+        "portfolio": "Research snapshot",
+        "playlist": "https://www.youtube.com/results?search_query=design+thinking+ux+course",
+        "duration": "2 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "Visual Design",
+        "skill": "Use layout, type and color",
+        "detail": "Hierarchy, spacing, typography, color systems and grids.",
+        "task": "Create a visual system and responsive screens.",
+        "portfolio": "Visual style guide",
+        "playlist": "https://www.youtube.com/results?search_query=visual+design+fundamentals",
+        "duration": "3 weeks",
+        "requirement": "Not required"
+      },
+      {
+        "title": "Figma & Components",
+        "skill": "Design reusable interface systems",
+        "detail": "Auto layout, components, variants and prototyping.",
+        "task": "Design a component library and clickable flow.",
+        "portfolio": "Figma prototype",
+        "playlist": "https://www.youtube.com/results?search_query=figma+complete+course",
+        "duration": "3–4 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "UX Case Study",
+        "skill": "Turn research into product decisions",
+        "detail": "Information architecture, wireframes, usability testing and iteration.",
+        "task": "Test a prototype with five users.",
+        "portfolio": "UX case study",
+        "playlist": "https://www.youtube.com/results?search_query=ux+case+study+tutorial",
+        "duration": "4 weeks",
+        "requirement": "Not required"
+      },
+      {
+        "title": "Portfolio & Handoff",
+        "skill": "Present and hand off your work",
+        "detail": "Case-study storytelling, specs, developer handoff and interviews.",
+        "task": "Publish two complete case studies.",
+        "portfolio": "UI/UX portfolio",
+        "playlist": "https://www.youtube.com/results?search_query=ux+design+portfolio",
+        "duration": "2–3 weeks",
+        "requirement": "Optional"
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": "Data Analyst",
+    "category": "DATA",
+    "level": "Beginner to Job-ready",
+    "duration": "5–7 months",
+    "description": "Turn raw data into clear answers, useful dashboards and confident decisions.",
+    "outcome": "SQL analysis, a cleaned dataset and an interactive dashboard.",
+    "stops": [
+      {
+        "title": "Analytical Thinking",
+        "skill": "Ask useful questions with data",
+        "detail": "Metrics, data types, structured problem solving and statistics.",
+        "task": "Write five questions a dataset could answer.",
+        "portfolio": "Analysis brief",
+        "playlist": "https://www.youtube.com/results?search_query=data+analytics+for+beginners",
+        "duration": "2 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "Spreadsheets",
+        "skill": "Clean and explore tabular data",
+        "detail": "Formulas, lookup functions, pivot tables and data cleaning.",
+        "task": "Clean a messy dataset and summarize findings.",
+        "portfolio": "Spreadsheet analysis",
+        "playlist": "https://www.youtube.com/results?search_query=excel+data+analysis",
+        "duration": "3 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "SQL",
+        "skill": "Query relational databases",
+        "detail": "SELECT, JOIN, GROUP BY, subqueries, CTEs and window functions.",
+        "task": "Answer business questions using a public dataset.",
+        "portfolio": "SQL project",
+        "playlist": "https://www.youtube.com/results?search_query=sql+full+course",
+        "duration": "4–5 weeks",
+        "requirement": "Not required"
+      },
+      {
+        "title": "Python for Data",
+        "skill": "Explore data with Python",
+        "detail": "Python, pandas, NumPy and exploratory data analysis.",
+        "task": "Analyze and visualize a dataset.",
+        "portfolio": "Analysis notebook",
+        "playlist": "https://www.youtube.com/results?search_query=python+pandas+data+analysis",
+        "duration": "5 weeks",
+        "requirement": "Optional"
+      },
+      {
+        "title": "Dashboards & Storytelling",
+        "skill": "Communicate insights clearly",
+        "detail": "Dashboard design, chart selection and storytelling.",
+        "task": "Build a dashboard and insight summary.",
+        "portfolio": "Published dashboard",
+        "playlist": "https://www.youtube.com/results?search_query=power+bi+dashboard+course",
+        "duration": "4 weeks",
+        "requirement": "Optional"
+      }
+    ]
+  }
+]
