@@ -7,6 +7,14 @@
     {
       "source": "/roadmap/:slug",
       "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile/",
+      "destination": "/index.html"
     }
   ]
 }
