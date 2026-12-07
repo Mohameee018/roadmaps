@@ -1,0 +1,195 @@
+[
+  {
+    "id": "frontend",
+    "title": "Frontend Developer",
+    "category": "DEVELOPMENT",
+    "level": "Beginner to Job-ready",
+    "duration": "6–9 months",
+    "description": "Build accessible, responsive interfaces and turn ideas into real products.",
+    "outcome": "A portfolio of 3–4 deployed projects and the skills to apply for junior frontend roles.",
+    "stops": [
+      {
+        "title": "Web Foundations",
+        "skill": "Understand how the web works",
+        "detail": "Browser, websites, URLs, HTTP, HTML, CSS and JavaScript.",
+        "task": "Build a semantic profile page.",
+        "portfolio": "Personal profile page",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=web+development+for+beginners",
+        "duration": "2 weeks"
+      },
+      {
+        "title": "HTML & CSS",
+        "skill": "Create responsive web layouts",
+        "detail": "Semantic HTML, forms, Flexbox, Grid, responsive design and accessibility.",
+        "task": "Recreate two responsive website sections.",
+        "portfolio": "Responsive landing page",
+        "certificate": "Not required",
+        "playlist": "https://www.youtube.com/results?search_query=html+css+full+course",
+        "duration": "4–5 weeks"
+      },
+      {
+        "title": "JavaScript",
+        "skill": "Build interactive experiences",
+        "detail": "Variables, functions, arrays, objects, DOM, events, async JavaScript and APIs.",
+        "task": "Build a task manager and a small API app.",
+        "portfolio": "Interactive JavaScript app",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=javascript+full+course",
+        "duration": "6–8 weeks"
+      },
+      {
+        "title": "Git & GitHub",
+        "skill": "Collaborate and track your work",
+        "detail": "Commits, branches, pull requests and clear README files.",
+        "task": "Publish projects with documentation.",
+        "portfolio": "GitHub profile",
+        "certificate": "Not required",
+        "playlist": "https://www.youtube.com/results?search_query=git+github+course",
+        "duration": "1 week"
+      },
+      {
+        "title": "React",
+        "skill": "Build component-based applications",
+        "detail": "Components, props, state, hooks, routing and API integration.",
+        "task": "Build a multi-page dashboard.",
+        "portfolio": "React application",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=react+full+course",
+        "duration": "5–7 weeks"
+      },
+      {
+        "title": "Production & Portfolio",
+        "skill": "Ship polished real-world projects",
+        "detail": "Performance, testing, deployment, accessibility and interview preparation.",
+        "task": "Deploy three strong projects with case studies.",
+        "portfolio": "Portfolio + live projects",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=frontend+portfolio+career+guide",
+        "duration": "3–4 weeks"
+      }
+    ]
+  },
+  {
+    "id": "uiux",
+    "title": "UI/UX Designer",
+    "category": "DESIGN",
+    "level": "Beginner to Intermediate",
+    "duration": "4–6 months",
+    "description": "Understand users, shape ideas and design digital products with purpose.",
+    "outcome": "Two detailed product case studies and a clickable prototype.",
+    "stops": [
+      {
+        "title": "Design Thinking",
+        "skill": "Understand problems and users",
+        "detail": "Research, interviews, personas and journey mapping.",
+        "task": "Interview three potential users.",
+        "portfolio": "Research snapshot",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=design+thinking+ux+course",
+        "duration": "2 weeks"
+      },
+      {
+        "title": "Visual Design",
+        "skill": "Use layout, type and color",
+        "detail": "Hierarchy, spacing, typography, color systems and grids.",
+        "task": "Create a visual system and responsive screens.",
+        "portfolio": "Visual style guide",
+        "certificate": "Not required",
+        "playlist": "https://www.youtube.com/results?search_query=visual+design+fundamentals",
+        "duration": "3 weeks"
+      },
+      {
+        "title": "Figma & Components",
+        "skill": "Design reusable interface systems",
+        "detail": "Auto layout, components, variants and prototyping.",
+        "task": "Design a component library and clickable flow.",
+        "portfolio": "Figma prototype",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=figma+complete+course",
+        "duration": "3–4 weeks"
+      },
+      {
+        "title": "UX Case Study",
+        "skill": "Turn research into product decisions",
+        "detail": "Information architecture, wireframes, usability testing and iteration.",
+        "task": "Test a prototype with five users.",
+        "portfolio": "UX case study",
+        "certificate": "Not required",
+        "playlist": "https://www.youtube.com/results?search_query=ux+case+study+tutorial",
+        "duration": "4 weeks"
+      },
+      {
+        "title": "Portfolio & Handoff",
+        "skill": "Present and hand off your work",
+        "detail": "Case-study storytelling, specs, developer handoff and interviews.",
+        "task": "Publish two complete case studies.",
+        "portfolio": "UI/UX portfolio",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=ux+design+portfolio",
+        "duration": "2–3 weeks"
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": "Data Analyst",
+    "category": "DATA",
+    "level": "Beginner to Job-ready",
+    "duration": "5–7 months",
+    "description": "Turn raw data into clear answers, useful dashboards and confident decisions.",
+    "outcome": "SQL analysis, a cleaned dataset and an interactive dashboard.",
+    "stops": [
+      {
+        "title": "Analytical Thinking",
+        "skill": "Ask useful questions with data",
+        "detail": "Metrics, data types, structured problem solving and statistics.",
+        "task": "Write five questions a dataset could answer.",
+        "portfolio": "Analysis brief",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=data+analytics+for+beginners",
+        "duration": "2 weeks"
+      },
+      {
+        "title": "Spreadsheets",
+        "skill": "Clean and explore tabular data",
+        "detail": "Formulas, lookup functions, pivot tables and data cleaning.",
+        "task": "Clean a messy dataset and summarize findings.",
+        "portfolio": "Spreadsheet analysis",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=excel+data+analysis",
+        "duration": "3 weeks"
+      },
+      {
+        "title": "SQL",
+        "skill": "Query relational databases",
+        "detail": "SELECT, JOIN, GROUP BY, subqueries, CTEs and window functions.",
+        "task": "Answer business questions using a public dataset.",
+        "portfolio": "SQL project",
+        "certificate": "Not required",
+        "playlist": "https://www.youtube.com/results?search_query=sql+full+course",
+        "duration": "4–5 weeks"
+      },
+      {
+        "title": "Python for Data",
+        "skill": "Explore data with Python",
+        "detail": "Python, pandas, NumPy and exploratory data analysis.",
+        "task": "Analyze and visualize a dataset.",
+        "portfolio": "Analysis notebook",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=python+pandas+data+analysis",
+        "duration": "5 weeks"
+      },
+      {
+        "title": "Dashboards & Storytelling",
+        "skill": "Communicate insights clearly",
+        "detail": "Dashboard design, chart selection and storytelling.",
+        "task": "Build a dashboard and insight summary.",
+        "portfolio": "Published dashboard",
+        "certificate": "Optional",
+        "playlist": "https://www.youtube.com/results?search_query=power+bi+dashboard+course",
+        "duration": "4 weeks"
+      }
+    ]
+  }
+]
