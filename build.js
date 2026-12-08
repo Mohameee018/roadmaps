@@ -7,6 +7,11 @@ const BASE = 'https://roadmaps-omega-woad.vercel.app';
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'public');
 
+let sharp = null;
+try { sharp = require('sharp'); } catch (e) { sharp = null; }
+
+async function build() {
+
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'roadmaps.json'), 'utf8'));
 const profile = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile.json'), 'utf8'));
 const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -116,8 +121,7 @@ for (const p of data) {
       { '@type': 'ListItem', position: 3, name: p.title, item: url }
     ]
   };
-  const png = path.join(ROOT, 'og', p.id + '.png');
-  const share = fs.existsSync(png) ? BASE + '/og/' + p.id + '.png' : BASE + p.cover;
+  const share = sharp ? BASE + '/og/' + p.id + '.png' : BASE + '/og.png';
   write(path.join('roadmap', p.id, 'index.html'), page({
     title, description: desc, canonical: url, ogImage: share, ogType: 'article',
     ld: [course, crumbs]
@@ -147,6 +151,20 @@ write('404.html', page({
   canonical: BASE + '/', ogImage: BASE + '/og.png', robots: 'noindex'
 }));
 
+// share cards: one 1200x630 PNG per path, drawn from its cover
+if (sharp) {
+  fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
+  for (const p of data) {
+    const svg = fs.readFileSync(path.join(ROOT, p.cover));
+    const card = await sharp(svg, { density: 144 })
+      .resize(1080, 486, { fit: 'contain', background: '#f2f2ee' }).png().toBuffer();
+    await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f2f2ee' } })
+      .composite([{ input: card, top: 72, left: 60 }])
+      .png({ compressionLevel: 9 }).toFile(path.join(OUT, 'og', p.id + '.png'));
+  }
+  console.log('share cards', data.length);
+}
+
 // sitemap + robots
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
@@ -156,3 +174,6 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + '/sitemap.xml\n');
 
 console.log('built', urls.length, 'urls;', data.length, 'roadmap pages');
+}
+
+build().catch(e => { console.error(e); process.exit(1); });
