@@ -1,0 +1,260 @@
+{
+  "intro": "A path gets you the skill. A profile gets you the interview. This page is the map: when to start, what to write, whose profiles to copy, which projects to finish, and how to apply.",
+  "when": [
+    {
+      "at": "AFTER MILESTONE 02",
+      "title": "Start early",
+      "body": "Two finished milestones is enough to write something true. Waiting until the end leaves you with nothing written and no practice at it."
+    },
+    {
+      "at": "AFTER EVERY MILESTONE",
+      "title": "Add one line each time",
+      "body": "One project, one line, one link. Five minutes at the end of a milestone. That is the whole habit."
+    },
+    {
+      "at": "BEFORE YOU APPLY",
+      "title": "Two projects, not ten",
+      "body": "A recruiter will ask about one project for ten minutes. Two you can explain beat ten you half-built."
+    }
+  ],
+  "parts": [
+    {
+      "h": "Headline",
+      "p": "Your role, your tools, your city. In that order, under 120 characters. This is the line people see in search results.",
+      "example": "Data Analyst | SQL, Power BI, Python | Cairo"
+    },
+    {
+      "h": "About, first three lines",
+      "p": "What you do, what you built, what you want. No adjectives. Put one number in it: screens designed, rows cleaned, bugs found.",
+      "example": "I build Power BI dashboards from messy operational data. Last project: 120,000 sales rows cleaned in Power Query, a star schema, four DAX measures. Looking for a junior analyst role in Cairo."
+    },
+    {
+      "h": "Projects, one block each",
+      "p": "Title with the problem in it, then what you did, then the result, then the link. No link means no proof."
+    },
+    {
+      "h": "Skills, only what you can defend",
+      "p": "List the tools you have used, not the ones you watched a video about. Anything on the list is fair game in the interview."
+    },
+    {
+      "h": "Activity",
+      "p": "One post per finished project: a screenshot, three lines on what it does, one line on what you learned. This is how people find you without you applying."
+    }
+  ],
+  "examplesNote": "Real public profiles of people working in these fields in Egypt, read in December 2026. Read them for the shape, not the words.",
+  "examples": [
+    {
+      "field": "UI/UX design",
+      "people": [
+        {
+          "name": "Magdy Saad",
+          "role": "Product Designer (UI/UX), Cairo",
+          "url": "https://linkedin.com/in/magdy-saad-80025236b",
+          "why": [
+            "The headline picks a niche instead of claiming everything: Arabic-first RTL products, plus the tools he works in.",
+            "The About opens with what he builds, then a 'What I've built' list with three named products and a real number - 130+ screens across three apps.",
+            "He links his portfolio and Behance inside the About, so the first click leads somewhere.",
+            "He had about a year of experience when this was written. The profile looks senior because the work is described specifically, not because the job titles are big."
+          ]
+        },
+        {
+          "name": "Osama Diab",
+          "role": "Senior UI/UX Designer, Cairo",
+          "url": "https://linkedin.com/in/osama-diab-ui-designer",
+          "why": [
+            "The headline stacks specialisms a hiring manager searches for: design systems, accessibility, government compliance standards.",
+            "The About puts one number up front - products used by 10M+ people - then lists 50+ products grouped by sector with names a local reader recognises.",
+            "Every claim is a category plus a named product, which is what makes it checkable rather than boastful."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "Data analysis",
+      "people": [
+        {
+          "name": "Abdelrhman Ahmed",
+          "role": "Data Analyst, Cairo",
+          "url": "https://linkedin.com/in/abdelrhman-ahmed-7230a9215",
+          "why": [
+            "Headline is two tools and a role: Excel, Power BI, data visualisation.",
+            "He lists his project as a job entry called 'Data Analyst - Portfolio Projects', which gives unfinished-work-no-employer a legitimate place on the profile.",
+            "Inside it, one project is described with numbers that prove he did it: 120k+ records, a star schema across 6+ tables, named DAX measures, slicers by region.",
+            "The About names the techniques (Power Query, DAX, star schema) rather than the adjectives."
+          ]
+        },
+        {
+          "name": "Sherif El-Shahawy",
+          "role": "Data Analyst and BI freelancer, Egypt",
+          "url": "https://linkedin.com/in/sherif-el-shahawy-data-analyst",
+          "why": [
+            "Headline lists the stack with separators and adds third-party proof: Upwork Top-Rated, plus the certificates by name.",
+            "The About is organised as core strengths, what he delivers, then selected highlights with counts - 50+ dashboards, sectors named.",
+            "He says what a client gets, not what he enjoys: dashboards that show root causes, workflows that cut manual work."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "Cybersecurity",
+      "people": [
+        {
+          "name": "Abdelrahman Bassiouni",
+          "role": "SOC Analyst, Alexandria",
+          "url": "https://linkedin.com/in/abdulrahmanbassiouni",
+          "why": [
+            "The headline is the actual job title, with the employer, so there is no guessing what he does.",
+            "The About names the tools a SOC actually runs: Wazuh, Security Onion, Log360, Splunk, Kaspersky EDR. That list is what a recruiter searches for.",
+            "He ends with what he is studying right now, which shows the profile is alive without claiming a skill he does not have."
+          ]
+        },
+        {
+          "name": "Hossam Elnems",
+          "role": "SOC Analyst at Orange, Cairo",
+          "url": "https://linkedin.com/in/hossam-elnems-902a5b227",
+          "why": [
+            "Headline is role plus the credential that backs it: SOC Analyst, cyber security analyst, master's in cyber security.",
+            "The About groups the work into the terms hiring managers use: blue teaming, SIEM, incident response, network security.",
+            "Each job entry carries a short description of the environment, so the progression from one SOC to the next is visible."
+          ]
+        }
+      ]
+    },
+    {
+      "field": "Oracle Fusion technical",
+      "people": [
+        {
+          "name": "Amany Shehab",
+          "role": "Oracle Fusion Technical Consultant, Cairo",
+          "url": "https://linkedin.com/in/amany-shehab-89244b425",
+          "why": [
+            "This is the role you are aiming at, at a junior level: about a year and a half in.",
+            "The role entry carries the detail the headline does not: the modules (HCM, SCM, Financials), the tools (BI Publisher and OTBI, OIC, SQL and PL/SQL), and the certification she holds.",
+            "Worth copying exactly: the modules and tools sit inside the job entry, which is where a technical recruiter reads."
+          ]
+        },
+        {
+          "name": "Tarek Ezzat",
+          "role": "Oracle Technical Senior Consultant, Cairo",
+          "url": "https://linkedin.com/in/tarek-ezzat-b8135585",
+          "why": [
+            "Headline is the role plus the three domains he works across: EBS, Fusion, OIC.",
+            "The About states what he delivers technically - integrations, FBDI, REST and SOAP - then one recent concrete example.",
+            "It ends with where he is heading, which reads as a plan rather than a list of wishes."
+          ]
+        }
+      ]
+    }
+  ],
+  "projectsNote": "These are the projects that make a profile believable in each field. They are the same work the paths end with, so you finish the path and the project lands in the profile.",
+  "projects": [
+    {
+      "field": "UI/UX design",
+      "items": [
+        "Two case studies, each with the problem, the research, the decisions and what changed after testing",
+        "One component library in Figma with variants and auto layout, published as a link",
+        "One prototype tested with five people, with the issues you found and fixed written down"
+      ]
+    },
+    {
+      "field": "Data analysis",
+      "items": [
+        "One SQL analysis of a real dataset, with the questions written before the queries",
+        "One dashboard with a five-line written story: what changed, why it matters, what to do next",
+        "One cleaning notebook where every decision has a note next to it",
+        "One dataset you can talk about for ten minutes without looking at notes"
+      ]
+    },
+    {
+      "field": "Cybersecurity",
+      "items": [
+        "Three write-ups of work you actually did: rooms, boxes or alerts you triaged",
+        "One home lab diagram: attacker VM, target VM, the network between them",
+        "One detection rule with a note on what it would catch and what it would miss",
+        "One script that does a real job, on GitHub with a README"
+      ]
+    },
+    {
+      "field": "Oracle Fusion technical",
+      "items": [
+        "Two reports you built: one BI Publisher from a query, one OTBI analysis on a dashboard",
+        "One FBDI load with the import results and the rejected rows you fixed",
+        "Two working OIC integrations, documented in five lines each",
+        "One Visual Builder page that reads and writes through a REST endpoint"
+      ]
+    },
+    {
+      "field": "Front-end development",
+      "items": [
+        "Three deployed projects, at least one in React, each with a live link",
+        "One repo with tests that run, and a README someone else could follow",
+        "One page built from your own components rather than copied markup"
+      ]
+    },
+    {
+      "field": "C++, PHP and Python paths",
+      "items": [
+        "One small tool per course that does something you actually needed",
+        "One problem-solving repo with your solutions and the pattern each one taught",
+        "One project that talks to a database, if the path includes MySQL"
+      ]
+    }
+  ],
+  "apply": {
+    "note": "Applying is a small loop you repeat, not one big push. In this order it takes about an hour a day.",
+    "steps": [
+      {
+        "n": "01",
+        "title": "Write the target list",
+        "body": "Twenty companies, not two hundred. One sheet: company, role, link, date, status.",
+        "items": [
+          "Wuzzuf for Egyptian companies hiring juniors",
+          "LinkedIn Jobs with the city set to Cairo and the filter to Entry level",
+          "Bayt for Gulf roles that hire from Egypt",
+          "The careers page of companies whose product you already use"
+        ]
+      },
+      {
+        "n": "02",
+        "title": "Find one person inside",
+        "body": "A recruiter, a team lead, or a junior in the same role. A referral gets your CV read. The application form usually does not.",
+        "items": []
+      },
+      {
+        "n": "03",
+        "title": "Send the CV and three lines",
+        "body": "One page, PDF, named Firstname-Lastname-CV.pdf. The message is three lines: the role, one line of proof with a link, one line asking for a look.",
+        "items": []
+      },
+      {
+        "n": "04",
+        "title": "Apply the same day",
+        "body": "Fill the form after you send the message, not before. Then wait seven days before one follow-up. One follow-up, not five.",
+        "items": []
+      },
+      {
+        "n": "05",
+        "title": "Keep the loop moving",
+        "body": "Ten applications a week beats a hundred in one night. Log every one. When a rejection comes, ask once what would make the next one stronger.",
+        "items": []
+      }
+    ],
+    "after": {
+      "title": "After you press send",
+      "items": [
+        "Write the date and the person's name in the sheet.",
+        "Set a reminder for seven days, then send one short follow-up.",
+        "Start the next project while you wait. The waiting is part of the work.",
+        "If an interview comes, re-read your own project block the night before. The questions come from it.",
+        "If twenty applications bring nothing, change the headline and the project titles, not the volume."
+      ]
+    }
+  },
+  "checklist": [
+    "Two finished projects, each with a link.",
+    "A headline with your role, tools and city.",
+    "Three lines of About with one number in them.",
+    "Both projects on the profile, with the links.",
+    "Ten applications in one week, every one logged."
+  ]
+}
