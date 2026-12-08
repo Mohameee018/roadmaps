@@ -177,3 +177,4 @@ console.log('built', urls.length, 'urls;', data.length, 'roadmap pages');
 }
 
 build().catch(e => { console.error(e); process.exit(1); });
+// deploy note: share cards and page HTML are generated at build time on Vercel
