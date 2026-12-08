@@ -55,7 +55,7 @@ function detail(id){
   (r.source?'<div class="src-big">Roadmap by <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+' ↗</a> · steps and links as published by Elzero'+(r.statusLabel?' <span class="pill">'+esc(r.statusLabel)+'</span>':'')+'</div>':'')+
   progressPanel(r)+
   (r.cover?'<div class="detail-cover"'+cover(r.cover,r.title+' cover art')+'></div>':'')+
-  '<div class="map"><div class="map-road"></div><div class="stops">'+stops+'</div></div>'+cta+projCta+profCta+'</main>'+footer();
+  '<div class="map"><div class="map-road"></div><div class="stops">'+stops+'</div></div>'+cta+projCta+profCta+related(r)+'</main>'+footer();
   document.querySelectorAll("[data-stop]").forEach(function(b){b.onclick=function(){showStop(r,+b.dataset.stop)}});
   var cl=$("#claim");if(cl)cl.onclick=function(){openCert(r)};
   var ex=$("#pexport");if(ex)ex.onclick=function(){openProgressCode(r)};
