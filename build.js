@@ -1,0 +1,158 @@
+// build.js - generates the static site: one real HTML file per page with its own
+// title, description, canonical, Open Graph, Twitter card and JSON-LD in the served HTML.
+const fs = require('fs');
+const path = require('path');
+
+const BASE = 'https://roadmaps-omega-woad.vercel.app';
+const ROOT = __dirname;
+const OUT = path.join(ROOT, 'public');
+
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'roadmaps.json'), 'utf8'));
+const profile = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile.json'), 'utf8'));
+const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function jsonld(obj) {
+  return '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
+}
+function page(opts) {
+  const { title, description, canonical, ogImage, ogType, ld, robots } = opts;
+  let html = shell;
+  // drop the generic social tags from the shell so each page carries exactly one set
+  html = html.replace(/<meta property="og:[^>]*>\s*/g, '')
+             .replace(/<meta name="twitter:[^>]*>\s*/g, '')
+             .replace(/<link rel="canonical"[^>]*>\s*/g, '');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(title) + '</title>');
+  html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + esc(description) + '">');
+  const extra = [
+    '<link rel="canonical" href="' + canonical + '">',
+    robots ? '<meta name="robots" content="' + robots + '">' : '',
+    '<meta property="og:site_name" content="ROADMAP">',
+    '<meta property="og:type" content="' + (ogType || 'website') + '">',
+    '<meta property="og:title" content="' + esc(title) + '">',
+    '<meta property="og:description" content="' + esc(description) + '">',
+    '<meta property="og:url" content="' + canonical + '">',
+    '<meta property="og:image" content="' + ogImage + '">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="' + esc(title) + '">',
+    '<meta name="twitter:description" content="' + esc(description) + '">',
+    '<meta name="twitter:image" content="' + ogImage + '">',
+    (ld || []).map(jsonld).join('')
+  ].filter(Boolean).join('\n');
+  html = html.replace(/<\/head>/i, extra + '\n</head>');
+  return html;
+}
+function write(rel, html) {
+  const p = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+  return rel;
+}
+function copy(rel) {
+  const from = path.join(ROOT, rel);
+  const to = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+}
+
+// clean output
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+// static assets
+['app.js', 'styles.css', 'roadmaps.json', 'profile.json', 'og.png'].forEach(copy);
+for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
+if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
+
+const urls = [{ loc: BASE + '/', pri: '1.0', freq: 'weekly' }];
+
+// home
+const homeTitle = 'ROADMAP - free learning paths for computer science careers in Egypt';
+const homeDesc = 'Nineteen free learning paths: backend, mobile, DevOps, cloud, AI, data, security, design, QA, networking, embedded, games and SAP. Real resources, milestone tasks, and the projects that make a portfolio.';
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'ROADMAP', url: BASE,
+  logo: BASE + '/og.png', description: homeDesc, areaServed: 'EG'
+};
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Learning paths',
+  numberOfItems: data.length,
+  itemListElement: data.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, name: p.title, url: BASE + '/roadmap/' + p.id
+  }))
+};
+write('index.html', page({
+  title: homeTitle, description: homeDesc, canonical: BASE + '/', ogImage: BASE + '/og.png',
+  ld: [org, itemList]
+}));
+
+// one real file per roadmap
+for (const p of data) {
+  const url = BASE + '/roadmap/' + p.id;
+  const title = p.title + ' - free roadmap, milestones and projects | ROADMAP';
+  const desc = (p.description + ' ' + p.stops.length + ' milestones, free resources only, and ' +
+    (p.projects ? p.projects.length : 0) + ' portfolio projects. Built for students in Egypt.').slice(0, 300);
+  const course = {
+    '@context': 'https://schema.org', '@type': 'Course',
+    name: p.title, description: p.description, url: url,
+    provider: { '@type': 'Organization', name: 'ROADMAP', url: BASE },
+    educationalLevel: p.level,
+    teaches: p.stops.filter(s => s.skill).map(s => s.skill).slice(0, 12),
+    hasCourseInstance: {
+      '@type': 'CourseInstance', courseMode: 'online',
+      courseWorkload: p.duration, name: p.title + ' learning path'
+    },
+    isAccessibleForFree: true,
+    inLanguage: 'en'
+  };
+  const crumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Learning paths', item: BASE + '/#paths' },
+      { '@type': 'ListItem', position: 3, name: p.title, item: url }
+    ]
+  };
+  const png = path.join(ROOT, 'og', p.id + '.png');
+  const share = fs.existsSync(png) ? BASE + '/og/' + p.id + '.png' : BASE + p.cover;
+  write(path.join('roadmap', p.id, 'index.html'), page({
+    title, description: desc, canonical: url, ogImage: share, ogType: 'article',
+    ld: [course, crumbs]
+  }));
+  urls.push({ loc: url, pri: '0.9', freq: 'monthly' });
+}
+
+// profile page
+const profUrl = BASE + '/profile';
+write(path.join('profile', 'index.html'), page({
+  title: 'Build your profile and apply for your first job - ROADMAP',
+  description: 'The map from finished path to first job: what goes in a profile, eight real profiles from Egypt to copy the shape of, the projects to finish, and how to apply.',
+  canonical: profUrl, ogImage: BASE + '/og.png',
+  ld: [{
+    '@context': 'https://schema.org', '@type': 'HowTo',
+    name: 'Build a professional profile and apply for your first tech job',
+    description: profile.intro,
+    step: (profile.parts || []).map((x, i) => ({ '@type': 'HowToStep', position: i + 1, name: x.h, text: x.p }))
+  }]
+}));
+urls.push({ loc: profUrl, pri: '0.8', freq: 'monthly' });
+
+// 404
+write('404.html', page({
+  title: 'Page not found - ROADMAP',
+  description: 'That page does not exist. Start from the learning paths instead.',
+  canonical: BASE + '/', ogImage: BASE + '/og.png', robots: 'noindex'
+}));
+
+// sitemap + robots
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(u => '  <url><loc>' + u.loc + '</loc><lastmod>' + today + '</lastmod><changefreq>' + u.freq + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n') +
+  '\n</urlset>\n');
+fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + '/sitemap.xml\n');
+
+console.log('built', urls.length, 'urls;', data.length, 'roadmap pages');
