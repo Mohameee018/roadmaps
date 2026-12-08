@@ -143,3 +143,5 @@
 .apply-after b{display:block;font-size:13px;margin-bottom:8px}
 .apply-after ul{margin:0}
 @media(max-width:640px){.prof-cta{padding:16px}.pc-art svg{width:96px;height:70px}.apply-step{gap:12px;padding:14px}}
+
+.card-art{content-visibility:auto;contain-intrinsic-size:auto 145px}
