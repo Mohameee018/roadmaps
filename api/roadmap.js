@@ -173,7 +173,8 @@ module.exports = async function handler(req, res) {
       });
       const rec = r.ok ? r.body : null;
       if (!rec) { res.status(404).json({ error: 'not_found' }); return; }
-      res.setHeader('Cache-Control', 'public, max-age=60');
+      /* a deleted certificate must stop answering at once: no shared cache */
+      res.setHeader('Cache-Control', 'no-store');
       res.status(200).json({
         public_id: rec.public_id, jwt: rec.credential_jwt || null,
         digest: rec.credential_sha256 || null, issued_at: rec.issued_at,
@@ -188,7 +189,7 @@ module.exports = async function handler(req, res) {
         method: 'POST', body: JSON.stringify({ p_id: id })
       });
       const rec = r.ok ? r.body : null;
-      if (!rec) { res.status(200).json({ found: false }); return; }
+      if (!rec) { res.setHeader('Cache-Control', 'no-store'); res.status(200).json({ found: false }); return; }
       if (!rec.credential_jwt) {
         res.status(200).json({ found: true, signature: { present: false, valid: false, reason: 'no_credential' } });
         return;
