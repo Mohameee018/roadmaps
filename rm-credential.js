@@ -42,7 +42,16 @@
     fetch('/api/roadmap?op=credential&id=' + encodeURIComponent(publicId))
       .then(function (r) { return r.json(); })
       .then(function (d) {
+        /* the endpoint returns the signed JWT; the payload is inside it */
         var vc = (d && (d.credential || d.payload)) || {};
+        if (!vc.credentialSubject && d && d.jwt) {
+          try {
+            var b = String(d.jwt).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            while (b.length % 4) b += '=';
+            var dec = decodeURIComponent(escape(atob(b)));
+            vc = JSON.parse(dec).vc || {};
+          } catch (e) { vc = {}; }
+        }
         var list = (vc.credentialSubject && vc.credentialSubject.evidence) || vc.evidence || [];
         if (!Array.isArray(list) || !list.length) return;
         var host = document.getElementById('ev-list');
