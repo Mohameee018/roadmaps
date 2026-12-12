@@ -81,7 +81,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
+['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js',
+ 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
 
@@ -201,6 +202,24 @@ write(path.join('profile', 'index.html'), page({
   }]
 }));
 urls.push({ loc: profUrl, pri: '0.8', freq: 'monthly' });
+
+// account, certificate sheet and verification: real files, filled in by app.js.
+// These are per-visitor pages, so they are kept out of the index and the sitemap.
+write(path.join('account', 'index.html'), page({
+  title: 'Your account - ROADMAP',
+  description: 'Sign in to keep your milestones on every device and to claim the certificate you earned.',
+  canonical: BASE + '/account', ogImage: BASE + '/og.png', robots: 'noindex, follow'
+}));
+write(path.join('verify', 'index.html'), page({
+  title: 'Verify a ROADMAP certificate',
+  description: 'Check that a ROADMAP completion certificate is real, and who it belongs to.',
+  canonical: BASE + '/verify', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
+}));
+write(path.join('certificate', 'index.html'), page({
+  title: 'Your ROADMAP certificate',
+  description: 'Your ROADMAP completion certificate, ready to download as a PDF.',
+  canonical: BASE + '/certificate', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
+}));
 
 // 404
 write('404.html', page({
