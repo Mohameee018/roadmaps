@@ -145,3 +145,20 @@
 @media(max-width:640px){.prof-cta{padding:16px}.pc-art svg{width:96px;height:70px}.apply-step{gap:12px;padding:14px}}
 
 .card-art{content-visibility:auto;contain-intrinsic-size:auto 145px}
+
+/* ===== language button ===== */
+.langbtn{display:inline-flex;align-items:center;gap:6px;margin-inline-start:18px;padding:7px 14px;border:1.5px solid #17221c;border-radius:999px;font:600 13px/1 'DM Sans',system-ui,sans-serif;color:#17221c;text-decoration:none;transition:background .18s,color .18s}
+.langbtn:hover{background:#17221c;color:#f7f8f2}
+/* ===== Arabic ===== */
+html[dir="rtl"] body{font-family:'IBM Plex Sans Arabic','DM Sans',system-ui,sans-serif}
+html[dir="rtl"] #app{text-align:right}
+html[dir="rtl"] .eyebrow{letter-spacing:.02em}
+html[dir="rtl"] .top nav{flex-direction:row-reverse}
+html[dir="rtl"] .arrow{display:inline-block;transform:scaleX(-1)}
+html[dir="rtl"] .stop-num,html[dir="rtl"] .pp-num,html[dir="rtl"] .as-n{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .cs-name{text-align:right}
+html[dir="rtl"] .task{flex-direction:row-reverse;text-align:right}
+html[dir="rtl"] .modal,html[dir="rtl"] .card,html[dir="rtl"] .prof-card,html[dir="rtl"] .prof-part{text-align:right}
+html[dir="rtl"] .facts{direction:rtl}
+html[dir="rtl"] .close{margin-inline-start:0;margin-inline-end:auto}
+.ar-note{background:#fff8e6;border-bottom:1px solid #e6d9b0;color:#6b5410;font:500 13px/1.6 'IBM Plex Sans Arabic','DM Sans',system-ui,sans-serif;padding:10px 18px;text-align:center}
