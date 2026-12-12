@@ -131,6 +131,16 @@
   .cert-doc .cd-road i{background:#08c99a!important;border:1px solid #04755a!important;box-shadow:none!important;width:12px!important;height:12px!important;top:-6px!important}
   .cert-doc .cd-qr{border:1px solid #9fb3a8!important;background:#fff!important}
   .cert-doc .cd-seal{background:#08c99a!important;color:#fff!important;box-shadow:none!important}
+  /* fill the sheet instead of leaving one dead band in the middle */
+  .cert-doc .cd-eyebrow{margin-top:24px!important}
+  .cert-doc .cd-line{margin-top:20px!important;font-size:12pt!important}
+  .cert-doc .cd-name{font-size:40pt!important;margin-top:8px!important}
+  .cert-doc .cd-rule{margin-top:14px!important;width:48%!important}
+  .cert-doc .cd-path{font-size:24pt!important;margin-top:16px!important}
+  .cert-doc .cd-road{margin:24px auto 16px!important}
+  .cert-doc .cd-projects{margin-top:18px!important;font-size:9.5pt!important;line-height:1.65!important}
+  .cert-doc .cd-body{margin-top:18px!important;margin-bottom:10px!important}
+  .cert-doc .cd-foot{margin-top:auto!important}
 }
 @media(max-width:760px){
   .cert-doc{padding:22px 20px;aspect-ratio:auto}
