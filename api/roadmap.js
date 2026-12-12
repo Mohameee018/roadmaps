@@ -71,18 +71,68 @@ async function userFromToken(token) {
 
 /* Completion is decided here, on the server, from the visitor's saved progress
    and the track data the site publishes - not from what the page claims. */
+const EV_FLOOR_MIN = 20, EV_NOTE_MIN = 200;
+
+function evGood(ev) {
+  if (!ev) return false;
+  if (ev.kind === 'link') return /^https?:\/\/\S+$/i.test(String(ev.url || '').trim());
+  if (ev.kind === 'note') return String(ev.text || '').trim().length >= EV_NOTE_MIN;
+  return false;
+}
+
+function floorOk(row) {
+  const t = row && row.opened ? Date.parse(row.opened) : 0;
+  if (!t) return false;
+  return Date.now() - t >= EV_FLOOR_MIN * 60000;
+}
+
+/* The server recomputes this itself; it never trusts a client claim. */
 function completion(track, progress) {
   const all = track.stops || [];
-  let done = 0, total = 0;
+  let done = 0, total = 0, missing = [];
   all.forEach((s, i) => {
     if (s.type === 'certificate') return;
     total++;
     const row = (progress || {})[i] || {};
     const tasks = Array.isArray(s.tasks) ? s.tasks : [];
-    const ok = tasks.length ? tasks.every((_, j) => row.t && row.t[j]) : !!row.skip;
-    if (ok) done++;
+    const tasksOk = tasks.length ? tasks.every((_, j) => row.t && row.t[j]) : false;
+    const ok = !row.skip && tasksOk && evGood(row.ev) && floorOk(row);
+    if (ok) done++; else missing.push(i);
   });
-  return { done, total, complete: total > 0 && done === total };
+  return { done, total, missing, complete: total > 0 && done === total };
+}
+
+/* Evidence a verifier can follow: the link, or the start of the written note. */
+function evidenceList(track, progress) {
+  const out = [];
+  (track.stops || []).forEach((s, i) => {
+    if (s.type === 'certificate') return;
+    const row = (progress || {})[i] || {};
+    if (!evGood(row.ev)) return;
+    if (row.ev.kind === 'link') {
+      out.push({ type: ['Evidence'], name: String(s.title || ('Milestone ' + (i + 1))), url: String(row.ev.url).trim(), milestone: i + 1 });
+    } else {
+      out.push({ type: ['Evidence'], name: String(s.title || ('Milestone ' + (i + 1))), description: String(row.ev.text).trim().slice(0, 600), milestone: i + 1 });
+    }
+  });
+  return out;
+}
+
+/* A link that answers 404 or 410 is not evidence. Anything else - a private
+   page, a login wall, a slow host - is not treated as a failure. */
+async function linkAlive(url) {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 7000);
+    let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal });
+    if (r.status === 405 || r.status === 501) {
+      r = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal });
+    }
+    clearTimeout(timer);
+    return !(r.status === 404 || r.status === 410);
+  } catch (e) {
+    return true;
+  }
 }
 
 async function trackById(id) {
@@ -112,7 +162,9 @@ function credentialFor(row, jti) {
         criteria: { narrative: 'All ' + row.milestones_total + ' milestones, every task in each one.' },
         alignment: [{ type: ['Alignment'], targetUrl: ISSUER + '/roadmap/' + row.path_id, targetName: row.track_title }]
       },
-      evidence: projects.map(p => ({ type: ['Evidence'], name: String(p) }))
+      evidence: Array.isArray(row.evidence) && row.evidence.length
+        ? row.evidence
+        : projects.map(p => ({ type: ['Evidence'], name: String(p) }))
     },
     credentialStatus: { id: ISSUER + '/verify/' + row.public_id, type: 'ROADMAPCertificateRecord' },
     disclaimer: 'Issued by ROADMAP for completing this site\'s learning path. Not an Oracle, CompTIA or Microsoft certification, and not an accreditation.'
@@ -231,7 +283,14 @@ module.exports = async function handler(req, res) {
       const prog = await rest('/rest/v1/progress?user_id=eq.' + user.id + '&select=data', token);
       const progress = prog.ok && Array.isArray(prog.body) && prog.body[0] ? prog.body[0].data : {};
       const el = completion(track, progress[pathId] || {});
-      if (!el.complete) { res.status(409).json({ error: 'not_complete', done: el.done, total: el.total }); return; }
+      if (!el.complete) { res.status(409).json({ error: 'not_complete', done: el.done, total: el.total, missing: el.missing }); return; }
+
+      const evidence = evidenceList(track, progress[pathId] || {});
+      const dead = [];
+      for (const ev of evidence) {
+        if (ev.url && !(await linkAlive(ev.url))) dead.push({ milestone: ev.milestone, url: ev.url });
+      }
+      if (dead.length) { res.status(409).json({ error: 'evidence_unreachable', dead }); return; }
 
       const publicId = newPublicId(pathId);
       const issuedAt = new Date().toISOString();
@@ -240,6 +299,7 @@ module.exports = async function handler(req, res) {
         track_title: track.title, track_title_alt: body.track_title_alt || '',
         milestones_done: el.done, milestones_total: el.total,
         projects: Array.isArray(track.projects) ? track.projects.slice(0, 12) : [],
+        evidence: evidence,
         lang: body.lang === 'ar' ? 'ar' : 'en', issued_at: issuedAt
       };
       const credential = credentialFor(row, publicId);

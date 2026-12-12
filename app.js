@@ -23,10 +23,42 @@ function pPath(id){var a=pAll();return a[id]||{}}
 function pStop(id,i){var p=pPath(id);return p[i]||{t:{},skip:false}}
 function setStop(id,i,val){var a=pAll();a[id]=a[id]||{};a[id][i]=val;pSave(a)}
 function tasksOf(s){return Array.isArray(s.tasks)?s.tasks:[]}
-function stopDone(id,i,s){var st=pStop(id,i),t=tasksOf(s),all=true;
-  for(var j=0;j<t.length;j++){if(!(st.t&&st.t[j])){all=false;break}}
-  if(t.length)return all;return !!st.skip}
-function pathCount(r){var d=0;r.stops.forEach(function(s,i){if(stopDone(r.id,i,s))d++});return {done:d,total:r.stops.length,pct:Math.round(d/r.stops.length*100)}}
+/* ---- what makes a milestone count -------------------------------------
+   Ticking tasks is free: you can read ahead as far as you like.
+   A milestone counts only when three things hold, and the UI says so:
+     1. every task in it is ticked
+     2. one piece of evidence exists: a link to the work, or a written note
+     3. at least EV_FLOOR_MIN minutes have passed since you first opened it
+   The floor exists because marking a milestone done two minutes after opening
+   it is not finishing work, it is clicking. */
+var EV_FLOOR_MIN = 20;
+var EV_NOTE_MIN = 200;
+
+function evGood(ev){
+  if(!ev) return false;
+  if(ev.kind === 'link') return /^https?:\/\/\S+$/i.test(String(ev.url || '').trim());
+  if(ev.kind === 'note') return String(ev.text || '').trim().length >= EV_NOTE_MIN;
+  return false;
+}
+function floorLeft(st){
+  var t = st && st.opened ? Date.parse(st.opened) : 0;
+  if(!t) return EV_FLOOR_MIN * 60000;
+  var left = t + EV_FLOOR_MIN * 60000 - Date.now();
+  return left > 0 ? left : 0;
+}
+function tasksAllDone(st, s){
+  var t = tasksOf(s);
+  if(!t.length) return false;
+  for(var j = 0; j < t.length; j++){ if(!(st.t && st.t[j])) return false; }
+  return true;
+}
+function milestoneProven(id, i, s){
+  var st = pStop(id, i);
+  if(!st || st.skip) return false;
+  return tasksAllDone(st, s) && evGood(st.ev) && floorLeft(st) === 0;
+}
+function stopDone(id,i,s){return milestoneProven(id,i,s)}
+function pathCount(r){var d=0,n=0;r.stops.forEach(function(s,i){if(s.type==='certificate')return;n++;if(stopDone(r.id,i,s))d++});return {done:d,total:n,pct:n?Math.round(d/n*100):0}}
 function toggleTask(id,i,j){var st=pStop(id,i);st.t=st.t||{};st.t[j]=!st.t[j];setStop(id,i,st)}
 
 function header(){return '<header class="top"><a class="brand" href="/">ROADMAP<b>.</b></a><nav><a href="/">Explore</a><a href="/#paths">Learning paths</a><a href="/profile">Build your profile</a></nav></header>'}
@@ -71,15 +103,33 @@ function refresh(r){
 function gateLine(s){var p=s.portfolio||"something you can show";return "Skip it if you must — nothing is locked. Do it anyway: this is the milestone that turns the reading into "+esc(p)+"."}
 
 function tasksHTML(r,i,s){
-  var st=pStop(r.id,i),t=tasksOf(s),done=stopDone(r.id,i,s);
-  if(!t.length)return '';
-  return '<div class="tasks"><div class="eyebrow">PROVE IT — MILESTONE '+String(i+1).padStart(2,"0")+'</div><p class="gate-note">'+gateLine(s)+'</p><div class="task-list">'+
-    t.map(function(x,j){return '<label class="task'+(st.t&&st.t[j]?' on':'')+'"><input type="checkbox" data-t="'+j+'"'+(st.t&&st.t[j]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join("")+
-    '</div><div class="task-foot">'+(done?'<b class="ok">✓ Milestone proven</b>':'<span>'+t.filter(function(_,j){return st.t&&st.t[j]}).length+' of '+t.length+' done</span>')+'<button class="linkish" data-skip="1">'+(done?'Mark as not done':'Skip the tasks and mark it done')+'</button></div></div>';
+  var st=pStop(r.id,i),t=tasksOf(s),proven=milestoneProven(r.id,i,s),ev=st.ev||{},left=floorLeft(st);
+  var ticked=t.filter(function(_,j){return st.t&&st.t[j]}).length;
+  var why='';
+  if(!proven){
+    if(!t.length) why='This milestone has no task list, so the evidence below is what proves it.';
+    else if(ticked<t.length) why=ticked+' of '+t.length+' tasks ticked.';
+    else if(!evGood(ev)) why='All tasks ticked. One evidence item is still missing.';
+    else if(left>0) why='All tasks ticked and evidence saved. This milestone counts in '+Math.ceil(left/60000)+' minute'+(Math.ceil(left/60000)===1?'':'s')+'.';
+  }
+  var box='';
+  if(t.length){
+    box='<div class="task-list">'+t.map(function(x,j){return '<label class="task'+(st.t&&st.t[j]?' on':'')+'"><input type="checkbox" data-t="'+j+'"'+(st.t&&st.t[j]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join("")+'</div>';
+  }
+  var evBlock='<div class="ev-block"><div class="eyebrow">EVIDENCE FOR THIS MILESTONE</div>'+
+    '<p class="ev-note">One link to the work itself: the repo, the write-up, the lab profile, the deployed thing. If the work is private or you cannot link it, write a short note here instead ('+EV_NOTE_MIN+' characters or more); the note is stored with your certificate and shown on its verification page.</p>'+
+    '<input class="ev-url" type="url" inputmode="url" placeholder="https://…" value="'+esc(ev.kind==='link'?(ev.url||''):'')+'">'+
+    '<textarea class="ev-text" rows="3" placeholder="No link? Describe what you built and where it lives">'+esc(ev.kind==='note'?(ev.text||''):'')+'</textarea>'+
+    '<p class="ev-why">Why the wait: a milestone cannot count within '+EV_FLOOR_MIN+' minutes of first opening it. That is shorter than the smallest task in any path here, so a milestone marked done that fast was clicked, not done.</p>'+
+    '</div>';
+  return '<div class="tasks"><div class="eyebrow">PROVE IT — MILESTONE '+String(i+1).padStart(2,"0")+'</div><p class="gate-note">'+gateLine(s)+'</p>'+box+evBlock+
+    '<div class="task-foot">'+(proven?'<b class="ok">✓ Milestone proven</b>':'<span>'+esc(why)+'</span>')+'<button class="linkish" data-skip="1">'+(st.skip?'Un-skip this milestone':'Skip this milestone')+'</button></div></div>';
 }
 
 function showStop(r,i){
   window.__stopIdx=i;
+  var __st=pStop(r.id,i);
+  if(!__st.opened){__st.opened=new Date().toISOString();setStop(r.id,i,__st)}
   var s=r.stops[i],c=s.type==="certificate",m=document.createElement("div");m.className="modal-bg";
   m.innerHTML='<section class="modal '+(c?"certificate-modal":"")+'"><button class="close">×</button><div class="eyebrow">'+(c?"SPECIAL CERTIFICATE CHECKPOINT":"MILESTONE "+String(i+1).padStart(2,"0"))+'</div><h2>'+esc(s.title)+'</h2>'+(c?'<div class="certificate-ribbon">CERTIFICATE UNLOCK</div>':'')+'<b>'+esc(c?(s.provider||"Certificate milestone"):s.skill)+'</b><p>'+esc(s.detail)+'</p><div class="facts">'+(c?'<div><small>ISSUED BY</small><p>'+esc(s.provider)+'</p></div><div><small>CERTIFICATE LINK</small><p>'+(s.certificateUrl?'<a href="'+esc(s.certificateUrl)+'" target="_blank">View certificate ↗</a>':'Not added')+'</p></div>':factsHTML(s))+'</div>'+
   (s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")+
@@ -87,7 +137,9 @@ function showStop(r,i){
   '<div class="modal-actions">'+resourceLinks(s)+'<button class="filter" id="dismiss">Close</button></div></section>';
   m.onclick=function(e){if(e.target===m||e.target.closest(".close")||e.target.id==="dismiss")m.remove()};
   m.querySelectorAll("input[data-t]").forEach(function(cb){cb.onchange=function(){toggleTask(r.id,i,+cb.dataset.t);refresh(r)}});
-  var sk=m.querySelector("[data-skip]");if(sk)sk.onclick=function(){var st=pStop(r.id,i);st.skip=!stopDone(r.id,i,s);if(st.skip){st.t={}}setStop(r.id,i,st);refresh(r)};
+  var sk=m.querySelector("[data-skip]");if(sk)sk.onclick=function(){var st=pStop(r.id,i);st.skip=!st.skip;setStop(r.id,i,st);refresh(r)};
+  var eu=m.querySelector(".ev-url");if(eu)eu.onchange=function(){var st=pStop(r.id,i),v=eu.value.trim();st.ev=v?{kind:"link",url:v,at:new Date().toISOString()}:null;setStop(r.id,i,st);refresh(r)};
+  var et=m.querySelector(".ev-text");if(et)et.onchange=function(){var st=pStop(r.id,i),v=et.value.trim();st.ev=v?{kind:"note",text:v,at:new Date().toISOString()}:null;setStop(r.id,i,st);refresh(r)};
   document.body.append(m);
 }
 

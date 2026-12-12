@@ -126,3 +126,6 @@ returns json language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.credential_record(text) from public;
 grant execute on function public.credential_record(text) to anon, authenticated;
+
+-- evidence attached to each milestone, copied into the signed credential at issue time
+alter table public.certificates add column if not exists evidence jsonb;

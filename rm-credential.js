@@ -38,6 +38,30 @@
     var recordPromise = client
       ? client.rpc('verify_certificate', { p_id: publicId }).then(function (r) { if (r.error) throw r.error; return r.data; })
       : Promise.reject(new Error('no client'));
+    var evHtml = '';
+    fetch('/api/roadmap?op=credential&id=' + encodeURIComponent(publicId))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var list = (d && d.credential && d.credential.evidence) || (d && d.payload && d.payload.evidence) || [];
+        if (!Array.isArray(list) || !list.length) return;
+        var host = document.getElementById('ev-list');
+        if (!host) return;
+        host.innerHTML = '<div class="eyebrow">' + L('THE EVIDENCE ON RECORD', 'الأدلة المسجّلة') + '</div>' +
+          '<ul class="ev-list">' + list.map(function (e) {
+            var label = esc(String(e.name || '').slice(0, 90));
+            if (e.url) {
+              var u = String(e.url);
+              var short = u.replace(/^https?:\/\//, '').slice(0, 60);
+              return '<li><b>' + label + '</b> <a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(short) + ' ↗</a></li>';
+            }
+            var note = esc(String(e.description || '').slice(0, 240));
+            return '<li><b>' + label + '</b> <span class="ev-written">' + note + '</span></li>';
+          }).join('') + '</ul>' +
+          '<p class="verify-note">' + L('These are the items the holder attached to each milestone. The signature above covers this list, so it cannot be edited after issue.',
+            'دي الحاجات اللي صاحب الشهادة ربطها بكل مرحلة. التوقيع اللي فوق بيغطي القايمة دي، فمش ممكن تتعدّل بعد الإصدار.') + '</p>';
+      })
+      .catch(function () { });
+
     var sigPromise = fetch('/api/roadmap?op=verify&id=' + encodeURIComponent(publicId))
       .then(function (r) { return r.json(); })
       .catch(function () { return { unavailable: true }; });
@@ -89,6 +113,8 @@
           '<div class="vrow"><small>' + L('Certificate ID', 'رقم الشهادة') + '</small><span>' + esc(rec.public_id) + '</span></div>' +
           '<div class="vrow"><small>' + L('Issued by', 'جهة الإصدار') + '</small><span>ROADMAP</span></div>' +
           '<div style="margin-top:18px"><div class="eyebrow">' + L('THE TWO CHECKS', 'الفحصين') + '</div>' + sigHtml + '</div>' +
+          evHtml +
+          '<div id="ev-list" style="margin-top:18px"></div>' +
           '<div class="modal-actions" style="margin-top:18px">' +
           '<a class="filter" href="/api/roadmap?op=credential&id=' + encodeURIComponent(publicId) + '">' + L('The credential file', 'ملف الشهادة') + '</a>' +
           '<a class="filter" href="/.well-known/roadmap-issuer.json">' + L('Issuer public keys', 'المفاتيح العامة للمُصدر') + '</a></div>' +
