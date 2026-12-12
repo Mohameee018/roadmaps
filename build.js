@@ -143,7 +143,7 @@ for (const p of data) {
   if (arData && arById[p.id]) {
     const a = arById[p.id];
     const arUrl = BASE + '/ar/roadmap/' + a.id;
-    const done = a.stops.filter((s, i) => s.title !== p.stops[i].title).length;
+    const done = a.stops.filter((s, i) => (s.title + s.detail) !== (p.stops[i].title + p.stops[i].detail)).length;
     const arDesc = (a.description + ' ' + a.stops.length + ' مرحلة، مصادر مجانية، و' +
       (a.projects ? a.projects.length : 0) + ' مشروع للبورتفوليو. لطلبة مصر.').slice(0, 300);
     write(path.join('ar', 'roadmap', a.id, 'index.html'), page({
