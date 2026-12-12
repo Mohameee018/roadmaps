@@ -5,6 +5,14 @@
     {
       "source": "/admin",
       "destination": "/index.html"
+    },
+    {
+      "source": "/verify/:id",
+      "destination": "/verify/index.html"
+    },
+    {
+      "source": "/certificate/:id",
+      "destination": "/certificate/index.html"
     }
   ]
 }
