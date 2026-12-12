@@ -342,6 +342,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
 
 
   /* ---- footer credit: made by BPC Core, his name, his accounts ---- */
+  var BPC_URL = 'https://bpc-business-platform-core.vercel.app/';
   var LINKS = [
     ['TikTok', 'https://www.tiktok.com/@mhmed_ty'],
     ['Instagram', 'https://www.instagram.com/mohameee74']
@@ -356,7 +357,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     }).join('<span class="credit-dot">\u00b7</span>');
     return '<div class="credit">' +
       '<div class="credit-line"><span class="credit-made">' + (ar ? 'صُنع بواسطة' : 'MADE BY') + '</span>' +
-      '<span class="credit-brand">BPC<b>.</b><i>Core</i></span></div>' +
+      '<a class="credit-brand credit-brand-link" href="' + BPC_URL + '" target="_blank" rel="noopener">BPC<b>.</b><i>Core</i>\u2197</a></div>' +
       '<div class="credit-name">' + (ar ? 'محمد أحمد' : 'Mohamed Ahmed') + '</div>' +
       '<div class="credit-links">' + links + '</div></div>';
   }
