@@ -309,8 +309,8 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
 
   /* ---- footer credit: made by BPC Core, his name, his accounts ---- */
   var LINKS = [
-    ['TikTok', 'https://www.tiktok.com/@mhmed_ty'],
-    ['Instagram', 'https://www.instagram.com/moh_ahmed_7']
+    ['TikTok', 'https://www.tiktok.com/@mhmed_ty']
+    /* Instagram is held until he confirms which of the two handles he sent is his */
   ];
   function creditHTML() {
     var ar = LANG === 'ar';
