@@ -81,7 +81,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js',
+['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js', 'rm-disclaimer.js',
  'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
@@ -219,6 +219,19 @@ write(path.join('certificate', 'index.html'), page({
   title: 'Your ROADMAP certificate',
   description: 'Your ROADMAP completion certificate, ready to download as a PDF.',
   canonical: BASE + '/certificate', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
+}));
+
+// disclaimer: a real page of its own, in both languages
+write(path.join('disclaimer', 'index.html'), page({
+  title: 'Using this material responsibly - ROADMAP',
+  description: 'What the ROADMAP security paths are for, what they are not for, and where our responsibility ends.',
+  canonical: BASE + '/disclaimer', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/disclaimer'
+}));
+write(path.join('ar', 'disclaimer', 'index.html'), page({
+  lang: 'ar',
+  title: 'الاستخدام المسؤول للمحتوى - رود ماب',
+  description: 'مسارات الأمن في رود ماب ليه، ومش ليه، وفين مسؤوليتنا بتخلص.',
+  canonical: BASE + '/ar/disclaimer', ogImage: BASE + '/og.png', altUrl: BASE + '/disclaimer'
 }));
 
 // 404
