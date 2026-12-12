@@ -166,3 +166,180 @@ function profilePage(){
 }
 
 function render(){if(path==="/profile")profilePage();else if(path.startsWith("/roadmap/"))detail(decodeURIComponent(path.split("/")[2]));else home()}
+/* ============ language: Arabic / English ============
+   Additive layer. Nothing above this block changes, so the English site renders
+   exactly as it did. On /ar pages (window.__RM_LANG === 'ar') or ?lang=ar the
+   Arabic data file is loaded, the document flips to rtl, and the static English
+   interface phrases are swapped for Arabic after each render. */
+(function () {
+  var AR = {
+    "Explore": "استكشف",
+    "Learning paths": "المسارات",
+    "Build your profile": "ابنِ بروفايلك",
+    "YOUR LEARNING, WITH DIRECTION": "تعلّمك، وله اتجاه",
+    "Find your way.": "اعرف طريقك.",
+    "Build your future.": "وابني مستقبلك.",
+    "Curated learning paths that turn big ambitions into clear next steps. Pick a direction, follow the road, and make every milestone count.": "مسارات تعلّم مرتّبة تحوّل الطموح الكبير لخطوات واضحة. اختر اتجاه، امشي على الطريق، وخلّي كل مرحلة تفرق.",
+    "Explore roadmaps ↗": "استكشف المسارات ↗",
+    "A MAP TO YOUR NEXT CHAPTER": "خريطة فصلك الجاي",
+    "LEARN WITH PURPOSE": "اتعلّم بهدف",
+    "BUILD REAL SKILLS": "ابني مهارة حقيقية",
+    "MAKE YOUR NEXT MOVE": "خد خطوتك الجاية",
+    "CHOOSE YOUR DIRECTION": "اختر اتجاهك",
+    "Explore roadmaps.": "استكشف المسارات.",
+    "ALL": "الكل", "DEVELOPMENT": "تطوير", "MOBILE": "موبايل", "INFRA": "بنية تحتية",
+    "AI": "ذكاء اصطناعي", "DATA": "بيانات", "SECURITY": "أمن", "DESIGN": "تصميم",
+    "TESTING": "اختبار", "NETWORKS": "شبكات", "SYSTEMS": "أنظمة", "GAMES": "ألعاب", "BUSINESS": "أعمال",
+    "Explore path ↗": "ادخل المسار ↗",
+    "MILESTONE": "مرحلة", "MILESTONES": "مراحل",
+    "No roadmaps in this category yet.": "مفيش مسارات في التصنيف ده لسه.",
+    "ROADMAP — FIND YOUR WAY.": "رود ماب - اعرف طريقك.",
+    "BUILT ONE STEP AT A TIME.": "خطوة كل مرة.",
+    "← All roadmaps": "→ كل المسارات",
+    " / LEARNING PATH": " / مسار تعلّم",
+    "YOUR DESTINATION": "اللي هتوصل له",
+    "YOUR PROGRESS": "تقدّمك",
+    "milestone": "مرحلة", "milestones": "مرحلة",
+    "% proven": "% مُنجز",
+    "Saved in this browser only · export a code": "محفوظ في المتصفح ده بس · طلّع كود",
+    "WHAT TO BUILD": "اللي تبنيه",
+    "PORTFOLIO": "في البورتفوليو",
+    "REQUIREMENT": "المطلوب قبلها",
+    "ESTIMATED TIME": "الوقت المتوقّع",
+    "LESSONS / PRACTICE": "دروس / تدريب",
+    "TYPE": "النوع",
+    "STATUS": "الحالة",
+    "PROVE IT — MILESTONE ": "أثبتها — مرحلة ",
+    "SPECIAL CERTIFICATE CHECKPOINT": "محطة شهادة خاصة",
+    "CERTIFICATE MILESTONE": "محطة شهادة",
+    "OPTIONAL CERTIFICATE": "شهادة اختيارية",
+    "CERTIFICATE UNLOCK": "فتح الشهادة",
+    "ISSUED BY": "جهة الإصدار",
+    "CERTIFICATE LINK": "لينك الشهادة",
+    "View certificate ↗": "شوف الشهادة ↗",
+    "Not added": "مش مضاف",
+    "Close": "اقفل",
+    "Skip the tasks and mark it done": "عدّي المهام وعلّمها خلصت",
+    "Mark as not done": "رجّعها مش منجزة",
+    "✓ Milestone proven": "✓ المرحلة مُثبتة",
+    "✓ done · ": "✓ خلصت · ",
+    " · do the one before first": " · اعمل اللي قبلها الأول",
+    " task": " مهمة", " tasks": " مهام",
+    "PATH COMPLETE": "المسار كامل",
+    "CERTIFICATE LOCKED": "الشهادة مقفولة",
+    "Claim your certificate ↗": "استلم شهادتك ↗",
+    "Your ROADMAP certificate is unlocked. Put your name on it, then save or print it.": "شهادة رود ماب اتفتحت. اكتب اسمك عليها، وبعدين احفظها أو اطبعها.",
+    "Every milestone has a short set of tasks. Finish them and the certificate unlocks here.": "كل مرحلة فيها شوية مهام. خلّصها والشهادة تتفتح هنا.",
+    "THE PROJECTS THIS PATH GIVES YOU": "المشاريع اللي المسار ده بيديهالك",
+    "What you finish with.": "اللي هتخلص بيه.",
+    "Build these well and this is when you are genuinely ready to work. They are the same work the milestones above ask for.": "اعملهم كويس وساعتها تكون جاهز تشتغل فعلًا. هما نفس الشغل اللي المراحل اللي فوق بتطلبه.",
+    "NEXT STEP": "الخطوة الجاية",
+    "Path done. Now the profile.": "خلصت المسار. دلوقتي البروفايل.",
+    "The certificate proves the path. The profile is what gets you the interview: a headline, three lines about you, two projects with links. One evening to start it.": "الشهادة بتثبت إنك خلّصت المسار. البروفايل هو اللي بيجيب الإنترفيو: عنوان، تلات سطور عنك، مشروعين بلينكات. ليلة واحدة تبدأه.",
+    "Start your profile ↗": "ابدأ بروفايلك ↗",
+    "MORE IN ": "كمان في ",
+    "Skip it if you must — nothing is locked. Do it anyway: this is the milestone that turns the reading into ": "لو لازم، عدّيها - مفيش حاجة مقفولة. بس اعملها: المرحلة دي هي اللي بتحوّل القراية لـ ",
+    "Content unavailable": "المحتوى مش متاح",
+    "The roadmaps could not load.": "المسارات محمّلتش.",
+    "Check your connection and refresh the page.": "اتأكد من النت وحدّث الصفحة.",
+    "Roadmap cover art": "غلاف المسار"
+  };
+  var RX = [
+    [/^(\d+)\s*\/\s*(\d+)\s+milestones$/, "$1 / $2 مرحلة"],
+    [/^(\d+)\s+of\s+(\d+)\s+done$/, "$1 من $2 خلصوا"],
+    [/^(\d+)\s+milestones stand between you and it\.$/, "$1 مرحلة بينك وبينها."],
+    [/^MILESTONE (\d+)$/, "مرحلة $1"],
+    [/^PROVE IT — MILESTONE (\d+)$/, "أثبتها — مرحلة $1"],
+    [/^(\d+)\s+milestone$/, "$1 مرحلة"],
+    [/^(\d+)\s+milestones$/, "$1 مرحلة"],
+    [/^MORE IN (.+)$/, "كمان في $1"],
+    [/^By (.+)$/, "من $1"]
+  ];
+
+  function lang() {
+    if (window.__RM_LANG) return window.__RM_LANG;
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    if (q) return q;
+    try { return localStorage.getItem('rm.lang') === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; }
+  }
+  var LANG = lang();
+
+  function arPath() {
+    var p = location.pathname.replace(/\/$/, '') || '/';
+    return '/ar' + (p === '/' ? '' : p);
+  }
+  function enPath() {
+    return location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
+  }
+
+  function translate(root) {
+    if (!root || LANG !== 'ar') return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue;
+      if (!t || !t.trim()) continue;
+      var k = t.trim(), out = null;
+      if (AR[k]) out = t.replace(k, AR[k]);
+      else for (var i = 0; i < RX.length; i++) { if (RX[i][0].test(k)) { out = t.replace(k, k.replace(RX[i][0], RX[i][1])); break; } }
+      if (out && out !== t) todo.push([n, out]);
+    }
+    todo.forEach(function (p) { p[0].nodeValue = p[1]; });
+    root.querySelectorAll('[placeholder]').forEach(function (el) {
+      if (AR[el.getAttribute('placeholder')]) el.setAttribute('placeholder', AR[el.getAttribute('placeholder')]);
+    });
+  }
+
+  if (LANG === 'ar') {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    document.documentElement.className = 'ar';
+  }
+
+  /* language button, inside the header the page already renders */
+  var baseHeader = header;
+  header = function () {
+    var h = baseHeader();
+    var to = LANG === 'ar' ? enPath() : arPath();
+    var label = LANG === 'ar' ? 'English' : 'العربية';
+    var btn = '<a class="langbtn" href="' + to + '" hreflang="' + (LANG === 'ar' ? 'en' : 'ar') + '">' + label + '</a>';
+    return h.replace('</nav>', btn + '</nav>');
+  };
+
+  /* the modal is built after render, so translate it as it appears */
+  var baseShowStop = showStop;
+  showStop = function (r, i) {
+    baseShowStop(r, i);
+    var m = document.querySelector('.modal-bg');
+    if (m) translate(m);
+  };
+  var baseOpenCert = openCert;
+  openCert = function (r) { baseOpenCert(r); var m = document.querySelector('.modal-bg'); if (m) translate(m); };
+  var baseOpenCode = openProgressCode;
+  openProgressCode = function (r) { baseOpenCode(r); var m = document.querySelector('.modal-bg'); if (m) translate(m); };
+
+  /* routing: /ar/... behaves like /... but reads the Arabic data file */
+  var baseRender = render;
+  render = function () {
+    var p = location.pathname.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/';
+    if (p === '/profile') { profilePage(); return; }
+    if (p.indexOf('/roadmap/') === 0) { detail(decodeURIComponent(p.split('/')[2])); return; }
+    home();
+  };
+
+  if (LANG === 'ar') {
+    fetch('/roadmaps.ar.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (rows) { data = normalize(rows); render(); translate(document.getElementById('app')); })
+      .catch(function (e) {
+        console.error('roadmaps.ar.json failed to load:', e);
+        render(); translate(document.getElementById('app'));
+      });
+  }
+
+  /* after every render, translate what is on screen */
+  var obs = new MutationObserver(function () { });
+  function pass() { translate(document.getElementById('app')); }
+  var baseHome = home; home = function () { baseHome(); pass(); };
+  var baseDetail = detail; detail = function (id) { baseDetail(id); pass(); };
+  var baseProfile = renderProfile; renderProfile = function (p) { baseProfile(p); pass(); };
+})();
