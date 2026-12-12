@@ -62,7 +62,7 @@
       return '<section class="disc-sec"><div class="eyebrow">' + String(i + 1).padStart(2, '0') + '</div><h2>' + esc(b.h) + '</h2><p>' + esc(b.p) + '</p></section>';
     }).join('');
     document.getElementById('app').innerHTML = header() +
-      '<main class="detail"><a class="back" href="/">← ' + esc(c.back) + '</a>' +
+      '<main class="detail"><a class="back" href="/">' + (AR ? '→ ' : '← ') + esc(c.back) + '</a>' +
       '<div class="disc-head"><div class="eyebrow">' + esc(c.eyebrow) + '</div><h1>' + esc(c.title) + '</h1><p class="lead">' + esc(c.lead) + '</p></div>' +
       '<div class="disc-body">' + body + '</div></main>' + footer();
   }
