@@ -391,8 +391,12 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
   }, true);
 
   /* routing: /ar/... behaves like /... but reads the Arabic data file */
+  var ARDATA = null;
   var baseRender = render;
   render = function () {
+    /* the original boot fetch of the English file can land after the Arabic one;
+       whenever that happens, put the Arabic data back before rendering */
+    if (LANG === 'ar' && ARDATA) data = ARDATA;
     var p = location.pathname.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/';
     if (p === '/profile') { profilePage(); return; }
     if (p.indexOf('/roadmap/') === 0) { detail(decodeURIComponent(p.split('/')[2])); return; }
@@ -402,7 +406,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
   if (LANG === 'ar') {
     fetch('/roadmaps.ar.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (rows) { data = normalize(rows); render(); translate(document.getElementById('app')); })
+      .then(function (rows) { ARDATA = normalize(rows); data = ARDATA; render(); translate(document.getElementById('app')); })
       .catch(function (e) {
         console.error('roadmaps.ar.json failed to load:', e);
         render(); translate(document.getElementById('app'));
