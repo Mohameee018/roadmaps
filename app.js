@@ -299,8 +299,17 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     while ((n2 = w2.nextNode())) {
       var t2 = n2.nodeValue;
       if (!t2 || !/[A-Za-z]/.test(t2)) continue;
+      var CAT = { ALL: 'الكل', DEVELOPMENT: 'تطوير', MOBILE: 'موبايل', INFRA: 'بنية تحتية',
+        AI: 'ذكاء اصطناعي', DATA: 'بيانات', SECURITY: 'أمن', DESIGN: 'تصميم', TESTING: 'اختبار',
+        NETWORKS: 'شبكات', SYSTEMS: 'أنظمة', GAMES: 'ألعاب', BUSINESS: 'أعمال' };
+      var cat = t2.match(/^\s*([A-Z][A-Z &]*?)\s*\/\s*(\d+)\s*MILESTONES?\s*$/);
+      if (cat) { n2.nodeValue = (CAT[cat[1]] || cat[1]) + ' / ' + cat[2] + ' مراحل'; continue; }
+      var cat2 = t2.match(/^\s*([A-Z][A-Z &]*?)\s*\/\s*LEARNING PATH\s*$/);
+      if (cat2) { n2.nodeValue = (CAT[cat2[1]] || cat2[1]) + ' / مسار تعلّم'; continue; }
       var o2 = t2
         .replace(/MILESTONE (\d+)/g, 'مرحلة $1')
+        .replace(/MILESTONES?\b/g, 'مراحل')
+        .replace(/LEARNING PATH/g, 'مسار تعلّم')
         .replace(/(\d+)\s+milestones\b/g, '$1 مرحلة')
         .replace(/(\d+)\s+milestone\b/g, '$1 مرحلة')
         .replace(/(\d+)%\s+proven/g, '$1% مُنجز')
