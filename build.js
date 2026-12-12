@@ -77,7 +77,7 @@ const urls = [{ loc: BASE + '/', pri: '1.0', freq: 'weekly' }];
 
 // home
 const homeTitle = 'ROADMAP - free learning paths for computer science careers in Egypt';
-const homeDesc = 'Twenty free learning paths: backend, mobile, DevOps, cloud, AI, data, offensive and defensive security, design, QA, networking, embedded, games and SAP. Real resources, milestone tasks, and the projects that make a portfolio.';
+const homeDesc = 'Twenty-one free learning paths: backend, mobile, DevOps, cloud, AI, data, offensive and defensive security, design, QA, networking, embedded, games and SAP. Real resources, milestone tasks, and the projects that make a portfolio.';
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'ROADMAP', url: BASE,
   logo: BASE + '/og.png', description: homeDesc, areaServed: 'EG'
