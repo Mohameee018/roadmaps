@@ -81,7 +81,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
+['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js', 'rm-disclaimer.js', 'rm-pages.js',
+ 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
 
@@ -201,6 +202,59 @@ write(path.join('profile', 'index.html'), page({
   }]
 }));
 urls.push({ loc: profUrl, pri: '0.8', freq: 'monthly' });
+
+// account, certificate sheet and verification: real files, filled in by app.js.
+// These are per-visitor pages, so they are kept out of the index and the sitemap.
+write(path.join('account', 'index.html'), page({
+  title: 'Your account - ROADMAP',
+  description: 'Sign in to keep your milestones on every device and to claim the certificate you earned.',
+  canonical: BASE + '/account', ogImage: BASE + '/og.png', robots: 'noindex, follow'
+}));
+write(path.join('verify', 'index.html'), page({
+  title: 'Verify a ROADMAP certificate',
+  description: 'Check that a ROADMAP completion certificate is real, and who it belongs to.',
+  canonical: BASE + '/verify', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
+}));
+write(path.join('certificate', 'index.html'), page({
+  title: 'Your ROADMAP certificate',
+  description: 'Your ROADMAP completion certificate, ready to download as a PDF.',
+  canonical: BASE + '/certificate', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
+}));
+
+// disclaimer: a real page of its own, in both languages
+write(path.join('disclaimer', 'index.html'), page({
+  title: 'Using this material responsibly - ROADMAP',
+  description: 'What the ROADMAP security paths are for, what they are not for, and where our responsibility ends.',
+  canonical: BASE + '/disclaimer', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/disclaimer'
+}));
+write(path.join('ar', 'disclaimer', 'index.html'), page({
+  lang: 'ar',
+  title: 'الاستخدام المسؤول للمحتوى - رود ماب',
+  description: 'مسارات الأمن في رود ماب ليه، ومش ليه، وفين مسؤوليتنا بتخلص.',
+  canonical: BASE + '/ar/disclaimer', ogImage: BASE + '/og.png', altUrl: BASE + '/disclaimer'
+}));
+
+// about and FAQ
+write(path.join('about', 'index.html'), page({
+  title: 'About ROADMAP - free learning paths, built as a map',
+  description: 'What ROADMAP is, who stands behind it, why it exists, and how to use a path properly.',
+  canonical: BASE + '/about', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/about'
+}));
+write(path.join('ar', 'about', 'index.html'), page({
+  lang: 'ar', title: 'عن رود ماب - مسارات تعلّم مجانية كخريطة',
+  description: 'رود ماب إيه، ومين واقف وراه، وليه موجود، وإزاي تستخدم المسار صح.',
+  canonical: BASE + '/ar/about', ogImage: BASE + '/og.png', altUrl: BASE + '/about'
+}));
+write(path.join('faq', 'index.html'), page({
+  title: 'ROADMAP FAQ - free, accounts, progress, certificates',
+  description: 'Is it free, do you need an account, how progress and certificates work, and what the verification page proves.',
+  canonical: BASE + '/faq', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/faq'
+}));
+write(path.join('ar', 'faq', 'index.html'), page({
+  lang: 'ar', title: 'أسئلة شائعة - رود ماب',
+  description: 'ببلاش؟ محتاج حساب؟ التقدّم والشهادة بيشتغلوا إزاي، وصفحة التحقق بتثبت إيه.',
+  canonical: BASE + '/ar/faq', ogImage: BASE + '/og.png', altUrl: BASE + '/faq'
+}));
 
 // 404
 write('404.html', page({
