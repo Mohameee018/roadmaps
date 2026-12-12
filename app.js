@@ -309,11 +309,8 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
 
   /* ---- footer credit: made by BPC Core, his name, his accounts ---- */
   var LINKS = [
-    ['LinkedIn', 'https://www.linkedin.com/in/mohamed-ahmed-136aa4384/'],
-    ['GitHub', 'https://github.com/Mohameee018'],
     ['TikTok', 'https://www.tiktok.com/@mhmed_ty'],
-    ['WHAT IF on TikTok', 'https://www.tiktok.com/@whatif.realy'],
-    ['Portfolio', 'https://mohamed-ahmed-dev-portfolio.vercel.app']
+    ['Instagram', 'https://www.instagram.com/moh_ahmed_7']
   ];
   function creditHTML() {
     var ar = LANG === 'ar';
