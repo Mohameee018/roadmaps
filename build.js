@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const BASE = 'https://roadmaps-omega-woad.vercel.app';
+const BASE = 'https://roadmaps-bpc-core.vercel.app';
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'public');
 
