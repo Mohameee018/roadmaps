@@ -186,29 +186,22 @@
   }
 
   function issue(r, name) {
-    var el = completion(r);
-    return existing(r.id).then(function (row) {
-      if (row) return row;
-      return otherTitle(r).then(function (alt) {
-      var payload = {
-        public_id: newPublicId(r.id),
-        user_id: Cloud.user().id,
-        path_id: r.id,
-        holder_name: name.slice(0, 60),
-        track_title: r.title,
-        track_title_alt: alt || '',
-        milestones_done: el.done,
-        milestones_total: el.total,
-        projects: (r.projects || []).slice(0, 12),
-        lang: AR ? 'ar' : 'en'
-      };
-      return sb().from('certificates').insert(payload).select().maybeSingle().then(function (res) {
-        if (res.error) {
-          if (res.error.code === '23505') return existing(r.id).then(function (again) { if (again) return again; throw res.error; });
-          throw res.error;
-        }
-        return res.data;
-      });
+    var token = (Cloud && Cloud.session()) ? Cloud.session().access_token : '';
+    return otherTitle(r).then(function (alt) {
+      return fetch('/api/roadmap?op=issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({
+          path_id: r.id, holder_name: name.slice(0, 60),
+          track_title_alt: alt || '', lang: AR ? 'ar' : 'en'
+        })
+      }).then(function (res) {
+        return res.json().then(function (body) {
+          if (res.ok && body && body.public_id) return body;
+          if (body && body.error === 'not_complete') throw new Error(L('A milestone is not fully ticked yet. Open the path and finish it.', 'فيه مرحلة لسه مكملتش. افتح المسار وخلّصه.'));
+          if (body && body.error === 'sign_in_required') throw new Error(L('Sign in again, then claim.', 'ادخل تاني وبعدين استلم.'));
+          throw new Error(L('The issuing service did not answer. Try again in a moment.', 'خدمة الإصدار مردّتش. جرب تاني بعد لحظة.'));
+        });
       });
     });
   }
