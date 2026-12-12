@@ -294,6 +294,23 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
       else for (var i = 0; i < RX.length; i++) { if (RX[i][0].test(k)) { out = t.replace(k, k.replace(RX[i][0], RX[i][1])); break; } }
       if (out && out !== t) todo.push([n, out]);
     }
+    /* fragments that sit inside a longer sentence: counts and task lines */
+    var w2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n2;
+    while ((n2 = w2.nextNode())) {
+      var t2 = n2.nodeValue;
+      if (!t2 || !/[A-Za-z]/.test(t2)) continue;
+      var o2 = t2
+        .replace(/MILESTONE (\d+)/g, 'مرحلة $1')
+        .replace(/(\d+)\s+milestones\b/g, '$1 مرحلة')
+        .replace(/(\d+)\s+milestone\b/g, '$1 مرحلة')
+        .replace(/(\d+)%\s+proven/g, '$1% مُنجز')
+        .replace(/(\d+)\s+of\s+(\d+)\s+done/g, '$1 من $2 خلصوا')
+        .replace(/(\d+)\s+tasks\b/g, '$1 مهام')
+        .replace(/(\d+)\s+task\b/g, '$1 مهمة')
+        .replace(/do the one before first/g, 'اعمل اللي قبلها الأول')
+        .replace(/✓ done · /g, '✓ خلصت · ');
+      if (o2 !== t2) n2.nodeValue = o2;
+    }
     todo.forEach(function (p) { p[0].nodeValue = p[1]; });
     root.querySelectorAll('[placeholder]').forEach(function (el) {
       if (AR[el.getAttribute('placeholder')]) el.setAttribute('placeholder', AR[el.getAttribute('placeholder')]);
