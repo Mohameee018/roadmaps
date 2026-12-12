@@ -22,13 +22,29 @@
     (r.stops || []).forEach(function (s, i) { if (s.type !== 'certificate') out.push(i); });
     return out;
   }
+  /* A milestone counts only with every task ticked, one piece of evidence, and
+     EV_FLOOR_MIN minutes since it was first opened. A skip never counts: you may
+     read ahead freely, but a skipped milestone cannot carry a certificate. */
+  var EV_FLOOR_MIN = 20, EV_NOTE_MIN = 200;
+  function evGood(ev) {
+    if (!ev) return false;
+    if (ev.kind === 'link') return /^https?:\/\/\S+$/i.test(String(ev.url || '').trim());
+    if (ev.kind === 'note') return String(ev.text || '').trim().length >= EV_NOTE_MIN;
+    return false;
+  }
+  function floorOk(st) {
+    var t = st && st.opened ? Date.parse(st.opened) : 0;
+    if (!t) return false;
+    return Date.now() - t >= EV_FLOOR_MIN * 60000;
+  }
   function completion(r) {
     var idxs = milestoneIndexes(r), done = 0, missing = [];
     idxs.forEach(function (i) {
       var s = r.stops[i];
       var t = (typeof tasksOf === 'function') ? tasksOf(s) : (s.tasks || []);
-      var st = pStop(r.id, i);
-      var ok = t.length ? t.every(function (_, j) { return !!(st.t && st.t[j]); }) : !!st.skip;
+      var st = (typeof pStop === 'function') ? pStop(r.id, i) : null;
+      var tasksOk = t.length ? t.every(function (_, j) { return !!(st && st.t && st.t[j]); }) : false;
+      var ok = !!st && !st.skip && tasksOk && evGood(st.ev) && floorOk(st);
       if (ok) done++; else missing.push(i);
     });
     return { done: done, total: idxs.length, missing: missing, complete: idxs.length > 0 && done === idxs.length };
@@ -245,7 +261,12 @@
         S('Portfolio built on this path:', 'شغل البورتفوليو في المسار:') + '</b> ' +
         projects.slice(0, 4).map(function (p) { return esc(String(p).slice(0, 96)); }).join(' · ') + '</div>'
       : '';
-    return '<div class="cert-doc"' + (ar ? ' dir="rtl"' : '') + '>' +
+    var evCount = (Array.isArray(row.evidence) ? row.evidence.length : 0);
+    var evLine = evCount
+      ? '<div class="cd-evidence">' + S(evCount + ' evidence item' + (evCount === 1 ? '' : 's') + ' recorded, one per milestone. Each is listed on the verification page.',
+          evCount + ' دليل مسجّل، واحد لكل مرحلة. كلها متسردة في صفحة التحقق.') + '</div>'
+      : '';
+    return '<div class="cert-doc"' + (ar ? ' dir="rtl"' : '') + '>'
       '<div class="cd-top"><span class="cd-brand">ROADMAP<b>.</b></span><span class="cd-seal">R.</span></div>' +
       '<div class="cd-eyebrow">' + S('CERTIFICATE OF COMPLETION', 'شهادة إتمام مسار') + '</div>' +
       '<div class="cd-line">' + S('This certifies that', 'تشهد هذه الوثيقة أن') + '</div>' +
@@ -256,7 +277,7 @@
       '<div class="cd-path">' + esc(row.track_title) + '</div>' +
       '<div class="cd-road"><i></i><i></i><i></i></div>' +
       '<div class="cd-caption">' + S('every milestone · every task', 'كل مرحلة · كل مهمة') + '</div>' +
-      projectLines +
+      projectLines + evLine +
       '<div class="cd-body"><div class="cd-facts">' +
       '<div><small>' + S('DATE', 'التاريخ') + '</small><span>' + esc(fmtDate(row.issued_at, ar)) + '</span></div>' +
       '<div><small>' + S('CERTIFICATE ID', 'رقم الشهادة') + '</small><span>' + esc(row.public_id) + '</span></div>' +
