@@ -14,6 +14,10 @@ async function build() {
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'roadmaps.json'), 'utf8'));
 const profile = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile.json'), 'utf8'));
+let arData = null;
+try { arData = JSON.parse(fs.readFileSync(path.join(ROOT, 'roadmaps.ar.json'), 'utf8')); } catch (e) { arData = null; }
+const arById = {};
+if (arData) for (const p of arData) arById[p.id] = p;
 const shell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 function esc(s) {
@@ -23,8 +27,13 @@ function jsonld(obj) {
   return '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
 }
 function page(opts) {
-  const { title, description, canonical, ogImage, ogType, ld, robots } = opts;
+  const { title, description, canonical, ogImage, ogType, ld, robots, lang, altUrl, note } = opts;
   let html = shell;
+  if (lang === 'ar') {
+    html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
+    html = html.replace('<script src="/app.js">', '<script>window.__RM_LANG="ar";</script><script src="/app.js">');
+    if (note) html = html.replace('<body>', '<body><div class="ar-note">' + esc(note) + '</div>');
+  }
   // drop the generic social tags from the shell so each page carries exactly one set
   html = html.replace(/<meta property="og:[^>]*>\s*/g, '')
              .replace(/<meta name="twitter:[^>]*>\s*/g, '')
@@ -33,6 +42,9 @@ function page(opts) {
   html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + esc(description) + '">');
   const extra = [
     '<link rel="canonical" href="' + canonical + '">',
+    altUrl ? '<link rel="alternate" hreflang="' + (lang === 'ar' ? 'en' : 'ar') + '" href="' + altUrl + '">' : '',
+    altUrl ? '<link rel="alternate" hreflang="' + (lang === 'ar' ? 'ar' : 'en') + '" href="' + canonical + '">' : '',
+    altUrl ? '<link rel="alternate" hreflang="x-default" href="' + (lang === 'ar' ? altUrl : canonical) + '">' : '',
     robots ? '<meta name="robots" content="' + robots + '">' : '',
     '<meta property="og:site_name" content="ROADMAP">',
     '<meta property="og:type" content="' + (ogType || 'website') + '">',
@@ -69,7 +81,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'roadmaps.json', 'profile.json', 'og.png'].forEach(copy);
+['app.js', 'styles.css', 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
 
@@ -91,7 +103,7 @@ const itemList = {
 };
 write('index.html', page({
   title: homeTitle, description: homeDesc, canonical: BASE + '/', ogImage: BASE + '/og.png',
-  ld: [org, itemList]
+  ld: [org, itemList], altUrl: arData ? BASE + '/ar' : null
 }));
 
 // one real file per roadmap
@@ -127,6 +139,52 @@ for (const p of data) {
     ld: [course, crumbs]
   }));
   urls.push({ loc: url, pri: '0.9', freq: 'monthly' });
+
+  if (arData && arById[p.id]) {
+    const a = arById[p.id];
+    const arUrl = BASE + '/ar/roadmap/' + a.id;
+    const done = a.stops.filter((s, i) => s.title !== p.stops[i].title).length;
+    const arDesc = (a.description + ' ' + a.stops.length + ' مرحلة، مصادر مجانية، و' +
+      (a.projects ? a.projects.length : 0) + ' مشروع للبورتفوليو. لطلبة مصر.').slice(0, 300);
+    write(path.join('ar', 'roadmap', a.id, 'index.html'), page({
+      lang: 'ar',
+      title: a.title + ' - خريطة تعلّم مجانية، مراحل ومشاريع | ROADMAP',
+      description: arDesc, canonical: arUrl, ogImage: share, ogType: 'article',
+      altUrl: url,
+      note: done < a.stops.length
+        ? 'المراحل في المسار ده لسه بالإنجليزي (' + done + ' من ' + a.stops.length + ' متترجمة) - بنترجم مسار ورا مسار.'
+        : '',
+      ld: [{ ...course, name: a.title, description: a.description, url: arUrl, inLanguage: 'ar' },
+           { ...crumbs, itemListElement: [
+             { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: BASE + '/ar' },
+             { '@type': 'ListItem', position: 2, name: 'المسارات', item: BASE + '/ar#paths' },
+             { '@type': 'ListItem', position: 3, name: a.title, item: arUrl }] }]
+    }));
+    urls.push({ loc: arUrl, pri: '0.9', freq: 'monthly' });
+  }
+}
+
+// Arabic home
+if (arData) {
+  const arHomeTitle = 'رود ماب - مسارات تعلّم مجانية لعلوم الحاسب ووظائفها في مصر';
+  const arHomeDesc = 'واحد وعشرين مسار تعلّم مجاني: Backend وموبايل وDevOps والسحابة والذكاء الاصطناعي والبيانات والأمن الهجومي والدفاعي والتصميم وضمان الجودة والشبكات والأنظمة المدمجة والألعاب وSAP. مصادر حقيقية ومهام لكل مرحلة ومشاريع تبني بورتفوليو.';
+  write(path.join('ar', 'index.html'), page({
+    lang: 'ar', title: arHomeTitle, description: arHomeDesc,
+    canonical: BASE + '/ar', ogImage: BASE + '/og.png', altUrl: BASE + '/',
+    ld: [{
+      '@context': 'https://schema.org', '@type': 'ItemList', name: 'مسارات التعلّم',
+      numberOfItems: arData.length,
+      itemListElement: arData.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: BASE + '/ar/roadmap/' + p.id }))
+    }]
+  }));
+  urls.push({ loc: BASE + '/ar', pri: '1.0', freq: 'weekly' });
+  write(path.join('ar', 'profile', 'index.html'), page({
+    lang: 'ar', title: 'ابنِ بروفايلك وقدّم على أول وظيفة - ROADMAP',
+    description: 'الطريق من مسار خلصته لأول وظيفة: إيه اللي يدخل البروفايل، نماذج حقيقية، المشاريع اللي تخلصها، وإزاي تقدّم.',
+    canonical: BASE + '/ar/profile', ogImage: BASE + '/og.png', altUrl: BASE + '/profile',
+    note: 'محتوى صفحة البروفايل لسه بالإنجليزي - بنترجمه بعد المسارات.'
+  }));
+  urls.push({ loc: BASE + '/ar/profile', pri: '0.8', freq: 'monthly' });
 }
 
 // profile page
