@@ -175,3 +175,6 @@ html[dir="rtl"] .close{margin-inline-start:0;margin-inline-end:auto}
 .credit-links a:hover{color:#00a77c;border-color:#00a77c}
 .credit-dot{margin:0 8px;color:#b3bcb4}
 html[dir="rtl"] .credit-links{direction:rtl}
+/* the brand credit reads as part of the footer, not a default link */
+.credit-brand-link{color:#17221c;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s,color .18s}
+.credit-brand-link:hover{color:#00a77c;border-bottom-color:#00a77c}
