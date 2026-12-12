@@ -304,6 +304,12 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     document.documentElement.lang = 'ar';
     document.documentElement.dir = 'rtl';
     document.documentElement.className = 'ar';
+  } else {
+    /* an /ar URL opened by someone whose choice is English has to flip back,
+       otherwise the page keeps the Arabic direction it was built with */
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    document.documentElement.className = '';
   }
 
 
