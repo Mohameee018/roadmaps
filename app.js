@@ -237,6 +237,8 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "Path done. Now the profile.": "خلصت المسار. دلوقتي البروفايل.",
     "The certificate proves the path. The profile is what gets you the interview: a headline, three lines about you, two projects with links. One evening to start it.": "الشهادة بتثبت إنك خلّصت المسار. البروفايل هو اللي بيجيب الإنترفيو: عنوان، تلات سطور عنك، مشروعين بلينكات. ليلة واحدة تبدأه.",
     "Start your profile ↗": "ابدأ بروفايلك ↗",
+    "By": "من",
+    "MORE COURSES COMING": "كورسات جاية",
     "MORE IN ": "كمان في ",
     "Skip it if you must — nothing is locked. Do it anyway: this is the milestone that turns the reading into ": "لو لازم، عدّيها - مفيش حاجة مقفولة. بس اعملها: المرحلة دي هي اللي بتحوّل القراية لـ ",
     "Content unavailable": "المحتوى مش متاح",
