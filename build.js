@@ -81,7 +81,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js', 'rm-disclaimer.js',
+['app.js', 'styles.css', 'rm.css', 'rm-config.js', 'rm-cloud.js', 'rm-cert.js', 'rm-disclaimer.js', 'rm-pages.js',
  'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
@@ -232,6 +232,28 @@ write(path.join('ar', 'disclaimer', 'index.html'), page({
   title: 'الاستخدام المسؤول للمحتوى - رود ماب',
   description: 'مسارات الأمن في رود ماب ليه، ومش ليه، وفين مسؤوليتنا بتخلص.',
   canonical: BASE + '/ar/disclaimer', ogImage: BASE + '/og.png', altUrl: BASE + '/disclaimer'
+}));
+
+// about and FAQ
+write(path.join('about', 'index.html'), page({
+  title: 'About ROADMAP - free learning paths, built as a map',
+  description: 'What ROADMAP is, who stands behind it, why it exists, and how to use a path properly.',
+  canonical: BASE + '/about', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/about'
+}));
+write(path.join('ar', 'about', 'index.html'), page({
+  lang: 'ar', title: 'عن رود ماب - مسارات تعلّم مجانية كخريطة',
+  description: 'رود ماب إيه، ومين واقف وراه، وليه موجود، وإزاي تستخدم المسار صح.',
+  canonical: BASE + '/ar/about', ogImage: BASE + '/og.png', altUrl: BASE + '/about'
+}));
+write(path.join('faq', 'index.html'), page({
+  title: 'ROADMAP FAQ - free, accounts, progress, certificates',
+  description: 'Is it free, do you need an account, how progress and certificates work, and what the verification page proves.',
+  canonical: BASE + '/faq', ogImage: BASE + '/og.png', altUrl: BASE + '/ar/faq'
+}));
+write(path.join('ar', 'faq', 'index.html'), page({
+  lang: 'ar', title: 'أسئلة شائعة - رود ماب',
+  description: 'ببلاش؟ محتاج حساب؟ التقدّم والشهادة بيشتغلوا إزاي، وصفحة التحقق بتثبت إيه.',
+  canonical: BASE + '/ar/faq', ogImage: BASE + '/og.png', altUrl: BASE + '/faq'
 }));
 
 // 404
