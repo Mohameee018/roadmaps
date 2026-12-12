@@ -42,7 +42,8 @@
     fetch('/api/roadmap?op=credential&id=' + encodeURIComponent(publicId))
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        var list = (d && d.credential && d.credential.evidence) || (d && d.payload && d.payload.evidence) || [];
+        var vc = (d && (d.credential || d.payload)) || {};
+        var list = (vc.credentialSubject && vc.credentialSubject.evidence) || vc.evidence || [];
         if (!Array.isArray(list) || !list.length) return;
         var host = document.getElementById('ev-list');
         if (!host) return;
