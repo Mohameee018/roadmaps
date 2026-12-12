@@ -97,3 +97,32 @@ grant select, insert          on public.certificates to authenticated;
 -- through verify_certificate() only, which is granted above.
 revoke all on public.progress     from anon;
 revoke all on public.certificates from anon;
+
+-- ------------------------------------------------- signed credentials (2026-12-12)
+-- The certificate row is now issued by the site's own server, which signs it.
+-- A row without a signature is not a certificate, so the browser loses the right
+-- to insert one: only the service role (server-side) can.
+alter table public.certificates add column if not exists credential_jwt     text;
+alter table public.certificates add column if not exists credential_payload jsonb;
+alter table public.certificates add column if not exists credential_sha256  text;
+alter table public.certificates add column if not exists credential_kid     text;
+alter table public.certificates add column if not exists signed_at         timestamptz;
+
+drop policy if exists "insert own certificates" on public.certificates;
+revoke insert on public.certificates from authenticated;
+
+-- the public read for the credential file: returns only the signed artefact
+create or replace function public.credential_record(p_id text)
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'public_id', c.public_id,
+    'credential_jwt', c.credential_jwt,
+    'credential_sha256', c.credential_sha256,
+    'issued_at', c.issued_at
+  )
+  from public.certificates c
+  where upper(c.public_id) = upper(trim(p_id))
+  limit 1;
+$$;
+revoke all on function public.credential_record(text) from public;
+grant execute on function public.credential_record(text) to anon, authenticated;
