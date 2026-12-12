@@ -81,7 +81,7 @@
       return '<section class="disc-sec"><div class="eyebrow">' + String(i + 1).padStart(2, '0') + '</div><h2>' + esc(b.h) + '</h2><p>' + esc(b.p) + '</p></section>';
     }).join('');
     document.getElementById('app').innerHTML = header() +
-      '<main class="detail"><a class="back" href="/">← ' + L('All roadmaps', 'كل المسارات') + '</a>' +
+      '<main class="detail"><a class="back" href="/">' + (AR ? '→ ' : '← ') + L('All roadmaps', 'كل المسارات') + '</a>' +
       '<div class="disc-head"><div class="eyebrow">' + esc(c.eyebrow) + '</div><h1>' + esc(c.title) + '</h1><p class="lead">' + esc(c.lead) + '</p></div>' +
       '<div class="disc-body">' + body + '</div>' +
       '<div class="about-cta"><a class="primary" href="/#paths">' + L('Explore the roadmaps ↗', 'استكشف المسارات ↗') + '</a></div>' +
@@ -95,7 +95,7 @@
       return '<details class="faq-item"' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(it.q) + '</span><i>+</i></summary><p>' + esc(it.a) + '</p></details>';
     }).join('');
     document.getElementById('app').innerHTML = header() +
-      '<main class="detail"><a class="back" href="/">← ' + L('All roadmaps', 'كل المسارات') + '</a>' +
+      '<main class="detail"><a class="back" href="/">' + (AR ? '→ ' : '← ') + L('All roadmaps', 'كل المسارات') + '</a>' +
       '<div class="disc-head"><div class="eyebrow">' + esc(c.eyebrow) + '</div><h1>' + esc(c.title) + '</h1><p class="lead">' + esc(c.lead) + '</p></div>' +
       '<div class="faq-body">' + items + '</div></main>' + footer();
   }
