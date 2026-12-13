@@ -81,7 +81,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // static assets
-['app.js', 'styles.css', 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'og.png'].forEach(copy);
+['app.js', 'styles.css', 'roadmaps.json', 'roadmaps.ar.json', 'profile.json', 'profile.ar.json', 'og.png'].forEach(copy);
 for (const f of fs.readdirSync(path.join(ROOT, 'covers'))) copy(path.join('covers', f));
 if (fs.existsSync(path.join(ROOT, 'og'))) for (const f of fs.readdirSync(path.join(ROOT, 'og'))) copy(path.join('og', f));
 
