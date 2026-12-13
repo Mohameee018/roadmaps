@@ -221,6 +221,26 @@ write(path.join('certificate', 'index.html'), page({
   canonical: BASE + '/certificate', ogImage: BASE + '/og.png', robots: 'noindex, nofollow'
 }));
 
+// the same three pages in Arabic: an Arabic reader must never land on an English sheet
+write(path.join('ar', 'account', 'index.html'), page({
+  lang: 'ar',
+  title: 'حسابك - رود ماب',
+  description: 'ادخل عشان تحفظ مراحلك على كل الأجهزة وتستلم الشهادة اللي استحقيتها.',
+  canonical: BASE + '/ar/account', ogImage: BASE + '/og.png', robots: 'noindex, follow', altUrl: BASE + '/account'
+}));
+write(path.join('ar', 'verify', 'index.html'), page({
+  lang: 'ar',
+  title: 'التحقق من شهادة - رود ماب',
+  description: 'اتأكد إن شهادة إتمام من رود ماب حقيقية، واعرف صاحبها والمراحل اللي خلّصها.',
+  canonical: BASE + '/ar/verify', ogImage: BASE + '/og.png', robots: 'noindex, nofollow', altUrl: BASE + '/verify'
+}));
+write(path.join('ar', 'certificate', 'index.html'), page({
+  lang: 'ar',
+  title: 'شهادتك - رود ماب',
+  description: 'شهادة إتمام مسارك في رود ماب، جاهزة تتنزّل PDF.',
+  canonical: BASE + '/ar/certificate', ogImage: BASE + '/og.png', robots: 'noindex, nofollow', altUrl: BASE + '/certificate'
+}));
+
 // disclaimer: a real page of its own, in both languages
 write(path.join('disclaimer', 'index.html'), page({
   title: 'Using this material responsibly - ROADMAP',
