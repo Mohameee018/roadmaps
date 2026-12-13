@@ -9,12 +9,12 @@
     "outcome": "بورتفوليو Fusion تقني: شغل SQL و PL/SQL، تقريرين، تحميل FBDI وتكاملين شغّالين، وكمان المفردات اللي تعدّي بيها إنترفيو وظيفة استشاري Fusion تقني مبتدئ.",
     "stops": [
       {
-        "title": "Programming fundamentals and Git",
-        "skill": "Write code before you touch an ERP",
-        "detail": "Variables, conditions, loops, functions, arrays, objects and debugging, in JavaScript so the same thinking carries into REST and Visual Builder later. Then Git and GitHub: commits, branches, pull requests, and a README that explains what a project does.",
-        "task": "Write two small programs from scratch - one that cleans a messy CSV and one that converts it to JSON - and put both on GitHub with real commit history.",
-        "portfolio": "Two GitHub repos, each with a README",
-        "requirement": "None, start here",
+        "title": "أساسيات البرمجة و Git",
+        "skill": "اكتب كود قبل ما تلمس ERP",
+        "detail": "المتغيرات والشروط واللفات والدوال والمصفوفات والكائنات والتصحيح، بـ JavaScript عشان نفس التفكير يمشي معك بعدين في REST و Visual Builder. وبعدها Git و GitHub: commits و branches و pull requests و README بيشرح المشروع بيعمل إيه.",
+        "task": "اكتب برنامجين صغيرين من الأول: واحد بينضّف CSV مليان مشاكل وواحد بيحوّله JSON، وحط الاتنين على GitHub بتاريخ commits حقيقي.",
+        "portfolio": "ريبوهين على GitHub، كل واحد ب README",
+        "requirement": "مفيش، ابدأ هنا",
         "resources": [
           {
             "label": "Elzero: Learn JavaScript in Arabic (full playlist)",
@@ -25,27 +25,28 @@
             "url": "https://elzero.org/courses/git-and-github"
           }
         ],
-        "duration": "3-4 weeks",
+        "duration": "3-4 أسابيع",
         "tasks": [
-          "Write a program that reads a messy CSV and prints a cleaned version",
-          "Change it to output JSON instead of text",
-          "Push both to GitHub with at least five commits and a README"
-        ]
+          "اكتب برنامج بيقرا CSV مليان مشاكل ويطبع نسخة نضيفة",
+          "اكتب برنامج بيحوّل نفس البيانات لـ JSON",
+          "ارفع الاتنين على GitHub بـ README و commits حقيقية"
+        ],
+        "translated": true
       },
       {
-        "title": "SQL and relational databases",
-        "skill": "The one skill every Oracle posting tests",
-        "detail": "SELECT, joins, GROUP BY, subqueries, window functions, indexes and reading an execution plan. Practise on Oracle Database Free or Oracle Live SQL, not on MySQL: the dialect and the optimiser are what interviewers probe.",
-        "task": "Model a small sales schema and write 25 queries against it, including three that need a window function and one you make faster with an index.",
-        "portfolio": "SQL workbook repo: schema, queries, results",
-        "requirement": "Milestone 1",
+        "title": "SQL وقواعد البيانات العلائقية",
+        "skill": "المهارة اللي كل إعلان Oracle بيختبرها",
+        "detail": "SELECT والـ joins و GROUP BY والاستعلامات الفرعية و window functions والفهارس وقراية execution plan. اتمرن على Oracle Database Free أو Oracle Live SQL، مش على MySQL: اللهجة مختلفة والمقابلات بتسأل بلهجة Oracle.",
+        "task": "صمّم سكيما مبيعات صغيرة واكتب عليها 25 استعلام، منهم تلاتة محتاجين window function وواحد تحسّنه بفهرس.",
+        "portfolio": "ريبو شغل SQL: السكيما والاستعلامات والنتايج",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Omar El-Taher: SQL from zero to professional (Arabic, 3.5h)",
             "url": "https://www.youtube.com/watch?v=tglqvWmH4AM"
           }
         ],
-        "duration": "4-6 weeks",
+        "duration": "4-6 أسابيع",
         "certificate": {
           "name": "Fusion Cloud Applications ERP Process Essentials",
           "code": "1Z0-1160-1",
@@ -56,39 +57,41 @@
           "linkLabel": "Open this exam on Oracle MyLearn"
         },
         "tasks": [
-          "Create a small database and load a public dataset into it",
-          "Write ten queries: a join, a GROUP BY, a subquery and a window function",
-          "Save them in one .sql file with a comment explaining each"
-        ]
+          "صمّم سكيما مبيعات فيها 4 جداول وعلاقات",
+          "اكتب 25 استعلام منهم window function واحد على الأقل",
+          "حسّن استعلام بفهرس وقارن الخطة قبل وبعد"
+        ],
+        "translated": true
       },
       {
         "title": "PL/SQL",
-        "skill": "Procedures, functions, cursors and triggers",
-        "detail": "Anonymous blocks, procedures, functions, packages, cursors, exception handling and triggers. This is the layer that Fusion extensions, data fixes and custom validations are written in.",
-        "task": "Build a package that validates and loads a CSV into three related tables with row-level error logging, plus a trigger that stamps audit columns.",
-        "portfolio": "PL/SQL package repo with a run script",
-        "requirement": "Milestone 2",
+        "skill": "إجراءات ودوال و cursors و triggers",
+        "detail": "البلوكات المجهولة والإجراءات والدوال والحزم والـ cursors ومعالجة الأخطاء والـ triggers. دي الطبقة اللي توسّعات Fusion والتصحيحات والتحققات المخصصة بتتبني عليها.",
+        "task": "ابنِ package بيتحقق من CSV ويحمّله في تلات جداول مترابطة مع تسجيل أخطاء لكل صف، و trigger بيختم أعمدة التدقيق.",
+        "portfolio": "ريبو package PL/SQL ومعاه سكريبت تشغيل",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "NIC IT ACADEMY: Oracle PL/SQL full course (11h)",
             "url": "https://www.youtube.com/watch?v=9ic3KEH4Ah4"
           }
         ],
-        "duration": "4-6 weeks",
+        "duration": "4-6 أسابيع",
         "tasks": [
-          "Write a procedure that takes a date range and returns a total",
-          "Write a function and call it from a SELECT",
-          "Add a trigger that logs every change to one table"
-        ]
+          "اكتب procedure بتحمّل ملف في جدول مع log للأخطاء",
+          "جمّع الشغل في package فيه procedure و function",
+          "ضيف trigger بيختم تاريخ الإنشاء والتعديل"
+        ],
+        "translated": true
       },
       {
-        "title": "Oracle Cloud foundations",
-        "skill": "Know the platform Fusion runs on",
-        "detail": "OCI regions, compartments, IAM policies, compute, storage, networking basics and the Free Tier. Enough to explain where a Fusion pod lives, how SSO and networking reach it, and what an integration actually runs on.",
-        "task": "Open a Free Tier account, create a compartment and a policy, deploy one compute instance, and write a one-page architecture note.",
-        "portfolio": "One-page OCI architecture note",
-        "requirement": "None",
-        "duration": "2-3 weeks",
+        "title": "أساسيات Oracle Cloud",
+        "skill": "اعرف المنصة اللي Fusion بيشتغل عليها",
+        "detail": "مناطق OCI والـ compartments وسياسات IAM والحوسبة والتخزين وأساسيات الشبكات والـ Free Tier. كفاية عشان تشرح فين بيقعد Fusion pod وإزاي SSO والشبكة بيوصلوا له.",
+        "task": "افتح حساب Free Tier، اعمل compartment وسياسة، وانشر compute instance واحدة، واكتب ملاحظة معمارية في صفحة.",
+        "portfolio": "ملاحظة معمارية OCI في صفحة",
+        "requirement": "مفيش",
+        "duration": "2-3 أسابيع",
         "certificate": {
           "name": "OCI Foundations Associate",
           "code": "1Z0-1085-26",
@@ -105,38 +108,40 @@
           }
         ],
         "tasks": [
-          "Open a Free Tier account, then create a compartment and a policy",
-          "Deploy one compute instance and connect to it over SSH",
-          "Write a one-page note: where a Fusion pod lives, how SSO reaches it"
-        ]
+          "افتح حساب OCI Free Tier واعمل compartment",
+          "انشر compute instance وقدر توصلها",
+          "اكتب ملاحظة معمارية تشرح الأجزاء"
+        ],
+        "translated": true
       },
       {
-        "title": "REST APIs, JSON and Postman",
-        "skill": "How everything talks to Fusion",
-        "detail": "HTTP verbs, status codes, auth headers, pagination and JSON payloads. Collections, variables and environments in Postman, then reading Fusion's own REST documentation and the erpIntegrations endpoint.",
-        "task": "Call five endpoints from Fusion's REST documentation, export the Postman collection, and write up one call that needed pagination and one that needed a request payload.",
-        "portfolio": "Exported Postman collection plus short notes",
-        "requirement": "None",
+        "title": "REST APIs و JSON و Postman",
+        "skill": "كل حاجة بتتكلم مع Fusion إزاي",
+        "detail": "أفعال HTTP وأكواد الحالة وهيدرز المصادقة والـ pagination و JSON. مجموعات Postman والمتغيرات والبيئات، وبعدها تقرا توثيق REST بتاع Fusion وتستخدمه.",
+        "task": "نادي على خمس endpoints من توثيق Fusion، وصدّر مجموعة Postman، واكتب عن نداء محتاج pagination ونداء محتاج توكن.",
+        "portfolio": "مجموعة Postman مُصدّرة ومعاها ملاحظات قصيرة",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "freeCodeCamp: Postman and API testing (2h)",
             "url": "https://www.youtube.com/watch?v=VywxIQ2ZXw4"
           }
         ],
-        "duration": "2-3 weeks",
+        "duration": "2-3 أسابيع",
         "tasks": [
-          "Call two public APIs in Postman and save both in one collection",
-          "Authenticate one with a token and store the token as a variable",
-          "Write a small script that reads a JSON response and prints one field"
-        ]
+          "نادي على 5 endpoints من توثيق Fusion",
+          "اتعامل مع pagination في نتيجة كبيرة",
+          "صدّر المجموعة واكتب ملاحظات الاستخدام"
+        ],
+        "translated": true
       },
       {
-        "title": "Fusion reports: BI Publisher and OTBI",
-        "skill": "The most common day-one task in a Fusion technical job",
-        "detail": "OTBI for subject-area analysis, dashboards and prompts; BI Publisher for data models, RTF and eText layouts, bursting and scheduled delivery. Learn which request belongs to which tool.",
-        "task": "Build one OTBI analysis with a dashboard prompt, and one BI Publisher report with an RTF layout and a scheduled delivery.",
-        "portfolio": "Two reports, screenshots, and the BI Publisher data model XML",
-        "requirement": "Milestone 2",
+        "title": "تقارير Fusion: BI Publisher و OTBI",
+        "skill": "أشهر مهمة في أول يوم شغل تقني على Fusion",
+        "detail": "OTBI لتحليل المناطق الموضوعية والداشبوردات والـ prompts؛ BI Publisher لـ data models وتخطيطات RTF و eText والـ bursting والتسليم المجدول. اتعلم إمتى تطلب OTBI وإمتى BI Publisher.",
+        "task": "ابنِ تحليل OTBI واحد مع dashboard prompt، وتقرير BI Publisher واحد بتخطيط RTF وتسليم مجدول.",
+        "portfolio": "تقريرين وصور شاشة و XML الـ data model",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Tech Leads IT: BI Publisher (1.5h)",
@@ -147,47 +152,49 @@
             "url": "https://www.youtube.com/watch?v=pNYJzatOCGQ"
           }
         ],
-        "duration": "4-6 weeks",
+        "duration": "4-6 أسابيع",
         "tasks": [
-          "Build one BI Publisher report from a SQL query and export it to PDF",
-          "Build one OTBI analysis and save it as a dashboard",
-          "Write which of the two you would use for a given request, and why"
-        ]
+          "ابنِ تحليل OTBI وضيف عليه prompt",
+          "ابنِ تقرير BI Publisher بتخطيط RTF",
+          "جدول تسليم التقرير وأثبت إنه وصل"
+        ],
+        "translated": true
       },
       {
-        "title": "Data loading: FBDI and HDL",
-        "skill": "Getting data in and out without touching the UI",
-        "detail": "FBDI templates, the macro-enabled spreadsheet, UCM upload, the load interface and the import job, plus HDL for HCM. The real skill is reading a rejected row and knowing why.",
-        "task": "Load 200 suppliers through FBDI end to end, then write up the three most common rejections you hit and how you fixed each one.",
-        "portfolio": "FBDI load pack: templates, job logs, error write-up",
-        "requirement": "Milestones 2 and 3",
+        "title": "تحميل البيانات: FBDI و HDL",
+        "skill": "تدخّل وتطلّع بيانات من غير ما تلمس الواجهة",
+        "detail": "قوالب FBDI والملف الإكسل بالماكرو ورفع UCM وواجهة التحميل ومهمة الاستيراد، ومعاها HDL لـ HCM. المهارة الحقيقية هي إنك تقرا صف مرفوض وتعرف سببه.",
+        "task": "حمّل 200 مورد عن طريق FBDI من الأول للآخر، وبعدين اكتب أشهر تلات أسباب رفض قابلتها وإزاي صلّحت كل واحد.",
+        "portfolio": "حزمة تحميل FBDI: القوالب و logs المهمة وكتابة الأخطاء",
+        "requirement": "مراحل 2 و 3",
         "resources": [
           {
             "label": "Tech Leads IT: FBDI and HDL (55 min)",
             "url": "https://www.youtube.com/watch?v=YSkhCBH7ro8"
           }
         ],
-        "duration": "3-4 weeks",
+        "duration": "3-4 أسابيع",
         "tasks": [
-          "Download one FBDI template and fill it with five valid rows",
-          "Load it, read the import results, fix one rejected row",
-          "Do the same for one HDL file (a worker or a job)"
-        ]
+          "جهّز قالب FBDI ببيانات صحيحة",
+          "ارفع الملف ونفّذ مهمة الاستيراد",
+          "اقرا صفوف الرفض وصلّحها وأعد التحميل"
+        ],
+        "translated": true
       },
       {
         "title": "Oracle Integration Cloud",
-        "skill": "Connect Fusion to everything else",
-        "detail": "Integrations, connections, app-driven and scheduled orchestration, mappings, lookups, fault handling and the OIC monitoring console. This is where the technical consultant title starts to mean something.",
-        "task": "Build two integrations: a scheduled one that pulls Fusion invoices and posts them to a REST endpoint, and an app-driven one that creates a Fusion record when an external event fires. Both with fault handling.",
-        "portfolio": "Two exported integration archives plus a design note",
-        "requirement": "Milestone 5",
+        "skill": "وصّل Fusion بأي حاجة تانية",
+        "detail": "التكاملات والاتصالات والـ orchestration المجدول والمدفوع بالتطبيق والـ mappings والـ lookups ومعالجة الأخطاء وكونسول المراقبة في OIC. هنا بيبان الفرق بين تقني وبين واحد بيعمل شغل يدوي.",
+        "task": "ابنِ تكاملين: واحد مجدول بيسحب فواتير Fusion ويبعتها لـ REST endpoint، وواحد مدفوع بتطبيق بيعمل سجل في Fusion.",
+        "portfolio": "أرشيفين تكامل مُصدّرين ومعاهم ملاحظة تصميم",
+        "requirement": "مرحلة 5",
         "resources": [
           {
             "label": "Fox Oracle Apps: Oracle Integration Cloud (15 days)",
             "url": "https://www.youtube.com/watch?v=lvQDvxcWPbc"
           }
         ],
-        "duration": "5-7 weeks",
+        "duration": "5-7 أسابيع",
         "certificate": {
           "name": "OCI Application Integration Professional",
           "code": "1Z0-1042-26",
@@ -198,18 +205,19 @@
           "linkLabel": "Open this exam on Oracle MyLearn"
         },
         "tasks": [
-          "Build an integration that reads from a REST API and writes to a file",
-          "Add a scheduled run and check the activity log",
-          "Document the flow in five lines: trigger, mapping, target, error path"
-        ]
+          "ابنِ تكامل مجدول من Fusion لـ REST endpoint",
+          "ابنِ تكامل مدفوع بتطبيق بيكتب في Fusion",
+          "ضيف معالجة أخطاء واختبر حالة فشل"
+        ],
+        "translated": true
       },
       {
-        "title": "Visual Builder extensions",
-        "skill": "Custom UI inside Fusion without forking it",
-        "detail": "VBCS projects, REST-backed business objects, page design, and embedding an extension into a Fusion page with the App UI extension framework. Also when you should say no to customising.",
-        "task": "Build one VBCS app that reads and writes a Fusion business object, then embed it as an extension inside a Fusion page.",
-        "portfolio": "VBCS app plus a screenshot of it embedded in Fusion",
-        "requirement": "Milestone 5",
+        "title": "توسّعات Visual Builder",
+        "skill": "واجهة مخصصة جوه Fusion من غير ما تنسخه",
+        "detail": "مشاريع VBCS والكائنات المبنية على REST وتصميم الصفحات، وتضمين التوسّع جوه صفحة Fusion بـ App UI extension framework. وكمان امتى تقول لأ لعمل واجهة مخصصة.",
+        "task": "ابنِ تطبيق VBCS بيقرا ويكتب كائن أعمال في Fusion، وبعدين ضمّه كتوسّع جوه صفحة Fusion.",
+        "portfolio": "تطبيق VBCS وصورة له مضمّن في Fusion",
+        "requirement": "مرحلة 5",
         "resources": [
           {
             "label": "BEENUM: Visual Builder from scratch (3h)",
@@ -224,26 +232,28 @@
             "url": "https://www.youtube.com/playlist?list=PLDoPjvoNmBAzjsz06gkzlSrlev53MGIKe"
           }
         ],
-        "duration": "4-5 weeks",
+        "duration": "4-5 أسابيع",
         "tasks": [
-          "Build one page in Visual Builder that lists data from a REST endpoint",
-          "Add a form that posts a new record back",
-          "Deploy it and open it from a second device"
-        ]
+          "ابنِ تطبيق VBCS بيقرا كائن من Fusion",
+          "خليه يكتب تعديل في نفس الكائن",
+          "ضمّنه كتوسّع في صفحة Fusion"
+        ],
+        "translated": true
       },
       {
-        "title": "What comes next",
-        "skill": "Stay current after the first job",
-        "detail": "Redwood UX in Fusion, AI agents and the Fusion AI Agent Studio, Autonomous Database, and where the Oracle ecosystem is heading. Follow Oracle's own release notes rather than course sites, which lag by a year.",
-        "task": "Write a one-page note on what you would learn next and why, based on Oracle's current release notes.",
-        "portfolio": "One-page direction note",
-        "requirement": "None",
-        "duration": "ongoing",
+        "title": "اللي بعد كده",
+        "skill": "تفضل محدّث بعد أول وظيفة",
+        "detail": "واجهة Redwood في Fusion ووكلاء الذكاء الاصطناعي و Fusion AI Agent Studio و Autonomous Database، وإلى فين منظومة Oracle ماشية. اتبع release notes بتاعة Oracle نفسها بدل ما تعتمد على كورسات قديمة.",
+        "task": "اكتب ملاحظة في صفحة عن اللي هتتعلمه بعد كده وليه، مبني على release notes الحالية لـ Oracle.",
+        "portfolio": "ملاحظة اتجاه في صفحة",
+        "requirement": "مفيش",
+        "duration": "مستمر",
         "tasks": [
-          "Pick the module you want to specialise in and write why",
-          "Collect five Cairo job ads for that role and list what they repeat",
-          "Set a date for your first application and put it in your calendar"
-        ]
+          "اقرا آخر release notes لـ Fusion",
+          "اختار موضوعين يستاهلوا وقتك واكتب السبب",
+          "حدّد خطة الشهور الستة الجاية"
+        ],
+        "translated": true
       }
     ],
     "cover": "/covers/oracle-fusion-technical.svg",
@@ -287,7 +297,8 @@
           "اشرح رحلة طلب HTTPS من المتصفح للسيرفر من غير ملاحظات",
           "خد الترافيك نفسه في Wireshark وسمّي كل باكت",
           "اشرح الفرق بين TCP و UDP بمثال شفته بنفسك"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "Linux من التيرمنال",
@@ -311,7 +322,8 @@
           "اتحرك في الملفات وغيّر الصلاحيات من التيرمنال بس",
           "اقرا log وافلتره بالأوامر وتلاقي السطر المهم",
           "ثبّت أداة من الحزم واشرح عملت إيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "أساسيات الأمن وخريطة التهديدات",
@@ -347,7 +359,8 @@
           "اشرح CIA triad بمثال من شركة حقيقية",
           "سمّي مراحل الهجوم بترتيبها والضابط اللي بيوقف كل واحدة",
           "اكتب threat model لشركة صغيرة ب خمس أصول وتلات هجمات"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "الفريق الأزرق: الـ SOC بيشتغل إزاي",
@@ -371,7 +384,8 @@
           "صنّف 15 تنبيه واكتب الحكم والدليل لكل واحد",
           "اكتب استعلام SIEM بيطلّع محاولات الدخول الفاشلة",
           "اكتب تقرير حادثة واحد بالشكل اللي الشركات بتقراه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "أمن تطبيقات الويب",
@@ -395,7 +409,8 @@
           "حل 20 لاب apprentice واكتب البايلود اللي نجح",
           "اشرح لكل لاب ليه الثغرة موجودة وإزاي تتصلّح",
           "اختار 3 لابات واكتبهم بشكل تقرير احترافي"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "لابات عملية: أول ماكينات ليك",
@@ -428,7 +443,8 @@
           "خلّص 10 غرف TryHackMe مبتدئين واكتب كل واحدة",
           "خلّص 5 ماكينات من HTB Starting Point",
           "خلي عندك ليستة بالتقنيات اللي عملتها فعلًا"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "السكريبتنج: Python و Bash لشغل الأمن",
@@ -448,7 +464,8 @@
           "اكتب سكريبت بيقرا auth log ويطلّع الـ IPs اللي فشلت كتير",
           "اكتب سكريبت بينادي API ويحفظ النتيجة في CSV",
           "حط الاتنين على GitHub بـ README حد يفهمه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "أساسيات السحابة والهوية",
@@ -477,7 +494,8 @@
           "خلّص مسار SC-900 على Microsoft Learn",
           "اكتب قايمة IAM لشركة 50 شخص",
           "اشرح إيه اللي العميل مسؤول عنه وإيه اللي السحابة مسؤولة عنه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "اختار تخصصك",
@@ -491,7 +509,8 @@
           "اختار تخصص واحد واكتب السبب",
           "لاقي تلات إعلانات وظايف حقيقية وقارن مهاراتهم بمهاراتك",
           "اكتب الفراغ اللي لازم تسده قبل التقديم"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "معمل البيت والبورتفوليو",
@@ -505,7 +524,8 @@
           "جهّز معمل صغير تقدر تعيد التجارب عليه",
           "اختار أحسن 5 تقارير وسكريبتين ونضّفهم",
           "اكتب README بيشرح كل ملف في دقيقة"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "قدّم وخلّيك محدّث",
@@ -519,7 +539,8 @@
           "حدّث الـ CV والـ LinkedIn بالتقارير اللي عملتها",
           "قدّم على 10 وظايف وسجّل رد كل واحدة",
           "تابع مصدرين بس بانتظام وخلّي الباقي"
-        ]
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -582,7 +603,8 @@
           "نصّب Kali على ماكينة وهمية وخد snapshot قبل ما تغيّر أي حاجة",
           "حطّ هدف ضعيف على شبكة داخلية معزولة وأثبت إن الماكينتين بيوصلوا لبعض",
           "اكتب صفحة قواعد اشتراك: النطاق والتواريخ وإيه اللي برّه الحدود ومين تتصل بيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "Linux والـ shell اللي هتعيش فيه",
@@ -606,7 +628,8 @@
           "اتحرك في الملفات واعمل نسخ ونقل وحذف من الـ shell بس",
           "اقرا وغيّر الصلاحيات، واشرح 755 و 644 معناهم إيه لملف",
           "وصّل log على grep و cut و sort لحد ما تجاوب سؤال عنه في سطر واحد"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "أساسيات الشبكات",
@@ -635,7 +658,8 @@
           "خد TCP handshake كامل وسمّي كل باكت بترتيبه",
           "اشرح DNS من المتصفح لحد الإجابة، من غير ملاحظات",
           "اقرا capture من Wireshark على البارد وقول الماكينة كانت بتعمل إيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "البرمجة: Python للاستطلاع والأدوات",
@@ -663,7 +687,8 @@
           "اقرا ملف فيه hosts ولف عليهم واطبع حاجة مفيدة عن كل واحد",
           "افتح TCP connection لبورت في Python واتعامل مع حالة إنه مقفول",
           "اكتب النتيجة في CSV حد غير تقني يقدر يفتحه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "اختراق شبكة الواي فاي",
@@ -716,7 +741,8 @@
           "شغّل كارت الشبكة في mode المراقبة والتقط الترافيك حوالين شبكتك",
           "امسك handshake لـ WPA2 واكسره بقايمة كلمات",
           "اكتب التلات حاجات اللي كانت هتمنع الكسر ده"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "رسم خريطة الشبكة: الاستطلاع من الداخل",
@@ -752,7 +778,8 @@
           "اكتشف كل الأجهزة الحيّة على الشبكة من غير ما تفتح بورت",
           "افحص البورتات المفتوحة واعرف الخدمة والإصدار ورا كل واحد",
           "رتّب الأجهزة حسب اللي يستاهل وقتك، واكتب السبب"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "رجل في المنتصف: تملك الترافيك جوه الشبكة",
@@ -788,7 +815,8 @@
           "اعمل ARP poisoning بين جهازين في معملك وشوف الترافيك",
           "اعترض بيانات تسجيل دخول على HTTP في معملك واشرح ليه اتعرضت",
           "وقّف الهجوم وارجّع الجداول لحالتها"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "كشف تسميم الشبكة والحماية منه",
@@ -820,7 +848,8 @@
           "اعمل lab سويتش (GNS3 أو EVE-NG) فيه DHCP snooping",
           "أثبت إن ARP poisoning بيتمنع لما DAI شغّال",
           "اكتب إيه اللي الـ SOC بيشوفه في اللوجات لما الهجوم بيحصل"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "عادة المعمل: TryHackMe و Hack The Box والحلول",
@@ -852,7 +881,8 @@
           "احجز ساعتين ثابتين في الأسبوع لماكينة أو room، وحافظ عليهم",
           "اكتب التقرير في نفس اليوم بكلامك، حتى لو احتجت مساعدة",
           "خلي عندك ليستة بالتقنيات اللي عملتها فعلًا، مش اللي اتفرجت عليها"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "هجمات جهة السيرفر: السيطرة على جهاز",
@@ -888,7 +918,8 @@
           "اعرف الخدمة والإصدار ورا كل بورت مفتوح في معملك",
           "اختار ثغرة مناسبة ونفّذها ووصّل لـ shell",
           "اكتب إزاي كان يتصلّح: تحديث، إعداد، ولا إيه بالظبط"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "هجمات جهة العميل: المستخدم هو الباب",
@@ -924,7 +955,8 @@
           "جهّز بايلود في شكل ملف يفتحه المستخدم",
           "وصّل لـ shell من خلاله على ماكينة في معملك",
           "اكتب التلات حاجات اللي كانت هتوقفك في شركة حقيقية"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "الهندسة الاجتماعية",
@@ -952,7 +984,8 @@
           "اكتب pretext واقعي لبريد معملك",
           "جهّز صفحة تسجيل دخول مزيفة وشوف مين بيدخل بياناته",
           "اكتب إزاي التوعية والتحقق الثنائي بيمنعوا الحملة دي"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "بعد الاختراق: تصعيد الصلاحيات والبقاء",
@@ -1001,7 +1034,8 @@
           "صعّد الصلاحيات على Windows و Linux في معملك",
           "لاقي بيانات دخول في ملفات أو ذاكرة أو registry",
           "اكتب إزاي المدافع كان هيلاحظ كل خطوة"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "Active Directory ومؤسسة Windows",
@@ -1029,7 +1063,8 @@
           "ابنِ domain controller وماكينة في المعمل وضم الماكينة للدومين",
           "اعمل service account بكلمة سر ضعيفة واعمله roast، واشرح ليه نجح",
           "شغّل BloodHound واكتب الطريق لـ domain admin قبل ما تحاول تمشيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "أساسيات الويب: HTTP والجلسات والـ APIs",
@@ -1057,7 +1092,8 @@
           "اقرا request و response كاملين في dev tools وسمّي كل هيدر مهم",
           "سجّل دخول على موقع تملكه، لاقي كوكي الجلسة، وقول إيه اللي هيبوظ لو مسحتها",
           "أعد تنفيذ request بـ curl وغيّر قيمة وشوف السيرفر بيثق في إيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "اختراق المواقع: أكبر سطح هجوم هتقابله",
@@ -1097,7 +1133,8 @@
           "لاقي ثغرة access control في لاب واشرح السبب",
           "لاقي ضعف في authentication واكتب خطوات إعادة الإنتاج",
           "اكتب إصلاح لكل واحدة فيهم"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "استطلاع المواقع",
@@ -1133,7 +1170,8 @@
           "اعرف التقنيات المستخدمة في تطبيق معملك",
           "اعمل brute force للمسارات بقايمة كلمات وافلتر النتايج",
           "اكتب إيه اللي كل نتيجة بتقوله عن التطبيق"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "ثغرات رفع الملفات وتنفيذ الكود عن بعد",
@@ -1165,10 +1203,11 @@
           "اكسر تحقق نوع الملف في لاب",
           "وصّل لـ reverse shell من الملف المرفوع",
           "اكتب الإصلاح: تحقق حقيقي، تخزين برّه الـ webroot، وأسماء عشوائية"
-        ]
+        ],
+        "translated": true
       },
       {
-        "title": "SQL Injection",
+        "title": "حقن SQL (SQL Injection)",
         "skill": "الكلاسيكية اللي لسه بتدفع",
         "detail": "إزاي الكويري بيتبني، وإزاي علامة تنصيص واحدة بتكسره، وفين توصل: تجاوز تسجيل الدخول، سحب بيانات، قراية ملفات. وبعدين الإصلاح، وهو parameterised queries مش فلتر بيشيل كلمات.",
         "task": "خلّص كل لابات SQL injection على PortSwigger لحد المستوى المتقدّم، وبعدين شغّل sqlmap على لاب واحد واشرح عمل إيه غير اللي عملته بأيدك.",
@@ -1193,10 +1232,11 @@
           "تجاوز تسجيل دخول بعلامة تنصيص واحدة واشرح الكويري وراها",
           "اسحب جدول بهجوم union بأيدك",
           "اكتب الكويري الـ parameterised اللي بيصلّحها"
-        ]
+        ],
+        "translated": true
       },
       {
-        "title": "Cross-site scripting",
+        "title": "تثبيت سكربتات عبر المواقع (XSS)",
         "skill": "لما الموقع بيشغّل كودك في متصفح حد تاني",
         "detail": "XSS هو إن الموقع ياخد مدخلاتك ويحطها في الصفحة من غير تأمين، فالكود بتاعك بيشتغل عند المستخدم التاني. المرحلة دي عن الأنواع التلاتة، والاستغلال، وإزاي الحماية الحقيقية بتتعمل.",
         "task": "خلّص لابات XSS على PortSwigger، واعمل استغلال واحد يسرق كوكي جلسة على تطبيق معملك، وبعدين اقفل الثغرة.",
@@ -1217,7 +1257,8 @@
           "لاقي reflected XSS و stored XSS في لابات",
           "اسرق كوكي جلسة على تطبيق معملك وأثبت الأثر",
           "اكتب الإصلاح: ترميز المخرجات و CSP و HttpOnly"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "فحص المواقع بسرعة: الأتمتة والتقرير",
@@ -1262,7 +1303,8 @@
           "شغّل ZAP و nuclei على تطبيق معملك",
           "افصل كل نتيجة وهمية واكتب ليه استبعدتها",
           "اكتب التقرير بالنتايج الحقيقية بس"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "التقرير: المنهجية والخطورة والإصلاح",
@@ -1294,7 +1336,8 @@
           "اكتب الملخص التنفيذي الأول، لقاري مش هيشوف بايلود",
           "حط لكل نتيجة دليل وخطورة تدافع عنها وإصلاح ينفّذ",
           "ضيف لكل نتيجة المدافع كان هيشوف إيه وإيه اللي لازم ينبّه عليه"
-        ]
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -1341,7 +1384,8 @@
           "اكتب صفحة قواعد اشتراك لمعملك: النطاق والتواريخ وإيه اللي برّه الحدود ومين تتصل بيه",
           "ابنِ المعمل: ماكينة مهاجم وهدف Windows وهدف Linux على شبكة معزولة، وخد snapshot الأول",
           "اكتب قواعد النظافة اللي هتحافظ عليها: إيه اللي متلمسهوش أبدًا وإيه اللي متكرروش"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "البرمجة وداخل النظام اللي الإكسبلويت محتاجه",
@@ -1373,7 +1417,8 @@
           "اكتب برنامج C بيقرا صيغة ملف ويطبع حقولها",
           "طلّع عملية ابن وكلمها على pipe، وبعدين اعمل نفس الحاجة على socket",
           "افتح برنامج من برامجك في Ghidra وسمّي كل دالة تقدر تفسّرها"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "الهندسة العكسية: تقرا باينري مش انت اللي كتبته",
@@ -1405,7 +1450,8 @@
           "حدّد المقارنة اللي بتحكم على crackme في Ghidra من غير ما تشغّلها",
           "لاقي نفس الفحص وقت التشغيل في x64dbg وغيّر الـ register اللي بيقرر",
           "اكتب سلوك باينري من الأسامبلي بس، وبعدين أكّده ديناميكي"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "تلف الذاكرة: overflow الستاك والحمايات",
@@ -1441,7 +1487,8 @@
           "وقّع باينري، لاقي الـ offset بالظبط للـ return address، وتحكّم فيه",
           "عدّي NX بـ ROP chain بنيتها من gadgets لقيتها بنفسك",
           "اشرح ASLR و stack canary بيوقفوا إيه، وإيه اللي بيكسر كل واحد فيهم"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "استغلال الهيب والحمايات الحديثة",
@@ -1478,7 +1525,8 @@
           "note": "Optional, and the only widely known certificate that tests exploit development rather than tool use: a 48-hour hands-on exam writing working exploits against hardened binaries. Worth it only if the two milestones above are something you want to do as a job, and nothing later in this track requires it.",
           "link": "https://www.offsec.com/courses/exp-301/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       },
       {
         "title": "تطوير البرمجيات الخبيثة: loaders والحقن والبقاء في الذاكرة",
@@ -1510,7 +1558,8 @@
           "ابنِ PE من السورس واشرح الهيدرز والـ sections وجدول الاستيراد",
           "اكتب loader بيفك تشفير البايلود في الذاكرة ويشغّله من غير ما يكتب ملف تنفيذي على الديسك",
           "احقن نفس البايلود في عملية تانية وقول المدافع هيشوف إيه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "السيطرة والتحكم: الـ beacons والبنية اللي وراها",
@@ -1538,7 +1587,8 @@
           "وصّل beacon من هدف Windows للـ C2 بتاعك عن طريق redirector",
           "غيّر البروفايل لحد ما الترافيك مبقاش يطابق التوقيع الافتراضي، وقول إيه اللي اتغيّر",
           "اكتب الكشف اللي كنت هتبنيه لـ beacon بتاعك لو كنت المدافع"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "تصعيد الصلاحيات على Windows و Linux",
@@ -1570,7 +1620,8 @@
           "خد هدف Linux من web shell لـ root، وسمّي الإعداد الغلط اللي سمح بده",
           "خد هدف Windows من مستخدم عادي لـ administrator من غير ثغرة kernel",
           "حوّل اللي عملته لقايمة فحوصات بتمشي بنفس الترتيب كل مرة"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "Active Directory: خريطة الهجوم",
@@ -1602,7 +1653,8 @@
           "ابنِ domain controller وماكينتين في المعمل وضمّهم للدومين",
           "اعمل جمع بـ SharpHound واقرا الرسمة قبل ما تشغّل أي هجوم",
           "امشي أقصر طريق لـ domain admin واكتب إصلاح كل خطوة"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "التحرك الجانبي والبقاء",
@@ -1634,7 +1686,8 @@
           "اتحرك لجهاز تاني ببيانات دخول مكسرتهاش، وقول استخدمت أي بروتوكول",
           "ثبّت بقاء على جهازين بميكانيزمين مختلفين",
           "اكتب سطر اللوج أو التليمتري اللي كل تقنية من التلاتة بتسيبه"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "التخفّي: AV و EDR و AMSI والحياة من أدوات النظام",
@@ -1666,7 +1719,8 @@
           "شغّل الـ loader بتاعك قدام Defender وسجّل هو رصد إيه بالظبط",
           "وصّل نفس السلوك من غير ما تكتب ملف مشبوه على الديسك",
           "اشرح AMSI و ETW بيشوفوا إيه، وده معناه إيه لـ implant بتاعك"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "الدخول الأول: التصيّد والبايلودات وباب الإنسان",
@@ -1698,7 +1752,8 @@
           "اعمل حملة واحدة على بريد معملك واقرا نتيجتها بصراحة",
           "وصّل بايلود واحد بيعدّي فلترة الإيميل في معملك",
           "اكتب التلات ضوابط اللي كانت هتوقف حملتك انت"
-        ]
+        ],
+        "translated": true
       },
       {
         "title": "عمليات الفريق الأحمر: محاكاة الخصم والتقرير",
@@ -1743,7 +1798,8 @@
           "note": "Optional, and the certificate that matches this track rather than the ethical one: a 48-hour exam of evasion, Active Directory and command and control. Sit it only after the AD, evasion and operations milestones, and only if red team work is the job you want.",
           "link": "https://www.offsec.com/courses/pen-300/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -1764,13 +1820,13 @@
     "outcome": "دراستين حالة مفصّلتين لمنتج، وبروتوتايب قابل للضغط.",
     "stops": [
       {
-        "title": "Design Thinking",
-        "skill": "Understand problems and users",
-        "detail": "Research, interviews, personas and journey mapping.",
-        "task": "Interview three potential users.",
-        "portfolio": "Research snapshot",
-        "duration": "2 weeks",
-        "requirement": "Optional",
+        "title": "التفكير التصميمي",
+        "skill": "تفهم المشاكل والمستخدمين",
+        "detail": "البحث والمقابلات و personas و journey mapping.",
+        "task": "قابل تلات مستخدمين محتملين.",
+        "portfolio": "لقطة بحث",
+        "duration": "أسبوعين",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "IBM Enterprise Design Thinking - the framework and free SkillsBuild course",
@@ -1782,19 +1838,20 @@
           }
         ],
         "tasks": [
-          "Interview three people about a real problem and record what they said",
-          "Turn the interviews into two personas and one journey map",
-          "Write the one problem statement you will design for"
-        ]
+          "قابل تلات أشخاص عن مشكلة حقيقية وسجّل اللي قالوه",
+          "حوّل المقابلات لشخصيتين و journey map واحدة",
+          "اكتب بيان المشكلة الواحدة اللي هتصمم لها"
+        ],
+        "translated": true
       },
       {
-        "title": "Visual Design",
-        "skill": "Use layout, type and color",
-        "detail": "Hierarchy, spacing, typography, color systems and grids.",
-        "task": "Create a visual system and responsive screens.",
-        "portfolio": "Visual style guide",
-        "duration": "3 weeks",
-        "requirement": "Not required",
+        "title": "التصميم البصري",
+        "skill": "تستخدم التخطيط والخط واللون",
+        "detail": "التسلسل البصري والمسافات والتايبوجرافي وأنظمة اللون والشبكات.",
+        "task": "اعمل نظام بصري وشاشات متجاوبة.",
+        "portfolio": "دليل ستايل بصري",
+        "duration": "3 أسابيع",
+        "requirement": "غير مطلوب",
         "resources": [
           {
             "label": "Material Design 3 - layout, type and colour guidelines (free)",
@@ -1806,19 +1863,20 @@
           }
         ],
         "tasks": [
-          "Build a type scale and a colour system for one product",
-          "Design one screen at three widths on a real grid",
-          "Redesign one bad screen you use daily and show before and after"
-        ]
+          "ابنِ type scale ونظام ألوان لمنتج واحد",
+          "صمّم شاشة واحدة بثلاث عروض على شبكة حقيقية",
+          "أعد تصميم شاشة سيئة بتستخدمها كل يوم وورّي قبل وبعد"
+        ],
+        "translated": true
       },
       {
-        "title": "Figma & Components",
-        "skill": "Design reusable interface systems",
-        "detail": "Auto layout, components, variants and prototyping.",
-        "task": "Design a component library and clickable flow.",
-        "portfolio": "Figma prototype",
-        "duration": "3–4 weeks",
-        "requirement": "Optional",
+        "title": "Figma والكومبوننتس",
+        "skill": "تصمم أنظمة واجهة قابلة لإعادة الاستخدام",
+        "detail": "Auto layout والكومبوننتس والـ variants والـ prototyping.",
+        "task": "صمّم مكتبة كومبوننتس و flow قابل للكليك.",
+        "portfolio": "بروتوتايب Figma",
+        "duration": "3-4 أسابيع",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Figma for UI/UX Design - 6-hour course (freeCodeCamp)",
@@ -1830,19 +1888,20 @@
           }
         ],
         "tasks": [
-          "Build a component library: buttons, inputs, cards, one modal",
-          "Use variants and auto layout so every component resizes properly",
-          "Prototype a three-screen flow and test it on someone"
-        ]
+          "ابنِ مكتبة كومبوننتس: أزرار ومدخلات وكروت و modal واحد",
+          "استخدم variants و auto layout عشان كل كومبوننت يتكبر صح",
+          "اعمل بروتوتايب flow من تلات شاشات وجربه على حد"
+        ],
+        "translated": true
       },
       {
-        "title": "UX Case Study",
-        "skill": "Turn research into product decisions",
-        "detail": "Information architecture, wireframes, usability testing and iteration.",
-        "task": "Test a prototype with five users.",
-        "portfolio": "UX case study",
-        "duration": "4 weeks",
-        "requirement": "Not required",
+        "title": "دراسة حالة UX",
+        "skill": "تحوّل البحث لقرارات منتج",
+        "detail": "هندسة المعلومات والـ wireframes واختبار الاستخدام والتعديل بعديه.",
+        "task": "اختبر بروتوتايب مع خمسة مستخدمين.",
+        "portfolio": "دراسة حالة UX",
+        "duration": "4 أسابيع",
+        "requirement": "غير مطلوب",
         "resources": [
           {
             "label": "Google UX Design Professional Certificate - Coursera, audit free",
@@ -1854,19 +1913,20 @@
           }
         ],
         "tasks": [
-          "Run a usability test with five people and log every issue",
-          "Fix the three worst issues and show before and after",
-          "Write the case study: problem, decisions, evidence, result"
-        ]
+          "اعمل اختبار استخدام مع خمسة أشخاص وسجّل كل مشكلة",
+          "صلّح أسوأ تلات مشاكل وورّي قبل وبعد",
+          "اكتب دراسة الحالة: المشكلة والقرارات والدليل والنتيجة"
+        ],
+        "translated": true
       },
       {
-        "title": "Portfolio & Handoff",
-        "skill": "Present and hand off your work",
-        "detail": "Case-study storytelling, specs, developer handoff and interviews.",
-        "task": "Publish two complete case studies.",
-        "portfolio": "UI/UX portfolio",
-        "duration": "2–3 weeks",
-        "requirement": "Optional",
+        "title": "البورتفوليو والتسليم للمطورين",
+        "skill": "تعرض شغلك وتسلّمه",
+        "detail": "حكي دراسة الحالة والـ specs والتسليم للمطورين والمقابلات.",
+        "task": "انشر دراستين كاملتين.",
+        "portfolio": "بورتفوليو UI/UX",
+        "duration": "2-3 أسابيع",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Figma - Guide to developer handoff",
@@ -1878,10 +1938,11 @@
           }
         ],
         "tasks": [
-          "Publish two case studies on one portfolio page",
-          "Write a handoff spec for one screen: spacing, states, assets",
-          "Ask one working designer to review it and act on one note"
-        ]
+          "انشر دراستين على صفحة بورتفوليو واحدة",
+          "اكتب spec تسليم لشاشة واحدة: المسافات والحالات والأصول",
+          "اطلب من مصمم شغّال يراجعها واعمل بنote واحدة"
+        ],
+        "translated": true
       }
     ],
     "cover": "/covers/uiux.svg",
@@ -1901,13 +1962,13 @@
     "outcome": "تحليل بـ SQL، داتاست منظّفة، وداشبورد تفاعلي.",
     "stops": [
       {
-        "title": "Analytical Thinking",
-        "skill": "Ask useful questions with data",
-        "detail": "Metrics, data types, structured problem solving and statistics.",
-        "task": "Write five questions a dataset could answer.",
-        "portfolio": "Analysis brief",
-        "duration": "2 weeks",
-        "requirement": "Optional",
+        "title": "التفكير التحليلي",
+        "skill": "تسأل أسئلة مفيدة بالبيانات",
+        "detail": "المقاييس وأنواع البيانات وحل المشاكل بشكل منظم والإحصاء.",
+        "task": "اكتب خمسة أسئلة يقدر داتاسِت يجاوبها.",
+        "portfolio": "بريف تحليل",
+        "duration": "أسبوعين",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Google Data Analytics Professional Certificate - Coursera, audit free",
@@ -1915,19 +1976,20 @@
           }
         ],
         "tasks": [
-          "Take one dataset and write five questions it can answer",
-          "Define three metrics for a business you know and how each is calculated",
-          "Explain one chart you saw this week and what it hides"
-        ]
+          "خد داتاسِت واحد واكتب خمسة أسئلة يقدر يجاوبها",
+          "حدّد تلات مقاييس لبزنس تعرفه وإزاي كل واحد بيتحسب",
+          "اشرح رسم بياني شوفته الأسبوع ده وإيه اللي بيخفيه"
+        ],
+        "translated": true
       },
       {
-        "title": "Spreadsheets",
-        "skill": "Clean and explore tabular data",
-        "detail": "Formulas, lookup functions, pivot tables and data cleaning.",
-        "task": "Clean a messy dataset and summarize findings.",
-        "portfolio": "Spreadsheet analysis",
-        "duration": "3 weeks",
-        "requirement": "Optional",
+        "title": "الجداول الحسابية",
+        "skill": "تنضّف وتستكشف بيانات جدولية",
+        "detail": "المعادلات ودوال البحث والـ pivot tables وتنضيف البيانات.",
+        "task": "نضّف داتاسِت مليان مشاكل ولخّص النتايج.",
+        "portfolio": "تحليل في شيت",
+        "duration": "3 أسابيع",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Microsoft Excel Tutorial for Beginners - full course, 2.5h (freeCodeCamp)",
@@ -1935,19 +1997,20 @@
           }
         ],
         "tasks": [
-          "Clean a messy sheet: duplicates, blanks, wrong types",
-          "Build a pivot table that answers one of your five questions",
-          "Add lookups so a second sheet fills itself from the first"
-        ]
+          "نضّف شيت مليان مشاكل: تكرارات وخلايا فاضية وأنواع غلط",
+          "ابنِ pivot table بيجاوب على واحد من الخمس أسئلة",
+          "ضيف lookups عشان شيت تاني يتملى من الأول"
+        ],
+        "translated": true
       },
       {
         "title": "SQL",
-        "skill": "Query relational databases",
-        "detail": "SELECT, JOIN, GROUP BY, subqueries, CTEs and window functions.",
-        "task": "Answer business questions using a public dataset.",
-        "portfolio": "SQL project",
-        "duration": "4–5 weeks",
-        "requirement": "Not required",
+        "skill": "تستعلم من قواعد بيانات علائقية",
+        "detail": "SELECT و JOIN و GROUP BY والاستعلامات الفرعية والـ CTEs و window functions.",
+        "task": "جاوب أسئلة بزنس باستخدام داتاسِت عام.",
+        "portfolio": "مشروع SQL",
+        "duration": "4-5 أسابيع",
+        "requirement": "غير مطلوب",
         "resources": [
           {
             "label": "SQL Tutorial - full database course, 4h, Mike Dane (freeCodeCamp)",
@@ -1955,19 +2018,20 @@
           }
         ],
         "tasks": [
-          "Load a public dataset into a database",
-          "Answer your five questions in SQL, with one join and one GROUP BY",
-          "Write one query with a window function and explain what it adds"
-        ]
+          "حمّل داتاسِت عام في قاعدة بيانات",
+          "جاوب الخمس أسئلة بـ SQL، فيهم join واحد و GROUP BY واحد",
+          "اكتب استعلام فيه window function واشرح بيضيف إيه"
+        ],
+        "translated": true
       },
       {
-        "title": "Python for Data",
-        "skill": "Explore data with Python",
-        "detail": "Python, pandas, NumPy and exploratory data analysis.",
-        "task": "Analyze and visualize a dataset.",
-        "portfolio": "Analysis notebook",
-        "duration": "5 weeks",
-        "requirement": "Optional",
+        "title": "Python للبيانات",
+        "skill": "تستكشف البيانات بـ Python",
+        "detail": "Python و pandas و NumPy والتحليل الاستكشافي للبيانات.",
+        "task": "حلّل وارسم داتاسِت.",
+        "portfolio": "notebook تحليل",
+        "duration": "5 أسابيع",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Data Analysis with Python - 4h, Santiago Basulto (freeCodeCamp)",
@@ -1975,19 +2039,20 @@
           }
         ],
         "tasks": [
-          "Load the same dataset with pandas and reproduce one SQL answer",
-          "Clean it in a notebook with a note for every decision",
-          "Make two charts that show the finding, not the data"
-        ]
+          "حمّل نفس الداتاسِت بـ pandas وطلّع نفس نتيجة استعلام SQL",
+          "نضّفه في notebook مع ملاحظة على كل قرار",
+          "اعمل رسمين بيوضحوا النتيجة، مش الداتا كلها"
+        ],
+        "translated": true
       },
       {
-        "title": "Dashboards & Storytelling",
-        "skill": "Communicate insights clearly",
-        "detail": "Dashboard design, chart selection and storytelling.",
-        "task": "Build a dashboard and insight summary.",
-        "portfolio": "Published dashboard",
-        "duration": "4 weeks",
-        "requirement": "Optional",
+        "title": "الداشبوردات وحكي البيانات",
+        "skill": "توصّل النتايج بوضوح",
+        "detail": "تصميم الداشبورد واختيار الرسم المناسب والحكي.",
+        "task": "ابنِ داشبورد وملخص نتايج.",
+        "portfolio": "داشبورد منشور",
+        "duration": "4 أسابيع",
+        "requirement": "اختياري",
         "resources": [
           {
             "label": "Design effective reports in Power BI - Microsoft Learn, free",
@@ -1999,10 +2064,11 @@
           }
         ],
         "tasks": [
-          "Build one dashboard with three charts and one filter",
-          "Write the five-line story: what changed, why it matters, what next",
-          "Show it to one person and fix what confused them"
-        ]
+          "ابنِ داشبورد بتلات رسومات وفِلتر واحد",
+          "اكتب الحكاية في خمس سطور: إيه اللي اتغير وليه يهم وإيه اللي بعد كده",
+          "ورّيه لحد واصلّح اللي حيّره"
+        ],
+        "translated": true
       }
     ],
     "cover": "/covers/data.svg",
@@ -2029,7 +2095,7 @@
     "statusLabel": "",
     "stops": [
       {
-        "title": "HTML",
+        "title": "HTML | لغة توصيف النصوص التشعبية",
         "skill": "Hypertext Markup Language",
         "badge": "Main Skill",
         "stats": "37 Lessons 47 Assignments",
@@ -2041,13 +2107,14 @@
           }
         ],
         "tasks": [
-          "Build one page from scratch using semantic tags only",
-          "Add a form with labels, inputs and a submit button",
-          "Validate it and fix every error it reports"
-        ]
+          "ابنِ صفحة كاملة من الصفر باستخدام الوسوم الدلالية بس",
+          "ضيف فورم فيه labels ومدخلات وزرار إرسال",
+          "تحقق منه وصلّح كل خطأ بيطلعه"
+        ],
+        "translated": true
       },
       {
-        "title": "CSS",
+        "title": "CSS | أوراق التنسيق المتتالية",
         "skill": "Cascading Style Sheets",
         "badge": "Main Skill",
         "stats": "88 Lessons 99 Assignments",
@@ -2059,14 +2126,15 @@
           }
         ],
         "tasks": [
-          "Style that page with flexbox and one grid section",
-          "Make it work at 360px and at 1440px",
-          "Rebuild one card with variables instead of repeated values"
-        ]
+          "نسّق الصفحة دي بـ flexbox وقسم واحد بـ grid",
+          "خليها مظبوطة على 360px وعلى 1440px",
+          "أعد بناء كارت واحد بمتغيرات بدل قيم مكررة"
+        ],
+        "translated": true
       },
       {
-        "title": "4 Practical Templates",
-        "skill": "4 Practical Templates With HTML And CSS",
+        "title": "4 قوالب عملية",
+        "skill": "4 قوالب عملية بـ HTML و CSS",
         "badge": "Practice",
         "stats": "4 Applications",
         "detail": "",
@@ -2077,14 +2145,15 @@
           }
         ],
         "tasks": [
-          "Finish template one without copying the code line by line",
-          "Rebuild template two from memory, then compare",
-          "Publish both and keep the links"
-        ]
+          "خلّص القالب الأول من غير ما تنسخ الكود سطر بسطر",
+          "أعد بناء القالب التاني من دماغك، وبعدين قارن",
+          "انشر الاتنين واحفظ اللينكات"
+        ],
+        "translated": true
       },
       {
-        "title": "JavaScript",
-        "skill": "Learn JavaScript, AJAX, JSON, DOM, BOM and API",
+        "title": "JavaScript | اتعلّم JavaScript و AJAX و JSON و DOM و BOM و API",
+        "skill": "JavaScript و AJAX و JSON و DOM و BOM و API",
         "badge": "Main Skill",
         "stats": "188 Lessons 169 Assignments",
         "detail": "",
@@ -2095,14 +2164,15 @@
           }
         ],
         "tasks": [
-          "Build a to-do list with add, delete and filter",
-          "Fetch data from one public API and render it",
-          "Handle one error case visibly instead of failing silently"
-        ]
+          "ابنِ to-do list فيها إضافة وحذف وفِلتر",
+          "اسحب بيانات من API عام واعرضها",
+          "اتعامل مع حالة خطأ واحدة بشكل واضح بدل ما تفشل في الهدوم"
+        ],
+        "translated": true
       },
       {
-        "title": "Special JS Template",
-        "skill": "Build An Interactive Website With HTML, CSS And JavaScript",
+        "title": "قالب JavaScript متكامل",
+        "skill": "ابنِ موقع تفاعلي بـ HTML و CSS و JavaScript",
         "badge": "Practice",
         "stats": "1 Application",
         "detail": "",
@@ -2113,14 +2183,15 @@
           }
         ],
         "tasks": [
-          "Follow the template and ship a working version",
-          "Add one feature the template does not have",
-          "Explain in the README what each file does"
-        ]
+          "امشي على القالب وطلّع نسخة شغالة",
+          "ضيف ميزة مش موجودة في القالب",
+          "اشرح في README كل ملف بيعمل إيه"
+        ],
+        "translated": true
       },
       {
-        "title": "Front-End Tutorials",
-        "skill": "Practice Front-End Development With HTML CSS And JavaScript",
+        "title": "دروس Front-End",
+        "skill": "اتمرن على تطوير Front-End بـ HTML و CSS و JavaScript",
         "badge": "Practice",
         "stats": "35 Applications",
         "detail": "",
@@ -2131,14 +2202,15 @@
           }
         ],
         "tasks": [
-          "Complete three tutorials end to end",
-          "Rebuild one of them without the video",
-          "Publish the best one"
-        ]
+          "خلّص تلات دروس من الأول للآخر",
+          "أعد بناء واحد منهم من غير الفيديو",
+          "انشر أحسنهم"
+        ],
+        "translated": true
       },
       {
-        "title": "Command Line",
-        "skill": "Master Commands and Build Simple Bash Scripts",
+        "title": "سطر الأوامر",
+        "skill": "اتقن الأوامر واكتب سكريبتات Bash بسيطة",
         "badge": "Extra Skill",
         "stats": "27 Lessons 40 Assignments",
         "detail": "",
@@ -2149,14 +2221,15 @@
           }
         ],
         "tasks": [
-          "Do your daily file work in the terminal for a week",
-          "Write a script that renames a folder of files",
-          "Set up one alias you will actually use"
-        ]
+          "اعمل شغل الملفات اليومي في الترمينال لمدة أسبوع",
+          "اكتب سكريبت بيعيد تسمية فولدر ملفات",
+          "اعمل alias واحد هتستخدمه فعلًا"
+        ],
+        "translated": true
       },
       {
-        "title": "Reactjs",
-        "skill": "Learn Reactjs And Build Interactive User Interfaces",
+        "title": "React",
+        "skill": "اتعلّم React وابنِ واجهات تفاعلية",
         "badge": "Main Skill",
         "stats": "56 Lessons 51 Assignments",
         "status": "IN PROGRESS",
@@ -2168,14 +2241,15 @@
           }
         ],
         "tasks": [
-          "Build one app with three components and props",
-          "Add state and one effect that fetches data",
-          "Split it into files the way the course does and explain the structure"
-        ]
+          "ابنِ تطبيق فيه تلات كومبوننتس و props",
+          "ضيف state و effect واحد بيجيب بيانات",
+          "قسّمه ملفات زي ما الكورس بيعمل واشرح الهيكل"
+        ],
+        "translated": true
       },
       {
         "title": "Jest",
-        "skill": "Learn Unit Testing With Jestjs",
+        "skill": "اتعلّم اختبار الوحدات بـ Jest",
         "badge": "Extra Skill",
         "stats": "20 Lessons 23 Assignments",
         "detail": "",
@@ -2186,14 +2260,15 @@
           }
         ],
         "tasks": [
-          "Write tests for two pure functions",
-          "Test one component render",
-          "Make one test fail on purpose, then fix the code"
-        ]
+          "اكتب tests لدالتين نقيّتين",
+          "اختبر render كومبوننت واحد",
+          "خلّي test واحد يفشل بالقصد، وبعدين صلّح الكود"
+        ],
+        "translated": true
       },
       {
         "title": "TypeScript",
-        "skill": "Learn Typescript",
+        "skill": "اتعلّم TypeScript",
         "badge": "Extra Skill",
         "stats": "38 Lessons 36 Assignments",
         "detail": "",
@@ -2204,14 +2279,15 @@
           }
         ],
         "tasks": [
-          "Convert one JavaScript file to TypeScript with real types",
-          "Type one function that takes an object",
-          "Fix every type error instead of reaching for any"
-        ]
+          "حوّل ملف JavaScript لـ TypeScript بأنواع حقيقية",
+          "اكتب نوع لدالة بتاخد object",
+          "صلّح كل خطأ نوع بدل ما تلجأ لـ any"
+        ],
+        "translated": true
       },
       {
-        "title": "Git & GitHub",
-        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "title": "Git و GitHub",
+        "skill": "اتعلّم Git و GitHub لتتبّع التغييرات والشغل على الريبو",
         "badge": "Extra Skill",
         "stats": "20 Lessons 19 Assignments",
         "detail": "",
@@ -2222,14 +2298,15 @@
           }
         ],
         "tasks": [
-          "Put every project above on GitHub with a README",
-          "Work on a branch and merge it with a pull request",
-          "Resolve one merge conflict on purpose"
-        ]
+          "ارفع كل مشروع من اللي فوق على GitHub بـ README",
+          "اشتغل على branch واعمل merge بـ pull request",
+          "اتعامل مع merge conflict واحد بالقصد"
+        ],
+        "translated": true
       },
       {
-        "title": "Pugjs",
-        "skill": "Learn Pugjs And Build Reusable HTML Templates",
+        "title": "Pug",
+        "skill": "اتعلّم Pug وابنِ قوالب HTML قابلة لإعادة الاستخدام",
         "badge": "Extra Skill",
         "stats": "1 Lesson",
         "detail": "",
@@ -2240,10 +2317,11 @@
           }
         ],
         "tasks": [
-          "Convert one HTML page to Pug",
-          "Use a mixin for a repeated block",
-          "Explain when you would and would not use Pug"
-        ]
+          "حوّل صفحة HTML واحدة لـ Pug",
+          "استخدم mixin لبلوك متكرر",
+          "اشرح إمتى تستخدم Pug وإمتى لأ"
+        ],
+        "translated": true
       },
       {
         "title": "SASS",
@@ -2258,14 +2336,15 @@
           }
         ],
         "tasks": [
-          "Convert one stylesheet to SCSS with variables and nesting",
-          "Split it into partials",
-          "Write one mixin you reuse twice"
-        ]
+          "حوّل ستايل شيت واحد لـ SCSS بمتغيرات وتداخل",
+          "قسّمه partials",
+          "اكتب mixin واحد بتستخدمه مرتين"
+        ],
+        "translated": true
       },
       {
-        "title": "Sass Template",
-        "skill": "Practice Sass By Building A Complete Website",
+        "title": "قالب Sass",
+        "skill": "اتمرن على Sass ببناء موقع كامل",
         "badge": "Practice",
         "stats": "1 Application",
         "detail": "",
@@ -2276,14 +2355,15 @@
           }
         ],
         "tasks": [
-          "Build the template with your own SCSS structure",
-          "Ship it and keep the repo public",
-          "Note what you would change next time"
-        ]
+          "ابنِ القالب بهيكل SCSS من عندك",
+          "انشره وخلي الريبو عام",
+          "اكتب ملاحظة إيه اللي هتغيّره المرة الجاية"
+        ],
+        "translated": true
       },
       {
-        "title": "Gulpjs",
-        "skill": "Automate Repetitive Development Tasks With Gulpjs",
+        "title": "Gulp",
+        "skill": "أتمت المهام المتكررة في التطوير بـ Gulp",
         "badge": "Extra Skill",
         "stats": "1 Lesson",
         "detail": "",
@@ -2294,10 +2374,11 @@
           }
         ],
         "tasks": [
-          "Set up one Gulp task that compiles your SCSS",
-          "Add a watch task",
-          "Add one minify step and prove the output is smaller"
-        ]
+          "ظبّط task واحد في Gulp بيترجم SCSS",
+          "ضيف task للـ watch",
+          "ضيف خطوة minify وأثبت إن الناتج بقى أصغر"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -2322,7 +2403,7 @@
     "statusLabel": "MORE COURSES COMING",
     "stops": [
       {
-        "title": "C++",
+        "title": "C++ | اتعلّم أساسيات البرمجة بـ C++",
         "skill": "Learn Fundamentals of Programming WIth C++",
         "badge": "Main Skill",
         "stats": "78 Lessons 114 Assignments",
@@ -2335,14 +2416,15 @@
           }
         ],
         "tasks": [
-          "Write five small programs: input, loops, arrays, functions, files",
-          "Compile with warnings on and fix every warning",
-          "Explain pointers to someone in five lines"
-        ]
+          "اكتب خمس برامج صغيرة: إدخال، لفات، مصفوفات، دوال، ملفات",
+          "اعمل compile والتحذيرات شغالة وصلّح كل تحذير",
+          "اشرح المؤشرات لحد في خمس سطور"
+        ],
+        "translated": true
       },
       {
-        "title": "Problems Solving [ Level 1 ] With C++",
-        "skill": "Practice Problem Solving With C++ On Codewars",
+        "title": "حل مشاكل [ مستوى 1 ] بـ C++",
+        "skill": "اتمرن على حل المشاكل بـ C++ على Codewars",
         "badge": "Main Skill",
         "stats": "35 Lessons",
         "detail": "",
@@ -2353,14 +2435,15 @@
           }
         ],
         "tasks": [
-          "Solve 20 problems without looking at the solutions",
-          "Revisit the ones you failed and solve them again",
-          "Keep one file of the patterns you learned"
-        ]
+          "حل 20 مسألة من غير ما تبص على الحلول",
+          "ارجع للمسائل اللي فشلت فيها وحلّها تاني",
+          "احفظ ملف واحد فيه الأنماط اللي اتعلمتها"
+        ],
+        "translated": true
       },
       {
-        "title": "Problems Solving [ Level 2 ] With C++",
-        "skill": "Practice Problem Solving With C++ On Codewars",
+        "title": "حل مشاكل [ مستوى 2 ] بـ C++",
+        "skill": "اتمرن على حل المشاكل بـ C++ على Codewars",
         "badge": "Main Skill",
         "stats": "32 Lessons",
         "detail": "",
@@ -2371,14 +2454,15 @@
           }
         ],
         "tasks": [
-          "Solve 15 harder problems",
-          "Time yourself on three of them",
-          "Write the approach down before coding each one"
-        ]
+          "حل 15 مسألة أصعب",
+          "وقّت نفسك في تلاتة منهم",
+          "اكتب الخطة قبل ما تكتب كود في كل مسألة"
+        ],
+        "translated": true
       },
       {
-        "title": "Implement Functions [ Level 1 ] With C++",
-        "skill": "Build Common Functions From Scratch With C++",
+        "title": "تنفيذ دوال [ مستوى 1 ] بـ C++",
+        "skill": "ابنِ دوال شائعة من الصفر بـ C++",
         "badge": "Main Skill",
         "stats": "28 Lessons",
         "detail": "",
@@ -2389,10 +2473,11 @@
           }
         ],
         "tasks": [
-          "Implement five standard functions from scratch",
-          "Test each against the real one",
-          "Explain the edge cases you missed"
-        ]
+          "نفّذ خمس دوال قياسية من الصفر",
+          "اختبر كل واحدة مقابل الدالة الحقيقية",
+          "اشرح الحالات الطرفية اللي فاتتك"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -2417,7 +2502,7 @@
     "statusLabel": "MORE COURSES COMING",
     "stops": [
       {
-        "title": "HTML",
+        "title": "HTML | لغة توصيف النصوص التشعبية",
         "skill": "Hypertext Markup Language",
         "badge": "Main Skill",
         "stats": "37 Lessons 47 Assignments",
@@ -2429,13 +2514,14 @@
           }
         ],
         "tasks": [
-          "Build one page with semantic tags",
-          "Add a form that will later post to PHP",
-          "Validate the markup"
-        ]
+          "ابنِ صفحة واحدة بوسوم دلالية",
+          "ضيف فورم هيرسل بعدين لـ PHP",
+          "تحقق من صحة الماركب"
+        ],
+        "translated": true
       },
       {
-        "title": "PHP",
+        "title": "PHP | اتعلّم PHP الأساسي",
         "skill": "Learn PHP Essential Training",
         "badge": "Main Skill",
         "stats": "105 Lessons 100 Assignments",
@@ -2448,13 +2534,14 @@
           }
         ],
         "tasks": [
-          "Build a page that reads a form and echoes the input safely",
-          "Write one function and one loop that uses it",
-          "Handle a missing field without an error"
-        ]
+          "ابنِ صفحة بتقرا فورم وتطبع الإدخال بأمان",
+          "اكتب دالة ولفة واحدة بتستخدمها",
+          "اتعامل مع حقل ناقص من غير خطأ"
+        ],
+        "translated": true
       },
       {
-        "title": "MySQL",
+        "title": "MySQL | اتعلّم MySQL الأساسي",
         "skill": "Learn MySQL Essential Training",
         "badge": "Main Skill",
         "stats": "51 Lessons 51 Assignments",
@@ -2466,14 +2553,15 @@
           }
         ],
         "tasks": [
-          "Create a table and insert ten rows",
-          "Query it from PHP with a prepared statement",
-          "Build one page that lists the rows and one that adds a row"
-        ]
+          "اعمل جدول وأدخل فيه عشرة صفوف",
+          "استعلم عنه من PHP بـ prepared statement",
+          "ابنِ صفحة بتعرض الصفوف وصفحة بتضيف صف"
+        ],
+        "translated": true
       },
       {
-        "title": "Command Line",
-        "skill": "Master Commands and Build Simple Bash Scripts",
+        "title": "سطر الأوامر",
+        "skill": "اتقن الأوامر واكتب سكريبتات Bash بسيطة",
         "badge": "Extra Skill",
         "stats": "27 Lessons 40 Assignments",
         "detail": "",
@@ -2484,14 +2572,15 @@
           }
         ],
         "tasks": [
-          "Run PHP from the terminal",
-          "Write a script that reads a file and prints a summary",
-          "Set up an alias you will use"
-        ]
+          "شغّل PHP من الترمينال",
+          "اكتب سكريبت بيقرا ملف ويطبع ملخص",
+          "ظبّط alias هتستخدمه"
+        ],
+        "translated": true
       },
       {
-        "title": "Git & GitHub",
-        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "title": "Git و GitHub",
+        "skill": "اتعلّم Git و GitHub لتتبّع التغييرات والشغل على الريبو",
         "badge": "Extra Skill",
         "stats": "20 Lessons 19 Assignments",
         "detail": "",
@@ -2502,10 +2591,11 @@
           }
         ],
         "tasks": [
-          "Put the PHP project on GitHub with a README",
-          "Use a branch and a pull request",
-          "Write install steps someone else could follow"
-        ]
+          "ارفع مشروع PHP على GitHub بـ README",
+          "استخدم branch و pull request",
+          "اكتب خطوات تشغيل حد تاني يقدر يمشي عليها"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -2530,8 +2620,8 @@
     "statusLabel": "MORE COURSES COMING",
     "stops": [
       {
-        "title": "Command Line",
-        "skill": "Master Commands and Build Simple Bash Scripts",
+        "title": "سطر الأوامر",
+        "skill": "اتقن الأوامر واكتب سكريبتات Bash بسيطة",
         "badge": "Extra Skill",
         "stats": "27 Lessons 40 Assignments",
         "detail": "",
@@ -2542,13 +2632,14 @@
           }
         ],
         "tasks": [
-          "Work in the terminal for a week",
-          "Write a script that renames files in a folder",
-          "Create and use a virtual environment"
-        ]
+          "اشتغل في الترمينال لمدة أسبوع",
+          "اكتب سكريبت بيعيد تسمية ملفات في فولدر",
+          "اعمل virtual environment واستخدمه"
+        ],
+        "translated": true
       },
       {
-        "title": "Python",
+        "title": "Python | إتقان Python",
         "skill": "Mastering Python",
         "badge": "Main Skill",
         "stats": "152 Lessons 150 Assignments",
@@ -2560,13 +2651,14 @@
           }
         ],
         "tasks": [
-          "Write five small scripts: files, loops, functions, errors, JSON",
-          "Read a CSV and print a summary",
-          "Handle one error with a clear message"
-        ]
+          "اكتب خمس سكريبتات صغيرة: ملفات، لفات، دوال، أخطاء، JSON",
+          "اقرا CSV واطبع ملخص",
+          "اتعامل مع خطأ واحد برسالة واضحة"
+        ],
+        "translated": true
       },
       {
-        "title": "MySQL",
+        "title": "MySQL | اتعلّم MySQL الأساسي",
         "skill": "Learn MySQL Essential Training",
         "badge": "Main Skill",
         "stats": "51 Lessons 51 Assignments",
@@ -2578,13 +2670,14 @@
           }
         ],
         "tasks": [
-          "Create a table and insert rows from Python",
-          "Query it and print the results",
-          "Use a parameterised query, not string concatenation"
-        ]
+          "اعمل جدول وأدخل صفوف من Python",
+          "استعلم عنه واطبع النتايج",
+          "استخدم استعلام بـ parameters، مش دمج نصوص"
+        ],
+        "translated": true
       },
       {
-        "title": "HTML",
+        "title": "HTML | لغة توصيف النصوص التشعبية",
         "skill": "Hypertext Markup Language",
         "badge": "Main Skill",
         "stats": "37 Lessons 47 Assignments",
@@ -2596,13 +2689,14 @@
           }
         ],
         "tasks": [
-          "Build one page that will show your data",
-          "Add a table with headers",
-          "Validate it"
-        ]
+          "ابنِ صفحة هتعرض بياناتك",
+          "ضيف جدول بعناوين أعمدة",
+          "تحقق منها"
+        ],
+        "translated": true
       },
       {
-        "title": "CSS",
+        "title": "CSS | أوراق التنسيق المتتالية",
         "skill": "Cascading Style Sheets",
         "badge": "Main Skill",
         "stats": "88 Lessons 99 Assignments",
@@ -2614,14 +2708,15 @@
           }
         ],
         "tasks": [
-          "Style that page with a grid and a card",
-          "Make it readable at 360px",
-          "Use variables for colour and spacing"
-        ]
+          "نسّق الصفحة دي بـ grid وكارت واحد",
+          "خليها مقروءة على 360px",
+          "استخدم متغيرات للون والمسافات"
+        ],
+        "translated": true
       },
       {
-        "title": "JavaScript",
-        "skill": "Learn JavaScript, AJAX, JSON, DOM, BOM and API",
+        "title": "JavaScript | اتعلّم JavaScript و AJAX و JSON و DOM و BOM و API",
+        "skill": "JavaScript و AJAX و JSON و DOM و BOM و API",
         "badge": "Main Skill",
         "stats": "188 Lessons 169 Assignments",
         "detail": "",
@@ -2632,14 +2727,15 @@
           }
         ],
         "tasks": [
-          "Add one fetch that loads your data",
-          "Render it without a page reload",
-          "Handle the empty case"
-        ]
+          "ضيف fetch واحد بيحمّل بياناتك",
+          "اعرضها من غير ما الصفحة تعمل reload",
+          "اتعامل مع حالة إن البيانات فاضية"
+        ],
+        "translated": true
       },
       {
-        "title": "Git & GitHub",
-        "skill": "Learn Git And GitHub To Track Changes And Work With Repositories",
+        "title": "Git و GitHub",
+        "skill": "اتعلّم Git و GitHub لتتبّع التغييرات والشغل على الريبو",
         "badge": "Extra Skill",
         "stats": "20 Lessons 19 Assignments",
         "detail": "",
@@ -2650,10 +2746,11 @@
           }
         ],
         "tasks": [
-          "Push the project with a README",
-          "Use a branch and a pull request",
-          "Write the run instructions"
-        ]
+          "ارفع المشروع بـ README",
+          "استخدم branch و pull request",
+          "اكتب خطوات التشغيل"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -2673,13 +2770,13 @@
     "cover": "/covers/backend-java.svg",
     "stops": [
       {
-        "title": "Java from the ground up",
-        "skill": "Write Java with no framework in the way",
-        "detail": "Types, classes, methods, arrays, loops, exceptions, and reading a stack trace without panic. Ten small programs a week beats one big one a month.",
-        "task": "Solve forty small exercises and keep every one in a single repo, with a comment saying what broke first.",
-        "portfolio": "Forty solved exercises in one repo",
-        "duration": "4-5 weeks",
-        "requirement": "None",
+        "title": "Java من الأساس",
+        "skill": "اكتب Java من غير framework في نص الطريق",
+        "detail": "الأنواع والكلاسات والدوال والمصفوفات واللفات والاستثناءات وقراية stack trace من غير رعب. عشرة برامج صغيرة في الأسبوع أحسن من برنامج كبير في الشهر.",
+        "task": "حل أربعين تمرين صغير واحفظ كل واحد في ريبو واحد، مع كومنت بيقول إيه أول حاجة باظت.",
+        "portfolio": "أربعين تمرين محلول في ريبو واحد",
+        "duration": "4-5 أسابيع",
+        "requirement": "مفيش، ابدأ هنا",
         "resources": [
           {
             "label": "dev.java - Oracle's own free Java tutorials",
@@ -2691,19 +2788,20 @@
           }
         ],
         "tasks": [
-          "Install a JDK 21 and compile and run a file from the terminal, no IDE",
-          "Solve the first two weeks of the Helsinki MOOC and commit the solutions",
-          "Write a program that reads a CSV and prints the three most common values, and does not crash when the file is missing"
-        ]
+          "ثبّت JDK 21 واعمل compile وشغّل ملف من الترمينال، من غير IDE",
+          "حل أول أسبوعين من Helsinki MOOC واعمل commit للحلول",
+          "اكتب برنامج بيقرا CSV ويطبع أكتر تلات قيم تكرارًا، وميتكرش لو الملف مش موجود"
+        ],
+        "translated": true
       },
       {
-        "title": "Objects and collections",
-        "skill": "Model a problem in classes people can read",
-        "detail": "Interfaces, inheritance only where it earns its place, ArrayList and HashMap, generics at a working level, and streams for the loops you keep rewriting.",
-        "task": "Rebuild the CSV program as three classes with one job each, then answer the same question with a stream.",
-        "portfolio": "The same program twice: before and after objects",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 1",
+        "title": "الكائنات والمجموعات",
+        "skill": "مثّل المشكلة في كلاسات الناس تقدر تقراها",
+        "detail": "الـ interfaces والوراثة بس لما تستاهل، و ArrayList و HashMap، والـ generics على مستوى شغّال، والـ streams للفات اللي بتعيد كتابتها كل مرة.",
+        "task": "أعد بناء برنامج الـ CSV في تلات كلاسات كل واحد له مهمة واحدة، وبعدين جاوب نفس السؤال بـ stream.",
+        "portfolio": "نفس البرنامج مرتين: قبل الكائنات وبعدها",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "dev.java - language basics, the official tour",
@@ -2715,19 +2813,20 @@
           }
         ],
         "tasks": [
-          "Split the CSV program into a reader, a model and a report class",
-          "Replace two loops with stream pipelines and keep the old version in git history",
-          "Write down in the README where inheritance would have been the wrong tool"
-        ]
+          "قسّم برنامج الـ CSV لكلاس قارئ وكلاس موديل وكلاس تقرير",
+          "استبدل لفتين بـ stream pipelines وسيب النسخة القديمة في تاريخ git",
+          "اكتب في README إمتى كانت الوراثة هتكون الأداة الغلط"
+        ],
+        "translated": true
       },
       {
-        "title": "SQL and databases",
-        "skill": "Store data and get it back",
-        "detail": "SELECT, joins, GROUP BY, indexes, then JDBC and a connection pool from Java. These queries are what a backend interview opens with.",
-        "task": "Model a small schema, load a real dataset, write 25 queries, then call the three hardest from Java.",
-        "portfolio": "Schema, 25 queries and the Java class that runs them",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 1",
+        "title": "SQL وقواعد البيانات",
+        "skill": "خزّن البيانات وطلّعها تاني",
+        "detail": "SELECT والـ joins و GROUP BY والفهارس، وبعدها JDBC و connection pool من Java. الاستعلامات دي هي أول حاجة بتتفتح بيها مقابلة backend.",
+        "task": "صمّم سكيما صغيرة، حمّل داتاسِت حقيقي، اكتب 25 استعلام، وبعدين نادي على أصعب تلاتة من Java.",
+        "portfolio": "السكيما و25 استعلام والكلاس اللي بيشغّلهم",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "SQLBolt - interactive SQL lessons in the browser (free)",
@@ -2739,19 +2838,20 @@
           }
         ],
         "tasks": [
-          "Create a PostgreSQL database and load a public dataset of at least 10,000 rows",
-          "Write 25 queries: three joins, two GROUP BY reports, one that gets faster with an index",
-          "Run the three hardest queries from Java with JDBC and print the results as a table"
-        ]
+          "اعمل قاعدة PostgreSQL وحمّل داتاسِت عام فيه 10,000 صف على الأقل",
+          "اكتب 25 استعلام: تلات joins وتقريرين GROUP BY وواحد بيبقى أسرع بفهرس",
+          "شغّل أصعب تلات استعلامات من Java بـ JDBC واطبع النتايج في جدول"
+        ],
+        "translated": true
       },
       {
-        "title": "Spring Boot core",
-        "skill": "Get a web app running and keep it running",
-        "detail": "Dependency injection, configuration, entities and repositories, and the request lifecycle from URL to response.",
-        "task": "Build a small API over the milestone 3 database with at least six endpoints and real validation.",
-        "portfolio": "Spring Boot API over a real database",
-        "duration": "4-5 weeks",
-        "requirement": "Milestones 1-3",
+        "title": "أساسيات Spring Boot",
+        "skill": "خلّي تطبيق ويب شغّال وخلّيه شغّال",
+        "detail": "حقن التبعيات والإعدادات والـ entities والـ repositories ودورة الطلب من الـ URL للرد.",
+        "task": "ابنِ API صغير فوق قاعدة بيانات مرحلة 3 فيه ست endpoints على الأقل وتحقق حقيقي من المدخلات.",
+        "portfolio": "API بـ Spring Boot فوق قاعدة بيانات حقيقية",
+        "duration": "4-5 أسابيع",
+        "requirement": "مراحل 1-3",
         "resources": [
           {
             "label": "Spring Boot - build a complete app in fifteen minutes (official guide)",
@@ -2763,19 +2863,20 @@
           }
         ],
         "tasks": [
-          "Generate the project with web, JPA and PostgreSQL and commit the first running endpoint",
-          "Add entities, repositories and six endpoints, three of them filtered by a query parameter",
-          "Reject bad input with a 400 and a JSON body that names the field that failed"
-        ]
+          "ولّد المشروع بـ web و JPA و PostgreSQL واعمل commit لأول endpoint شغّال",
+          "ضيف entities و repositories وست endpoints، تلاتة منهم مفلترين بـ query parameter",
+          "ارفض الإدخال الغلط بـ 400 وجسم JSON بيسمّي الحقل اللي فشل"
+        ],
+        "translated": true
       },
       {
-        "title": "A REST API people can use",
-        "skill": "Design endpoints, then lock them",
-        "detail": "HTTP verbs and status codes, one consistent error shape, pagination, then Spring Security with a JWT so a user only sees their own rows.",
-        "task": "Add login, roles and pagination, then document every endpoint in the README with a curl example.",
-        "portfolio": "Documented API with authentication",
-        "duration": "4 weeks",
-        "requirement": "Milestone 4",
+        "title": "REST API الناس تقدر تستخدمه",
+        "skill": "صمّم الـ endpoints وبعدين اقفلها",
+        "detail": "أفعال HTTP وأكواد الحالة وشكل خطأ موحّد و pagination، وبعدها Spring Security بـ JWT عشان المستخدم يشوف صفوفه بس.",
+        "task": "ضيف تسجيل دخول وأدوار و pagination، وبعدين وثّق كل endpoint في README بمثال curl.",
+        "portfolio": "API موثّق وفيه مصادقة",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "Building REST services with Spring - the official tutorial",
@@ -2787,19 +2888,20 @@
           }
         ],
         "tasks": [
-          "Write the API contract first: every endpoint, its status codes and one error example",
-          "Add JWT login so a user can only read their own rows",
-          "Add pagination to the list endpoint and document it with a curl example"
-        ]
+          "اكتب عقد الـ API الأول: كل endpoint وأكواد حالته ومثال خطأ واحد",
+          "ضيف تسجيل دخول JWT عشان المستخدم يقرا صفوفه بس",
+          "ضيف pagination لـ endpoint القائمة ووثّقها بمثال curl"
+        ],
+        "translated": true
       },
       {
-        "title": "Test it, ship it, explain it",
-        "skill": "Prove it works and put it where people can call it",
-        "detail": "JUnit and MockMvc, a Dockerfile, configuration that is not hard-coded, and a README a stranger can follow.",
-        "task": "Cover the service layer with tests, containerise the app, deploy it free, and write the three commands someone needs to run it.",
-        "portfolio": "Deployed API with tests and a README",
-        "duration": "3 weeks",
-        "requirement": "Milestone 5",
+        "title": "اختبره، انشره، اشرحه",
+        "skill": "أثبت إنه شغّال وحطه في مكان الناس تناديه منه",
+        "detail": "JUnit و MockMvc و Dockerfile وإعدادات مش مكتوبة بالعافية، و README غريب يقدر يمشي عليه.",
+        "task": "غطّي طبقة الخدمة بالاختبارات، حط التطبيق في كونتينر، انشره مجانًا، واكتب التلات أوامر اللي محتاجها لتشغيله.",
+        "portfolio": "API منشور ومعاه اختبارات و README",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 5",
         "resources": [
           {
             "label": "Testing the web layer - the official guide",
@@ -2811,9 +2913,9 @@
           }
         ],
         "tasks": [
-          "Write service-layer tests with JUnit and MockMvc, and break one on purpose to see it fail",
-          "Add a Dockerfile and run the API with one docker run command",
-          "Deploy it and put the live URL at the top of the README"
+          "اكتب اختبارات طبقة الخدمة بـ JUnit و MockMvc، واكسر واحد بالقصد عشان تشوفه بيفشل",
+          "ضيف Dockerfile وشغّل الـ API بأمر docker run واحد",
+          "انشره وحط اللينك الشغّال في أول README"
         ],
         "certificate": {
           "name": "Oracle Certified Professional: Java SE 17 Developer",
@@ -2823,7 +2925,8 @@
           "note": "Optional, and only worth it if a Java job asks for it by name. The deployed API above gets you further in Cairo than the certificate does.",
           "link": "https://education.oracle.com/oracle-certified-professional-java-se-17-developer/pexam_1Z0-829",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -2844,13 +2947,13 @@
     "cover": "/covers/mobile-flutter.svg",
     "stops": [
       {
-        "title": "Dart, the language under Flutter",
-        "skill": "Read and write Dart without guessing",
-        "detail": "Null safety, classes, futures and async/await. Everything in Flutter is Dart, so a week here saves a month later.",
-        "task": "Finish the language tour and write five small programs that fetch and transform data.",
-        "portfolio": "Five Dart programs in one repo",
-        "duration": "3 weeks",
-        "requirement": "None",
+        "title": "Dart، اللغة اللي تحت Flutter",
+        "skill": "اقرا واكتب Dart من غير تخمين",
+        "detail": "Null safety والكلاسات والـ futures و async/await. كل حاجة في Flutter هي Dart، فأسبوع هنا بيوفر شهر بعدين.",
+        "task": "خلّص language tour واكتب خمس برامج صغيرة بتجيب بيانات وتحوّلها.",
+        "portfolio": "خمس برامج Dart في ريبو واحد",
+        "duration": "3 أسابيع",
+        "requirement": "مفيش، ابدأ هنا",
         "resources": [
           {
             "label": "Dart language tour - official, free",
@@ -2862,19 +2965,20 @@
           }
         ],
         "tasks": [
-          "Work through the language tour and explain null safety in your own words in a note",
-          "Write three programs in DartPad: a class hierarchy, a future that fails and is caught, and a JSON parse",
-          "Move them into a local project and run them with dart run"
-        ]
+          "امشي على language tour واشرح null safety بكلامك في ملاحظة",
+          "اكتب تلات برامج في DartPad: هيكل كلاسات، future بيفشل وبيتمسك، و parse لـ JSON",
+          "انقلهم لمشروع محلي وشغّلهم بـ dart run"
+        ],
+        "translated": true
       },
       {
-        "title": "Widgets and layout",
-        "skill": "Build a screen that looks right at two sizes",
-        "detail": "The widget tree, rows and columns, constraints, and why your layout broke: the answer is almost always a parent that gave no size.",
-        "task": "Build the official codelab app, then rebuild one screen from an app you use daily.",
-        "portfolio": "Codelab app plus one rebuilt screen",
-        "duration": "4 weeks",
-        "requirement": "Milestone 1",
+        "title": "الـ Widgets والتخطيط",
+        "skill": "ابنِ شاشة مظبوطة على مقاسين",
+        "detail": "شجرة الـ widgets والصفوف والأعمدة والقيود، وليه التخطيط بتاعك باظ: الإجابة دايمًا تقريبًا parent مش مدّي حجم.",
+        "task": "ابنِ تطبيق الـ codelab الرسمي، وبعدين أعد بناء شاشة واحدة من تطبيق بتستخدمه كل يوم.",
+        "portfolio": "تطبيق الـ codelab وشاشة معاد بناؤها",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Your first Flutter app - the official codelab",
@@ -2886,19 +2990,20 @@
           }
         ],
         "tasks": [
-          "Finish the first codelab and keep the app running on your own phone",
-          "Rebuild the home screen of an app you use daily, with real text and images",
-          "Make both screens look right on a small phone and on a tablet in the emulator"
-        ]
+          "خلّص أول codelab وسيب التطبيق شغّال على موبايلك",
+          "أعد بناء الشاشة الرئيسية لتطبيق بتستخدمه كل يوم، بنصوص وصور حقيقية",
+          "خلي الشاشتين مظبوطين على موبايل صغير وعلى تابلت في المحاكي"
+        ],
+        "translated": true
       },
       {
-        "title": "State that does not fight you",
-        "skill": "Change one value and update only the right widgets",
-        "detail": "setState where it belongs, lifting state, and when to reach for a provider. The mistake to avoid is rebuilding the world for one counter.",
-        "task": "Take the rebuilt screen to three interactive states, then move the shared state out of the widget with Riverpod.",
-        "portfolio": "Interactive screens with state outside the widget",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 2",
+        "title": "state مش بيتخانق معاك",
+        "skill": "غيّر قيمة واحدة وحدّث الـ widgets الصح بس",
+        "detail": "setState في مكانه الصح، ورفع الـ state لفوق، وإمتى تلجأ لـ provider. الغلطة اللي تتجنبها إنك تعيد بناء الدنيا كلها عشان عداد.",
+        "task": "خد الشاشة اللي أعدت بناءها لثلاث حالات تفاعلية، وبعدين طلّع الـ state المشترك من الـ widget بـ Riverpod.",
+        "portfolio": "شاشات تفاعلية والـ state برة الـ widget",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "State management - the official introduction",
@@ -2910,19 +3015,20 @@
           }
         ],
         "tasks": [
-          "Add loading, empty and error states to the screen you rebuilt",
-          "Move the state into a provider and keep the widget dumb",
-          "Write down which widgets rebuild on each change, and why"
-        ]
+          "ضيف حالات التحميل والفاضي والخطأ للشاشة اللي أعدت بناءها",
+          "انقل الـ state لـ provider وسيب الـ widget غبي",
+          "اكتب أنهي widgets بتتعاد كل تغيير، وليه"
+        ],
+        "translated": true
       },
       {
-        "title": "Real data and offline storage",
-        "skill": "Talk to an API and keep working without one",
-        "detail": "http and JSON decoding, error handling, and local storage so the app opens with something on screen.",
-        "task": "Connect the app to a public API, cache the last response, and say clearly when there is no connection.",
-        "portfolio": "App that survives airplane mode",
-        "duration": "3 weeks",
-        "requirement": "Milestone 3",
+        "title": "بيانات حقيقية وتخزين أوفلاين",
+        "skill": "اتكلم مع API واشتغل من غيره",
+        "detail": "http و JSON decoding ومعالجة الأخطاء وتخزين محلي عشان التطبيق يفتح وفيه حاجة على الشاشة.",
+        "task": "وصّل التطبيق بـ API عام، خزّن آخر رد، وقول بوضوح لما مفيش اتصال.",
+        "portfolio": "تطبيق بيشتغل في وضع الطيران",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Networking - the official Flutter guide",
@@ -2934,19 +3040,20 @@
           }
         ],
         "tasks": [
-          "Fetch a public JSON API and map the response into typed models",
-          "Cache the last response and show it when the request fails",
-          "Add a retry button that works and a message that says what actually failed"
-        ]
+          "اسحب JSON من API عام وحوّل الرد لموديلات بأنواع",
+          "خزّن آخر رد واعرضه لما الطلب يفشل",
+          "ضيف زرار إعادة محاولة شغّال ورسالة بتقول إيه اللي فشل فعلًا"
+        ],
+        "translated": true
       },
       {
-        "title": "Build it and ship it",
-        "skill": "Put an installable app in someone's hand",
-        "detail": "Release builds, icons, signing, and the store steps that stop people. An APK you can send on WhatsApp is the honest first target.",
-        "task": "Build a signed release APK, install it on a phone that is not yours, and write the three steps to install it.",
-        "portfolio": "Signed APK plus install instructions",
-        "duration": "3 weeks",
-        "requirement": "Milestone 4",
+        "title": "ابنيه وانشره",
+        "skill": "حط تطبيق يتثبّت في إيد حد",
+        "detail": "نسخ الـ release والأيقونات والتوقيع وخطوات المتجر اللي بتوقف الناس. APK تقدر تبعته على واتساب هو أول هدف صادق.",
+        "task": "ابنِ APK release موقّع، ثبّته على موبايل مش بتاعك، واكتب التلات خطوات اللي تتثبّت بيها.",
+        "portfolio": "APK موقّع وخطوات تثبيت",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "Build and release an Android app - official",
@@ -2958,10 +3065,11 @@
           }
         ],
         "tasks": [
-          "Build a release APK with a real app name and icon",
-          "Install it on a second phone and fix whatever breaks there",
-          "Add two widget tests and run them before the build"
-        ]
+          "ابنِ APK release باسم وأيقونة حقيقية",
+          "ثبّته على موبايل تاني وصلّح اللي بيبوظ هناك",
+          "ضيف اختبارين widget وشغّلهم قبل البناء"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -2982,13 +3090,13 @@
     "cover": "/covers/devops.svg",
     "stops": [
       {
-        "title": "Linux and the shell",
-        "skill": "Work on a server without a mouse",
-        "detail": "Files, permissions, processes, pipes, and the ten commands you will type every day. Then a script that does one real job.",
-        "task": "Run a small server, deploy a script to it, and automate one backup with cron.",
-        "portfolio": "A scripted backup that runs on a schedule",
-        "duration": "4 weeks",
-        "requirement": "None",
+        "title": "Linux والـ shell",
+        "skill": "اشتغل على سيرفر من غير ماوس",
+        "detail": "الملفات والصلاحيات والعمليات والـ pipes والعشرة أوامر اللي هتكتبهم كل يوم. وبعدها سكريبت بيعمل شغل حقيقي.",
+        "task": "شغّل سيرفر صغير، انشر عليه سكريبت، وأتمت باك أب واحد بـ cron.",
+        "portfolio": "باك أب بسكريبت بيشتغل بمواعيد",
+        "duration": "4 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "The Linux Command Line - free book by William Shotts",
@@ -3000,19 +3108,20 @@
           }
         ],
         "tasks": [
-          "Start a free cloud VM and log in over SSH with a key, not a password",
-          "Write a script that backs up a folder, names the archive by date and deletes anything older than seven days",
-          "Schedule it with cron and prove it ran by reading the log"
-        ]
+          "شغّل VM سحابية مجانية وادخل عليها بـ SSH بمفتاح، مش باسورد",
+          "اكتب سكريبت بيعمل باك أب لفولدر وبيسمّي الأرشيف بالتاريخ وبيمسح أي حاجة أقدم من سبع أيام",
+          "جدوله بـ cron وأثبت إنه اشتغل بقراية الـ log"
+        ],
+        "translated": true
       },
       {
-        "title": "Git and a real pipeline",
-        "skill": "Make every push prove itself",
-        "detail": "Branches, pull requests, and GitHub Actions that run tests on every push. The habit matters more than the tool.",
-        "task": "Put one project under CI: tests on every push, a build artefact, and a red run when it fails.",
-        "portfolio": "Repo with a green pipeline and a failing-test demo",
-        "duration": "3 weeks",
-        "requirement": "Milestone 1",
+        "title": "Git و pipeline حقيقي",
+        "skill": "خلّي كل push يثبت نفسه",
+        "detail": "الـ branches والـ pull requests و GitHub Actions بتشغّل الاختبارات مع كل push. العادة أهم من الأداة.",
+        "task": "حط مشروع واحد تحت CI: اختبارات مع كل push، ناتج بناء، ورن أحمر لما يفشل.",
+        "portfolio": "ريبو بـ pipeline أخضر وعرض لاختبار بيفشل",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Pro Git - the free book",
@@ -3024,19 +3133,20 @@
           }
         ],
         "tasks": [
-          "Move a project to a branch-per-change workflow with pull requests",
-          "Add a workflow that runs the tests on every push",
-          "Break a test on purpose, watch the pipeline go red, then fix it"
-        ]
+          "انقل مشروع لشغل branch لكل تغيير مع pull requests",
+          "ضيف workflow بيشغّل الاختبارات مع كل push",
+          "اكسر test بالقصد، شوف الـ pipeline بقى أحمر، وبعدين صلّحه"
+        ],
+        "translated": true
       },
       {
-        "title": "Containers",
-        "skill": "Package an app so it runs anywhere",
-        "detail": "Images, layers, volumes, and a Dockerfile that is small for a reason. Then compose two services that talk to each other.",
-        "task": "Containerise an app with a database beside it and get the image under 200MB.",
-        "portfolio": "Dockerfile and compose file for a two-service app",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "الكونتينرات",
+        "skill": "غلّف التطبيق عشان يشتغل في أي مكان",
+        "detail": "الصور والطبقات والـ volumes و Dockerfile صغير لسبب. وبعدها compose لخدمتين بيتكلموا مع بعض.",
+        "task": "حط تطبيق في كونتينر مع قاعدة بيانات جنبه وخلّي الصورة تحت 200MB.",
+        "portfolio": "Dockerfile و compose لتطبيق فيه خدمتين",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Docker get started - official",
@@ -3048,19 +3158,20 @@
           }
         ],
         "tasks": [
-          "Write a Dockerfile for a small app and get the image under 200MB",
-          "Add a database with compose and connect the two services",
-          "Keep secrets out of the image and prove it with docker history"
-        ]
+          "اكتب Dockerfile لتطبيق صغير وخلّي الصورة تحت 200MB",
+          "ضيف قاعدة بيانات بـ compose ووصّل الخدمتين",
+          "سيب الأسرار برة الصورة وأثبت ده بـ docker history"
+        ],
+        "translated": true
       },
       {
         "title": "Kubernetes",
-        "skill": "Run containers where they can fail and recover",
-        "detail": "Pods, deployments, services and config. The point is not the YAML, it is what happens when a pod dies.",
-        "task": "Deploy the milestone 3 app to a local cluster, kill a pod, and write down what happened.",
-        "portfolio": "Kubernetes manifests for the app, with a recovery note",
-        "duration": "5 weeks",
-        "requirement": "Milestone 3",
+        "skill": "شغّل الكونتينرات في مكان تقدر تفشل فيه وتقوم",
+        "detail": "الـ Pods والـ deployments والـ services والـ config. المهم مش الـ YAML، المهم إيه اللي بيحصل لما pod يموت.",
+        "task": "انشر تطبيق مرحلة 3 على cluster محلي، اقتل pod، واكتب اللي حصل.",
+        "portfolio": "مانيفستات Kubernetes للتطبيق مع ملاحظة استرجاع",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Kubernetes tutorials - official",
@@ -3072,19 +3183,20 @@
           }
         ],
         "tasks": [
-          "Run a single-node cluster locally and deploy your container",
-          "Scale to three replicas and delete one pod while watching the service stay up",
-          "Add a ConfigMap and move one hard-coded value into it"
-        ]
+          "شغّل cluster بـ node واحدة محليًا وانشر الكونتينر بتاعك",
+          "اعمل scale لتلات replicas وامسح pod واحد وانت بتبص على الخدمة وهي شغالة",
+          "ضيف ConfigMap وانقل قيمة مكتوبة بالعافية جواه"
+        ],
+        "translated": true
       },
       {
-        "title": "Infrastructure as code",
-        "skill": "Build the same environment twice, identically",
-        "detail": "Terraform state, plan and apply, and why a plan you did not read is a change you did not approve.",
-        "task": "Write Terraform that creates a network and a VM from nothing, destroy it, then create it again.",
-        "portfolio": "Terraform module that builds and destroys a VM",
-        "duration": "4 weeks",
-        "requirement": "Milestone 1",
+        "title": "البنية التحتية ككود",
+        "skill": "ابنِ نفس البيئة مرتين، زي بعض",
+        "detail": "Terraform state و plan و apply، وليه plan ماقريتوش هو تغيير ماوافقتش عليه.",
+        "task": "اكتب Terraform بيعمل شبكة و VM من الصفر، دمرها، وبعدين اعملها تاني.",
+        "portfolio": "موديول Terraform بيبني ويدمّر VM",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Terraform tutorials - official, free",
@@ -3092,19 +3204,20 @@
           }
         ],
         "tasks": [
-          "Create a VM and a firewall rule with Terraform, and read the plan before applying",
-          "Destroy everything and rebuild it from the same code",
-          "Add a variable file so the same code builds a second environment"
-        ]
+          "اعمل VM وقاعدة firewall بـ Terraform، واقرا الـ plan قبل الـ apply",
+          "دمّر كل حاجة وأعد بناءها من نفس الكود",
+          "ضيف ملف variables عشان نفس الكود يبني بيئة تانية"
+        ],
+        "translated": true
       },
       {
-        "title": "See what is happening",
-        "skill": "Know it broke before a user tells you",
-        "detail": "Metrics, logs and one dashboard that answers a real question. Prometheus and Grafana are the free way to learn it.",
-        "task": "Put a dashboard in front of your app with request rate, error rate and one latency number.",
-        "portfolio": "Dashboard plus the alert rule behind it",
-        "duration": "3 weeks",
-        "requirement": "Milestone 4",
+        "title": "شوف اللي بيحصل",
+        "skill": "اعرف إنه باظ قبل ما مستخدم يقولك",
+        "detail": "المقاييس والـ logs وداشبورد واحد بيجاوب على سؤال حقيقي. Prometheus و Grafana هما الطريق المجاني لتعلم ده.",
+        "task": "حط داشبورد قدام تطبيقك فيه معدل الطلبات ومعدل الأخطاء ورقم تأخير واحد.",
+        "portfolio": "داشبورد وقاعدة التنبيه اللي وراها",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "Prometheus - official overview",
@@ -3116,9 +3229,9 @@
           }
         ],
         "tasks": [
-          "Expose metrics from your app and scrape them with Prometheus",
-          "Build one Grafana dashboard: request rate, error rate, latency",
-          "Write an alert rule that would have caught a real outage you caused"
+          "طلّع مقاييس من تطبيقك واسحبها بـ Prometheus",
+          "ابنِ داشبورد Grafana واحد: معدل الطلبات، معدل الأخطاء، التأخير",
+          "اكتب قاعدة تنبيه كانت هتمسك عطل حقيقي عملته"
         ],
         "certificate": {
           "name": "Certified Kubernetes Administrator",
@@ -3128,7 +3241,8 @@
           "note": "Optional and hands-on: a terminal exam, no multiple choice. Worth it once you have run a cluster for real, not before.",
           "link": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -3149,13 +3263,13 @@
     "cover": "/covers/cloud-aws-azure.svg",
     "stops": [
       {
-        "title": "What the cloud actually sells",
-        "skill": "Name the pieces before you click them",
-        "detail": "Regions, availability zones, compute against storage against managed services, and the shared responsibility model. Both providers teach this for free.",
-        "task": "Write one page comparing the same five services on AWS and on Azure, in your own words.",
-        "portfolio": "One-page comparison of five services",
-        "duration": "2-3 weeks",
-        "requirement": "None",
+        "title": "السحابة بتبيع إيه فعلًا",
+        "skill": "سمّي الأجزاء قبل ما تدوس عليها",
+        "detail": "المناطق و availability zones والحوسبة مقابل التخزين مقابل الخدمات المُدارة ونموذج المسؤولية المشتركة. الاتنين بيعلّموا ده مجانًا.",
+        "task": "اكتب صفحة واحدة بتقارن نفس الخمس خدمات على AWS وعلى Azure، بكلامك.",
+        "portfolio": "صفحة مقارنة لخمس خدمات",
+        "duration": "2-3 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "AWS Skill Builder - free digital courses",
@@ -3167,9 +3281,9 @@
           }
         ],
         "tasks": [
-          "Finish one free fundamentals course on each provider",
-          "Write the five-service comparison page with the exact service names",
-          "Create a free-tier account on both and find the billing page on each"
+          "خلّص كورس أساسيات مجاني واحد على كل مزوّد",
+          "اكتب صفحة مقارنة الخمس خدمات بأسماء الخدمات الحقيقية",
+          "افتح حساب free tier على الاتنين ودوّر على صفحة الفاتورة في كل واحد"
         ],
         "certificate": {
           "name": "Microsoft Azure Fundamentals",
@@ -3179,16 +3293,17 @@
           "note": "Optional, cheap and mostly vocabulary. The easiest first certificate to put on a CV while you are still building.",
           "link": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       },
       {
-        "title": "Compute",
-        "skill": "Run something and know what it runs on",
-        "detail": "A virtual machine, a managed container service, and when a serverless function is the cheaper answer.",
-        "task": "Run a small web app on a VM and as a managed container on each cloud.",
-        "portfolio": "The same app running three ways",
-        "duration": "3 weeks",
-        "requirement": "Milestone 1",
+        "title": "الحوسبة",
+        "skill": "شغّل حاجة واعرف هي شغالة على إيه",
+        "detail": "VM وخدمة كونتينر مُدارة، وإمتى الـ serverless function تبقى الإجابة الأرخص.",
+        "task": "شغّل تطبيق ويب صغير على VM وعلى كونتينر مُدار في كل سحابة.",
+        "portfolio": "نفس التطبيق شغّال بتلات طرق",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "AZ-104 - manage compute resources (Microsoft Learn path)",
@@ -3200,19 +3315,20 @@
           }
         ],
         "tasks": [
-          "Start a small VM on each cloud and serve a web page from it",
-          "Deploy the same app as a container and compare the steps",
-          "Write down which one you would pick for a low-traffic API, and why"
-        ]
+          "شغّل VM صغيرة على كل سحابة واخدم منها صفحة ويب",
+          "انشر نفس التطبيق ككونتينر وقارن الخطوات",
+          "اكتب إيه اللي هتختاره لـ API قليل الزيارات، وليه"
+        ],
+        "translated": true
       },
       {
-        "title": "Storage and databases",
-        "skill": "Choose the right place for the bytes",
-        "detail": "Object storage, managed SQL, and the cost difference between storing a file and serving it.",
-        "task": "Store images in object storage, keep the metadata in a managed database, and document the monthly cost.",
-        "portfolio": "App with object storage and a managed database",
-        "duration": "3 weeks",
-        "requirement": "Milestone 2",
+        "title": "التخزين وقواعد البيانات",
+        "skill": "اختار المكان الصح للبايتات",
+        "detail": "تخزين الكائنات و SQL المُدار والفرق في التكلفة بين تخزين ملف وخدمته.",
+        "task": "خزّن صور في object storage، سيب الميتاداتا في قاعدة مُدارة، ووثّق التكلفة الشهرية.",
+        "portfolio": "تطبيق بـ object storage وقاعدة مُدارة",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Amazon S3 - official documentation",
@@ -3224,19 +3340,20 @@
           }
         ],
         "tasks": [
-          "Upload and serve a file from object storage on each cloud",
-          "Create a small managed database and connect the app to it",
-          "Write the monthly cost of every service you used into the README"
-        ]
+          "ارفع ملف واخدمه من object storage على كل سحابة",
+          "اعمل قاعدة بيانات مُدارة صغيرة ووصّل التطبيق بيها",
+          "اكتب التكلفة الشهرية لكل خدمة استخدمتها في README"
+        ],
+        "translated": true
       },
       {
-        "title": "Identity and networking",
-        "skill": "Decide who can reach what",
-        "detail": "Users, roles, policies, virtual networks and security groups. Most cloud breaches start here, and most juniors stop reading here.",
-        "task": "Put the app behind a private network, give it a role instead of a key, and prove the key is gone.",
-        "portfolio": "Network diagram plus the IAM policy you wrote",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "الهوية والشبكات",
+        "skill": "حدّد مين يوصل لإيه",
+        "detail": "المستخدمين والأدوار والسياسات والشبكات الافتراضية والـ security groups. معظم اختراقات السحابة بتبدأ هنا، ومعظم المبتدئين بيبطّلوا قراية هنا.",
+        "task": "حط التطبيق ورا شبكة خاصة، ادّيه دور بدل مفتاح، وأثبت إن المفتاح راح.",
+        "portfolio": "رسم شبكة والسياسة اللي كتبتها",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "AWS IAM - official user guide",
@@ -3248,19 +3365,20 @@
           }
         ],
         "tasks": [
-          "Draw the network: what is public, what is private, what talks to what",
-          "Replace an access key with a role the service assumes",
-          "Close every port except the one the app needs and prove the rest are closed"
-        ]
+          "ارسم الشبكة: إيه العام وإيه الخاص وإيه اللي بيكلم إيه",
+          "استبدل access key بدور الخدمة بتفترضه",
+          "اقفل كل بورت ما عدا اللي التطبيق محتاجه وأثبت إن الباقي مقفول"
+        ],
+        "translated": true
       },
       {
         "title": "Serverless",
-        "skill": "Pay only when someone calls it",
-        "detail": "Functions, triggers and cold starts. The right first serverless project is small and does one thing.",
-        "task": "Build one function that resizes an uploaded image, on both clouds, and time a cold start.",
-        "portfolio": "Serverless image resizer on both clouds",
-        "duration": "3 weeks",
-        "requirement": "Milestone 3",
+        "skill": "ادفع بس لما حد ينادي",
+        "detail": "الدوال والـ triggers والـ cold starts. أول مشروع serverless صح صغير وبيعمل حاجة واحدة.",
+        "task": "ابنِ دالة بتصغّر صورة مرفوعة، على السحابتين، ووقّت cold start.",
+        "portfolio": "مصغّر صور serverless على السحابتين",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "AWS Lambda - getting started",
@@ -3272,19 +3390,20 @@
           }
         ],
         "tasks": [
-          "Build a function that fires when a file is uploaded",
-          "Log the cold start time of ten calls",
-          "Compare the two providers' cold starts in one table"
-        ]
+          "ابنِ دالة بتشتغل لما ملف يترفع",
+          "سجّل وقت الـ cold start لعشر نداءات",
+          "قارن cold start بتاع المزوّدين في جدول واحد"
+        ],
+        "translated": true
       },
       {
-        "title": "Cost and architecture",
-        "skill": "Design something you can afford to keep running",
-        "detail": "The well-architected pillars in plain words, the pricing calculator, and the budget alert that saves you.",
-        "task": "Estimate a real small app on both clouds, set a budget alert, then write the architecture you would defend in an interview.",
-        "portfolio": "Cost estimate plus an architecture diagram",
-        "duration": "3 weeks",
-        "requirement": "Milestones 2-5",
+        "title": "التكلفة والمعمارية",
+        "skill": "صمّم حاجة تقدر تسيبها شغالة",
+        "detail": "أعمدة well-architected بكلام بسيط، وحاسبة التسعير، وتنبيه الميزانية اللي بينقذك.",
+        "task": "قدّر تكلفة تطبيق صغير حقيقي على السحابتين، حط تنبيه ميزانية، وبعدين اكتب المعمارية اللي هتدافع عنها في مقابلة.",
+        "portfolio": "تقدير تكلفة ورسم معمارية",
+        "duration": "3 أسابيع",
+        "requirement": "مراحل 2-5",
         "resources": [
           {
             "label": "AWS Well-Architected - the six pillars",
@@ -3296,9 +3415,9 @@
           }
         ],
         "tasks": [
-          "Estimate the monthly cost of your app on both providers with their own calculators",
-          "Set a budget alert and a hard stop",
-          "Write the one-page architecture you would defend in an interview"
+          "قدّر التكلفة الشهرية لتطبيقك على المزوّدين بحاسباتهم",
+          "حط تنبيه ميزانية وحد أقصى صارم",
+          "اكتب صفحة معمارية واحدة هتدافع عنها في مقابلة"
         ],
         "certificate": {
           "name": "AWS Certified Cloud Practitioner",
@@ -3308,7 +3427,8 @@
           "note": "Optional and entry level: 90 minutes, multiple choice, mostly vocabulary. The cheapest AWS exam and a reasonable first CV line.",
           "link": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -3329,13 +3449,13 @@
     "cover": "/covers/ai-ml.svg",
     "stops": [
       {
-        "title": "Python and the maths you actually need",
-        "skill": "Read a formula and turn it into code",
-        "detail": "Python for data work, then vectors, matrices, derivatives and probability at the level a model needs, not a maths degree.",
-        "task": "Implement gradient descent by hand for one variable, then again with numpy, and compare the two.",
-        "portfolio": "Notebook: gradient descent from scratch",
-        "duration": "4 weeks",
-        "requirement": "None",
+        "title": "Python والرياضة اللي محتاجها فعلًا",
+        "skill": "اقرا معادلة وحوّلها لكود",
+        "detail": "Python لشغل البيانات، وبعدها المتجهات والمصفوفات والمشتقات والاحتمالات على المستوى اللي الموديل محتاجه، مش شهادة رياضة.",
+        "task": "نفّذ gradient descent بإيدك لمتغير واحد، وبعدين بـ numpy، وقارن الاتنين.",
+        "portfolio": "notebook: gradient descent من الصفر",
+        "duration": "4 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "The Python tutorial - official",
@@ -3347,19 +3467,20 @@
           }
         ],
         "tasks": [
-          "Work through the Python tutorial sections on functions, classes and files",
-          "Watch the linear algebra series and write a one-page summary in your own words",
-          "Implement gradient descent for one variable by hand, then vectorise it with numpy and compare the loss curves"
-        ]
+          "امشي على أجزاء Python عن الدوال والكلاسات والملفات",
+          "اتفرج على سلسلة الجبر الخطي واكتب ملخص صفحة بكلامك",
+          "نفّذ gradient descent لمتغير واحد بإيدك، وبعدين عمّمها بـ numpy وقارن منحنيات الـ loss"
+        ],
+        "translated": true
       },
       {
-        "title": "Data with numpy and pandas",
-        "skill": "Turn a messy file into a table you trust",
-        "detail": "Loading, cleaning, joining, grouping, and the plots that show something is wrong before the model does.",
-        "task": "Take one messy public dataset and write a cleaning notebook where every decision has a note next to it.",
-        "portfolio": "Cleaning notebook with decisions written down",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 1",
+        "title": "بيانات بـ numpy و pandas",
+        "skill": "حوّل ملف مليان مشاكل لجدول تثق فيه",
+        "detail": "التحميل والتنضيف والدمج والتجميع والرسومات اللي بتوضح إن فيه حاجة غلط قبل الموديل ما يقول.",
+        "task": "خد داتاسِت عام مليان مشاكل واكتب notebook تنضيف فيه ملاحظة جنب كل قرار.",
+        "portfolio": "notebook تنضيف والقرارات مكتوبة",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "pandas - ten minutes to pandas, official",
@@ -3371,19 +3492,20 @@
           }
         ],
         "tasks": [
-          "Load a public dataset with missing values and write down every problem you find",
-          "Clean it in a notebook where each cell has one decision and one sentence of why",
-          "Produce three plots that would have caught a data problem you missed on the first pass"
-        ]
+          "حمّل داتاسِت عام فيه قيم ناقصة واكتب كل مشكلة لاقيتها",
+          "نضّفه في notebook كل خلية فيها قرار واحد وجملة بتقول ليه",
+          "طلّع تلات رسومات كانت هتمسك مشكلة بيانات فاتتك في أول مرة"
+        ],
+        "translated": true
       },
       {
-        "title": "Your first models",
-        "skill": "Train, evaluate, and know when the model is lying",
-        "detail": "Train and test splits, cross validation, overfitting, and the metric that matches the problem instead of accuracy on everything.",
-        "task": "Train three models on the same dataset, compare them honestly, and write which one you would ship and why.",
-        "portfolio": "Model comparison notebook",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "أول موديلاتك",
+        "skill": "درّب وقيّم واعرف إمتى الموديل بيكدب",
+        "detail": "تقسيم تدريب/اختبار والـ cross validation والـ overfitting والمقياس اللي يناسب المشكلة بدل accuracy على كل حاجة.",
+        "task": "درّب تلات موديلات على نفس الداتاسِت، قارنهم بصدق، واكتب مين فيهم هتنشره وليه.",
+        "portfolio": "notebook مقارنة موديلات",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "scikit-learn - getting started, official",
@@ -3395,19 +3517,20 @@
           }
         ],
         "tasks": [
-          "Split the data properly and explain why a random split can lie on time-ordered data",
-          "Train three different models and report the same three metrics for each",
-          "Write the shipping decision in five lines, including the failure case you would watch for"
-        ]
+          "قسّم البيانات صح واشرح ليه التقسيم العشوائي بيكدب على بيانات مرتبة زمنيًا",
+          "درّب تلات موديلات مختلفة وطلّع نفس التلات مقاييس لكل واحد",
+          "اكتب قرار النشر في خمس سطور، وفيه حالة الفشل اللي هتراقبها"
+        ],
+        "translated": true
       },
       {
-        "title": "Deep learning",
-        "skill": "Build a network that trains, and debug it when it does not",
-        "detail": "Tensors, layers, loss and the training loop. One small network you wrote yourself teaches more than ten tutorials.",
-        "task": "Train a small image classifier in PyTorch and a second in TensorFlow, and compare the training curves.",
-        "portfolio": "Two notebooks, two frameworks, one dataset",
-        "duration": "5 weeks",
-        "requirement": "Milestone 3",
+        "title": "التعلّم العميق",
+        "skill": "ابنِ شبكة بتتدرب، وصحّحها لما ماتتدربش",
+        "detail": "الـ tensors والطبقات والـ loss وحلقة التدريب. شبكة صغيرة كتبتها بنفسك بتعلّمك أكتر من عشرة دروس.",
+        "task": "درّب مصنّف صور صغير في PyTorch وتاني في TensorFlow، وقارن منحنيات التدريب.",
+        "portfolio": "notebooks اتنين، framework اتنين، داتاسِت واحد",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "PyTorch tutorials - official",
@@ -3419,19 +3542,20 @@
           }
         ],
         "tasks": [
-          "Train a small image classifier in PyTorch and get past 85% on the test set",
-          "Do the same in TensorFlow and plot both training curves on one chart",
-          "Break the learning rate on purpose and write what the curve told you"
-        ]
+          "درّب مصنّف صور صغير في PyTorch وعدّي 85% على مجموعة الاختبار",
+          "اعمل نفس الحاجة في TensorFlow وارسم منحنيي التدريب على رسم واحد",
+          "بوّظ الـ learning rate بالقصد واكتب المنحنى قالك إيه"
+        ],
+        "translated": true
       },
       {
-        "title": "LLMs and the app around them",
-        "skill": "Use a model you did not train",
-        "detail": "Embeddings, retrieval, prompts that hold, and evaluation instead of trust.",
-        "task": "Build a small retrieval app over your own documents and measure how often it answers correctly.",
-        "portfolio": "Retrieval app with an evaluation sheet",
-        "duration": "4 weeks",
-        "requirement": "Milestone 3",
+        "title": "LLMs والتطبيق اللي حواليها",
+        "skill": "استخدم موديل مادرّبتوش",
+        "detail": "الـ embeddings والـ retrieval والـ prompts اللي بتصمد والتقييم بدل الثقة.",
+        "task": "ابنِ تطبيق retrieval صغير على مستنداتك وقيس كام مرة بيجاوب صح.",
+        "portfolio": "تطبيق retrieval مع ورقة تقييم",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Hugging Face LLM course - free",
@@ -3443,19 +3567,20 @@
           }
         ],
         "tasks": [
-          "Chunk your own documents, embed them and store the vectors",
-          "Build a retrieval loop that answers with citations to the chunk it used",
-          "Write 20 questions with known answers and score the app honestly"
-        ]
+          "قطّع مستنداتك لـ chunks واعمل لها embeddings وخزّن المتجهات",
+          "ابنِ حلقة retrieval بتجاوب مع إشارة للـ chunk اللي استخدمته",
+          "اكتب 20 سؤال بإجابات معروفة وقيّم التطبيق بصدق"
+        ],
+        "translated": true
       },
       {
-        "title": "Put it in front of a user",
-        "skill": "Serve a model and notice when it gets worse",
-        "detail": "An API around the model, a versioned dataset, and the metrics that tell you it is drifting.",
-        "task": "Deploy the milestone 3 model behind an API, log every prediction, and write the one metric you would alert on.",
-        "portfolio": "Deployed model with prediction logs",
-        "duration": "3 weeks",
-        "requirement": "Milestones 3-4",
+        "title": "حطه قدام مستخدم",
+        "skill": "اخدم موديل وخد بالك لما يوحش",
+        "detail": "API حوالين الموديل وداتاسِت بإصدارات والمقاييس اللي بتقولك إنه بيتغيّر.",
+        "task": "انشر موديل مرحلة 3 ورا API، سجّل كل تنبؤ، واكتب المقياس الواحد اللي هتنبّه عليه.",
+        "portfolio": "موديل منشور مع logs تنبؤات",
+        "duration": "3 أسابيع",
+        "requirement": "مراحل 3-4",
         "resources": [
           {
             "label": "FastAPI - official tutorial, free",
@@ -3467,9 +3592,9 @@
           }
         ],
         "tasks": [
-          "Wrap the model in a FastAPI endpoint that takes JSON and returns a prediction",
-          "Log every request with its input, output and timestamp",
-          "Write the alert you would set: which metric, what threshold, and what you would do when it fires"
+          "غلّف الموديل في endpoint FastAPI بياخد JSON ويرجّع تنبؤ",
+          "سجّل كل طلب بمدخله ومخرجه ووقته",
+          "اكتب التنبيه اللي هتحطه: أنهي مقياس، أنهي حد، وهتعمل إيه لما يشتغل"
         ],
         "certificate": {
           "name": "Microsoft Azure AI Fundamentals",
@@ -3479,7 +3604,8 @@
           "note": "Optional and entry level: mostly vocabulary about AI services on Azure, not about training models. Useful as a first CV line next to the deployed model above.",
           "link": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -3500,13 +3626,13 @@
     "cover": "/covers/data-engineering.svg",
     "stops": [
       {
-        "title": "SQL at a working depth",
-        "skill": "Answer a business question in one query",
-        "detail": "Window functions, CTEs, query plans, and why the same question can be answered three ways at three different costs.",
-        "task": "Write 20 analytical queries against a public dataset, including three window functions and one you make faster.",
-        "portfolio": "Query workbook with results and timings",
-        "duration": "4 weeks",
-        "requirement": "None",
+        "title": "SQL على مستوى شغّال",
+        "skill": "جاوب سؤال بزنس في استعلام واحد",
+        "detail": "Window functions والـ CTEs وخطط الاستعلام، وليه نفس السؤال ينفع تتحل بتلات طرق بتلات تكاليف.",
+        "task": "اكتب 20 استعلام تحليلي على داتاسِت عام، فيهم تلات window functions وواحد تخليه أسرع.",
+        "portfolio": "دفتر استعلامات بالنتايج والتوقيتات",
+        "duration": "4 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "Mode SQL tutorial - free, analytics focused",
@@ -3518,19 +3644,20 @@
           }
         ],
         "tasks": [
-          "Write 20 queries against one public dataset, each answering a real question",
-          "Use three window functions: a running total, a rank, and a lag comparison",
-          "Take the slowest query, add an index, and record the time before and after"
-        ]
+          "اكتب 20 استعلام على داتاسِت عام واحد، كل واحد بيجاوب سؤال حقيقي",
+          "استخدم تلات window functions: مجموع تراكمي، rank، ومقارنة lag",
+          "خد أبطأ استعلام، ضيف فهرس، وسجّل الوقت قبل وبعد"
+        ],
+        "translated": true
       },
       {
-        "title": "Python for pipelines",
-        "skill": "Move data with code you can run twice",
-        "detail": "Reading APIs and files, typing, error handling, and idempotency: running it twice must not double the rows.",
-        "task": "Write a script that pulls an API, lands the raw response untouched, and can run twice without duplicating data.",
-        "portfolio": "Idempotent ingestion script",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 1",
+        "title": "Python للـ pipelines",
+        "skill": "حرّك البيانات بكود تقدر تشغّله مرتين",
+        "detail": "قراية الـ APIs والملفات والأنواع ومعالجة الأخطاء والـ idempotency: تشغيله مرتين ميزوّدش الصفوف.",
+        "task": "اكتب سكريبت بيسحب API ويسيب الرد الخام زي ما هو، ويقدر يشتغل مرتين من غير تكرار بيانات.",
+        "portfolio": "سكريبت إدخال idempotent",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "The Python tutorial - official",
@@ -3542,19 +3669,20 @@
           }
         ],
         "tasks": [
-          "Pull a public API into a raw landing folder, one file per day, unchanged",
-          "Add a deduplication key so a second run does not double the rows",
-          "Make the script fail loudly on a bad response instead of writing an empty file"
-        ]
+          "اسحب API عام لفولدر خام، ملف لكل يوم، من غير أي تعديل",
+          "ضيف مفتاح إزالة تكرار عشان التشغيل التاني ميزوّدش الصفوف",
+          "خلّي السكريبت يفشل بصوت عالي على رد وحش بدل ما يكتب ملف فاضي"
+        ],
+        "translated": true
       },
       {
-        "title": "Orchestration",
-        "skill": "Schedule work you can see, retry and backfill",
-        "detail": "DAGs, dependencies, retries and backfills. The value is not the scheduler, it is knowing what failed and why.",
-        "task": "Turn the ingestion script into an Airflow DAG with retries, then backfill a week of history.",
-        "portfolio": "DAG with retries and a completed backfill",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "الأوركستريشن",
+        "skill": "جدول شغل تشوفه وتعيد تشغيله وتملأ بيه التاريخ",
+        "detail": "الـ DAGs والتبعيات والـ retries والـ backfills. القيمة مش في المجدول، القيمة في إنك تعرف إيه اللي فشل وليه.",
+        "task": "حوّل سكريبت الإدخال لـ DAG في Airflow فيه retries، وبعدين اعمل backfill لأسبوع.",
+        "portfolio": "DAG فيه retries و backfill مكتمل",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Airflow - the official tutorial",
@@ -3562,19 +3690,20 @@
           }
         ],
         "tasks": [
-          "Run Airflow locally with Docker and get the example DAG to appear",
-          "Wrap your ingestion in a DAG with three tasks and two retries",
-          "Backfill seven days and prove the row counts match the source"
-        ]
+          "شغّل Airflow محليًا بـ Docker وخلّي الـ DAG التجريبي يظهر",
+          "غلّف الإدخال بتاعك في DAG فيه تلات tasks واتنين retries",
+          "اعمل backfill لسبعة أيام وأثبت إن عدد الصفوف مطابق للمصدر"
+        ],
+        "translated": true
       },
       {
-        "title": "Warehouse and dbt",
-        "skill": "Model data people can actually query",
-        "detail": "Staging, marts, tests and documentation. A warehouse without models is a swamp with better hardware.",
-        "task": "Build a dbt project with staging and mart models plus tests, over the data you already ingested.",
-        "portfolio": "dbt project with tests and docs",
-        "duration": "4 weeks",
-        "requirement": "Milestone 3",
+        "title": "الـ Warehouse و dbt",
+        "skill": "مثّل البيانات اللي الناس تقدر تستعلم عنها",
+        "detail": "الـ staging والـ marts والاختبارات والتوثيق. warehouse من غير موديلات مستنقع بحديد أحسن.",
+        "task": "ابنِ مشروع dbt فيه موديلات staging و mart واختبارات، فوق البيانات اللي دخّلتها.",
+        "portfolio": "مشروع dbt باختبارات وتوثيق",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "dbt - official introduction",
@@ -3586,19 +3715,20 @@
           }
         ],
         "tasks": [
-          "Create staging models that clean and rename, one model per source table",
-          "Build two mart models a report could use, with tests on the keys",
-          "Run dbt docs and open the lineage graph"
-        ]
+          "اعمل موديلات staging بتنضّف وتغيّر الأسماء، موديل لكل جدول مصدر",
+          "ابنِ موديلين mart تقرير يقدر يستخدمهم، مع اختبارات على المفاتيح",
+          "شغّل dbt docs وافتح رسم الـ lineage"
+        ],
+        "translated": true
       },
       {
-        "title": "Streaming",
-        "skill": "Handle data that will not wait",
-        "detail": "Topics, partitions, consumer groups, and what at-least-once really means once a consumer dies mid-batch.",
-        "task": "Produce events from a script, consume them into storage, and prove nothing was lost when a consumer died.",
-        "portfolio": "Streaming pipeline with a loss test",
-        "duration": "4 weeks",
-        "requirement": "Milestone 3",
+        "title": "الستريمنج",
+        "skill": "اتعامل مع بيانات مش هتستنى",
+        "detail": "الـ topics والـ partitions والـ consumer groups، ومعنى at-least-once فعلًا لما consumer يموت في نص الدفعة.",
+        "task": "طلّع events من سكريبت، استهلكهم لتخزين، وأثبت إن مفيش حاجة ضاعت لما consumer مات.",
+        "portfolio": "pipeline ستريمنج مع اختبار فقد",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Kafka quickstart - official",
@@ -3610,19 +3740,20 @@
           }
         ],
         "tasks": [
-          "Run Kafka locally and produce 1,000 events from a script",
-          "Consume them into a file or table with a consumer group",
-          "Kill the consumer mid-stream and prove the final count matches what you produced"
-        ]
+          "شغّل Kafka محليًا وطلّع 1,000 event من سكريبت",
+          "استهلكهم في ملف أو جدول بـ consumer group",
+          "اقتل الـ consumer في نص الستريم وأثبت إن العدد النهائي مطابق للي طلّعته"
+        ],
+        "translated": true
       },
       {
-        "title": "The platform, and the bill",
-        "skill": "Run it on a cloud warehouse without wasting money",
-        "detail": "Managed warehouses, partitioning, and the query that scans a terabyte because nobody partitioned the table.",
-        "task": "Move the pipeline to BigQuery or Synapse, partition the tables, and compare cost and time before and after.",
-        "portfolio": "Cloud pipeline with a cost comparison",
-        "duration": "3 weeks",
-        "requirement": "Milestones 4-5",
+        "title": "المنصة والفاتورة",
+        "skill": "شغّله على warehouse سحابي من غير ما تحرق فلوس",
+        "detail": "الـ warehouses المُدارة والـ partitioning والاستعلام اللي بيقرا تيرابايت لأن محدش عمل partition للجدول.",
+        "task": "انقل الـ pipeline لـ BigQuery أو Synapse، اعمل partition للجداول، وقارن التكلفة والوقت قبل وبعد.",
+        "portfolio": "pipeline سحابي مع مقارنة تكلفة",
+        "duration": "3 أسابيع",
+        "requirement": "مراحل 4-5",
         "resources": [
           {
             "label": "Azure Synapse Analytics - official documentation",
@@ -3634,9 +3765,9 @@
           }
         ],
         "tasks": [
-          "Load the marts into BigQuery or Synapse",
-          "Partition the largest table and rerun the heaviest query, recording bytes scanned both times",
-          "Write the monthly cost of the pipeline in the README"
+          "حمّل الـ marts في BigQuery أو Synapse",
+          "اعمل partition لأكبر جدول وأعد تشغيل أتقل استعلام، وسجّل البايتات المقروءة في المرتين",
+          "اكتب التكلفة الشهرية للـ pipeline في README"
         ],
         "certificate": {
           "name": "Google Cloud Professional Data Engineer",
@@ -3645,7 +3776,8 @@
           "note": "Optional and expensive: two hours, case-based questions. Worth it once you have run a real pipeline for a few months, not as a first certificate.",
           "link": "https://cloud.google.com/learn/certification/data-engineer",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -3666,13 +3798,13 @@
     "cover": "/covers/qa-testing.svg",
     "stops": [
       {
-        "title": "Testing fundamentals",
-        "skill": "Think like someone trying to break it",
-        "detail": "Test cases, boundary values, equivalence classes, and the difference between a bug report someone acts on and one they ignore.",
-        "task": "Write 30 test cases for one real app and find at least five real bugs.",
-        "portfolio": "Test case sheet with five real bug reports",
-        "duration": "3 weeks",
-        "requirement": "None",
+        "title": "أساسيات الاختبار",
+        "skill": "فكّر زي واحد بيحاول يكسّره",
+        "detail": "حالات الاختبار والقيم الحدية وفئات التكافؤ، والفرق بين بلاغ بج يعمل عليه حد وبلاغ بيتجاهلوه.",
+        "task": "اكتب 30 حالة اختبار لتطبيق حقيقي ولاقي خمس بجات حقيقية على الأقل.",
+        "portfolio": "ورقة حالات اختبار وخمس بلاغات بج حقيقية",
+        "duration": "3 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "Guru99 - software testing fundamentals, free",
@@ -3684,19 +3816,20 @@
           }
         ],
         "tasks": [
-          "Write 30 test cases for an app you use daily, covering boundaries and bad input",
-          "Report five real bugs with steps, expected, actual and evidence",
-          "Get one of them acknowledged by the app's support or a maintainer"
-        ]
+          "اكتب 30 حالة اختبار لتطبيق بتستخدمه كل يوم، تغطي الحدود والمدخلات الغلط",
+          "بلّغ عن خمس بجات حقيقية بالخطوات والمتوقع والفعلي والدليل",
+          "خلّي واحد منهم يتأكد من دعم التطبيق أو maintainer"
+        ],
+        "translated": true
       },
       {
-        "title": "The vocabulary interviews use",
-        "skill": "Speak the language job ads ask for",
-        "detail": "Severity against priority, regression, smoke, exploratory, and the foundation vocabulary that Egyptian job ads still list by name.",
-        "task": "Work through the ISTQB foundation syllabus and write a one-page glossary in your own words.",
-        "portfolio": "Glossary plus one practice exam result",
-        "duration": "3-4 weeks",
-        "requirement": "Milestone 1",
+        "title": "المصطلحات اللي المقابلات بتستخدمها",
+        "skill": "اتكلم اللغة اللي إعلانات الوظايف بتطلبها",
+        "detail": "الخطورة مقابل الأولوية والـ regression والـ smoke والـ exploratory، والمصطلحات الأساسية اللي إعلانات مصر لسه بتسميها.",
+        "task": "امشي على منهج ISTQB الأساسي واكتب مسرد صفحة واحدة بكلامك.",
+        "portfolio": "مسرد ونتيجة امتحان تجريبي",
+        "duration": "3-4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "ISTQB Certified Tester Foundation Level - official page, free syllabus",
@@ -3704,9 +3837,9 @@
           }
         ],
         "tasks": [
-          "Download the foundation syllabus and read it end to end",
-          "Write the glossary: 25 terms, one plain sentence each",
-          "Sit one free practice exam and write down every question you got wrong"
+          "نزّل المنهج الأساسي واقراه من الأول للآخر",
+          "اكتب المسرد: 25 مصطلح، جملة بسيطة لكل واحد",
+          "اعمل امتحان تجريبي مجاني واكتب كل سؤال غلطت فيه"
         ],
         "certificate": {
           "name": "ISTQB Certified Tester Foundation Level",
@@ -3716,16 +3849,17 @@
           "note": "Optional and the most recognised entry certificate in testing. The syllabus is free to download; the exam is paid and booked through a local provider in Egypt.",
           "link": "https://www.istqb.org/certifications/certified-tester-foundation-level",
           "linkLabel": "Find this exam"
-        }
+        },
+        "translated": true
       },
       {
-        "title": "API testing",
-        "skill": "Test what the screen hides",
-        "detail": "Status codes, authentication, payload shape, and the collections you keep so the next person can rerun them.",
-        "task": "Test a public API in Postman: 25 requests with assertions, saved as one collection someone else can run.",
-        "portfolio": "Postman collection with assertions",
-        "duration": "3 weeks",
-        "requirement": "Milestone 1",
+        "title": "اختبار الـ API",
+        "skill": "اختبر اللي الشاشة بتخفيه",
+        "detail": "أكواد الحالة والمصادقة وشكل الـ payload والمجموعات اللي بتحفظها عشان اللي بعدك يعيد تشغيلها.",
+        "task": "اختبر API عام في Postman: 25 طلب فيه assertions، محفوظين في مجموعة حد تاني يقدر يشغّلها.",
+        "portfolio": "مجموعة Postman فيها assertions",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Postman - the official learning centre",
@@ -3737,19 +3871,20 @@
           }
         ],
         "tasks": [
-          "Send 25 requests to a public API, covering success, auth failure and bad input",
-          "Add assertions to every request, not just eyeball the response",
-          "Export the collection and have someone else run it from the link"
-        ]
+          "ابعت 25 طلب لـ API عام، تغطي النجاح وفشل المصادقة والمدخلات الغلط",
+          "ضيف assertions لكل طلب، مش بس تبص على الرد",
+          "صدّر المجموعة وخلّي حد تاني يشغّلها من اللينك"
+        ],
+        "translated": true
       },
       {
-        "title": "Automation that survives change",
-        "skill": "Write tests that fail for the right reason",
-        "detail": "Selectors that do not break, page objects, waits instead of sleeps, and a suite that runs in minutes.",
-        "task": "Automate ten of your manual cases with Playwright and get the suite under two minutes.",
-        "portfolio": "Playwright suite in a repo",
-        "duration": "4 weeks",
-        "requirement": "Milestones 1-3",
+        "title": "أتمتة بتعيش مع التغيير",
+        "skill": "اكتب اختبارات بتفشل للسبب الصح",
+        "detail": "Selectors مبتتكسرش و page objects و waits بدل sleeps وسويت بيخلص في دقايق.",
+        "task": "أتمت عشر حالات يدوية بـ Playwright وخلّي السويت تحت دقيقتين.",
+        "portfolio": "سويت Playwright في ريبو",
+        "duration": "4 أسابيع",
+        "requirement": "مراحل 1-3",
         "resources": [
           {
             "label": "Playwright - official getting started",
@@ -3761,19 +3896,20 @@
           }
         ],
         "tasks": [
-          "Automate ten cases from your test sheet with Playwright",
-          "Replace every fixed sleep with a real wait and keep the suite green",
-          "Break one feature on purpose and prove the right test failed"
-        ]
+          "أتمت عشر حالات من ورقة الاختبار بـ Playwright",
+          "استبدل كل sleep ثابت بـ wait حقيقي وسيب السويت أخضر",
+          "اكسر ميزة بالقصد وأثبت إن الاختبار الصح هو اللي فشل"
+        ],
+        "translated": true
       },
       {
-        "title": "Run it on every push",
-        "skill": "Make the suite part of the team",
-        "detail": "CI on pull requests, flaky test triage, and one performance test that means something.",
-        "task": "Put the suite in GitHub Actions, fix the flakiest test, and add one k6 load test with a threshold.",
-        "portfolio": "Green pipeline plus a load test report",
-        "duration": "3 weeks",
-        "requirement": "Milestone 4",
+        "title": "شغّله مع كل push",
+        "skill": "خلّي السويت جزء من الفريق",
+        "detail": "CI على pull requests وفرز الاختبارات المتقطعة (flaky) واختبار أداء واحد ليه معنى.",
+        "task": "حط السويت في GitHub Actions، صلّح أكتر اختبار متقطع، وضيف اختبار حمل k6 بحد.",
+        "portfolio": "pipeline أخضر وتقرير اختبار حمل",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "GitHub Actions - automating builds and tests, official",
@@ -3785,10 +3921,11 @@
           }
         ],
         "tasks": [
-          "Run the Playwright suite in GitHub Actions on every pull request",
-          "Find the flakiest test, fix the cause, and write what it was",
-          "Add a k6 script with a threshold and report the numbers it failed at"
-        ]
+          "شغّل سويت Playwright في GitHub Actions مع كل pull request",
+          "لاقي أكتر اختبار متقطع، صلّح السبب، واكتب كان إيه",
+          "ضيف سكريبت k6 بحد وأبلغ عن الأرقام اللي فشل عندها"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -3809,13 +3946,13 @@
     "cover": "/covers/networking-ccna.svg",
     "stops": [
       {
-        "title": "How networks actually work",
-        "skill": "Explain a packet's journey out loud",
-        "detail": "The OSI and TCP/IP models, addressing, and what each layer does to your data. Say it in your own words before you touch a device.",
-        "task": "Draw the path of one HTTP request from your phone to a server and back, layer by layer.",
-        "portfolio": "One-page diagram of a real request",
-        "duration": "3 weeks",
-        "requirement": "None",
+        "title": "الشبكات بتشتغل إزاي فعلًا",
+        "skill": "اشرح رحلة باكيت بصوت عالي",
+        "detail": "موديلات OSI و TCP/IP والعنونة، وكل طبقة بتعمل إيه في بياناتك. قولها بكلامك قبل ما تلمس جهاز.",
+        "task": "ارسم مسار طلب HTTP واحد من موبايلك لسيرفر وراجع، طبقة طبقة.",
+        "portfolio": "رسم صفحة واحدة لطلب حقيقي",
+        "duration": "3 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "Cisco NetAcad - Networking Basics, free",
@@ -3827,19 +3964,20 @@
           }
         ],
         "tasks": [
-          "Finish the free Networking Basics course on Cisco NetAcad",
-          "Draw the path of one HTTP request from your phone to a server, naming each layer",
-          "Explain in writing why the same IP can be private on your phone and public on the server"
-        ]
+          "خلّص كورس Networking Basics المجاني على Cisco NetAcad",
+          "ارسم مسار طلب HTTP من موبايلك لسيرفر وسمّي كل طبقة",
+          "اشرح كتابةً ليه نفس الـ IP ينفع يكون خاص على موبايلك وعام على السيرفر"
+        ],
+        "translated": true
       },
       {
-        "title": "Switching and VLANs",
-        "skill": "Segment a network on purpose",
-        "detail": "MAC addresses, ARP, switches, VLANs and trunks: what happens when two devices on the same wire talk.",
-        "task": "Build three VLANs in a lab, then prove two of them cannot reach each other.",
-        "portfolio": "VLAN lab with a working config and a failure test",
-        "duration": "4 weeks",
-        "requirement": "Milestone 1",
+        "title": "السويتشات والـ VLANs",
+        "skill": "قسّم الشبكة بالقصد",
+        "detail": "عناوين MAC و ARP والسويتشات والـ VLANs والـ trunks: إيه اللي بيحصل لما جهازين على نفس السلك يتكلموا.",
+        "task": "ابنِ تلات VLANs في لاب، وبعدين أثبت إن اتنين منهم مش بيوصلوا لبعض.",
+        "portfolio": "لاب VLAN بكونفيج شغّال واختبار فشل",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Cisco NetAcad - Networking Essentials, free",
@@ -3851,19 +3989,20 @@
           }
         ],
         "tasks": [
-          "Build three VLANs in Packet Tracer and move a port between them",
-          "Prove two VLANs cannot reach each other and write down what you saw",
-          "Add a trunk between two switches and explain what tagged traffic means"
-        ]
+          "ابنِ تلات VLANs في Packet Tracer وانقل بورت بينهم",
+          "أثبت إن VLANين مش بيوصلوا لبعض واكتب اللي شوفته",
+          "ضيف trunk بين سويتشين واشرح معنى الترافيك المتاج"
+        ],
+        "translated": true
       },
       {
-        "title": "Routing",
-        "skill": "Get traffic between networks",
-        "detail": "Static routes, OSPF basics, and reading a routing table without guessing.",
-        "task": "Route between two networks with static routes, then replace them with OSPF and prove convergence.",
-        "portfolio": "Routing lab: static then OSPF",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "الراوتنج",
+        "skill": "وصّل الترافيك بين الشبكات",
+        "detail": "الراوتس الثابتة وأساسيات OSPF وقراية جدول الراوتنج من غير تخمين.",
+        "task": "وصّل بين شبكتين براوتس ثابتة، وبعدين استبدلها بـ OSPF وأثبت الـ convergence.",
+        "portfolio": "لاب راوتنج: ثابت وبعدين OSPF",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Cloudflare - what is routing",
@@ -3875,19 +4014,20 @@
           }
         ],
         "tasks": [
-          "Connect two networks with static routes and prove the path with traceroute",
-          "Replace the static routes with OSPF and watch the neighbour come up",
-          "Shut one link and record how long convergence took"
-        ]
+          "وصّل شبكتين براوتس ثابتة وأثبت المسار بـ traceroute",
+          "استبدل الراوتس الثابتة بـ OSPF واتفرج على الـ neighbour وهو بيقوم",
+          "اقفل لينك واحد وسجّل الـ convergence خد وقت قد إيه"
+        ],
+        "translated": true
       },
       {
-        "title": "Services: DHCP, DNS, NAT",
-        "skill": "Understand the services everything depends on",
-        "detail": "How a device gets an address, how a name becomes an IP, and why NAT breaks some protocols.",
-        "task": "Run DHCP, DNS and NAT in your lab and break each one on purpose to see the symptom.",
-        "portfolio": "Service lab with symptom notes",
-        "duration": "3 weeks",
-        "requirement": "Milestone 3",
+        "title": "الخدمات: DHCP و DNS و NAT",
+        "skill": "افهم الخدمات اللي كل حاجة بتعتمد عليها",
+        "detail": "إزاي الجهاز بياخد عنوان، وإزاي الاسم بيبقى IP، وليه NAT بيكسر بروتوكولات معينة.",
+        "task": "شغّل DHCP و DNS و NAT في اللاب واكسر كل واحد بالقصد عشان تشوف الأعراض.",
+        "portfolio": "لاب خدمات مع ملاحظات الأعراض",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Cloudflare - what is DNS",
@@ -3899,19 +4039,20 @@
           }
         ],
         "tasks": [
-          "Configure DHCP on a router and prove a client gets an address",
-          "Run a DNS lookup and capture it, then break the DNS server and write the symptom",
-          "Configure NAT and explain what an outside host can and cannot see"
-        ]
+          "اظبط DHCP على راوتر وأثبت إن كلاينت خد عنوان",
+          "اعمل DNS lookup والتقطه، وبعدين بوّظ السيرفر واكتب الأعراض",
+          "اظبط NAT واشرح اللي برة بيشوفه واللي مش بيشوفه"
+        ],
+        "translated": true
       },
       {
-        "title": "Security and wireless",
-        "skill": "Close what should be closed",
-        "detail": "ACLs, port security, WPA2/WPA3, and the misconfigurations that show up in every small office network.",
-        "task": "Harden the lab: ACLs, port security, and a guest wireless network separated from the rest.",
-        "portfolio": "Hardened lab config plus a before/after test",
-        "duration": "3 weeks",
-        "requirement": "Milestone 4",
+        "title": "الأمن والواي فاي",
+        "skill": "اقفل اللي المفروض يتقفل",
+        "detail": "الـ ACLs و port security و WPA2/WPA3 والأخطاء الإعدادية اللي بتظهر في كل مكتب صغير.",
+        "task": "حصّن اللاب: ACLs و port security وشبكة واي فاي للضيوف منفصلة عن الباقي.",
+        "portfolio": "كونفيج لاب محصّن واختبار قبل/بعد",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "Cloudflare - what is network security",
@@ -3923,19 +4064,20 @@
           }
         ],
         "tasks": [
-          "Write an ACL that blocks one host from one service and prove it",
-          "Turn on port security and show what happens when a second device appears",
-          "Separate a guest wireless network from the internal one and test both"
-        ]
+          "اكتب ACL بيمنع مضيف من خدمة واحدة وأثبته",
+          "شغّل port security وورّي بيحصل إيه لما جهاز تاني يظهر",
+          "افصل شبكة الضيوف عن الداخلية واختبر الاتنين"
+        ],
+        "translated": true
       },
       {
-        "title": "Automation and the exam",
-        "skill": "Configure without clicking",
-        "detail": "The CCNA now asks about automation: JSON, REST and basic Python against a network device. Book the exam when the labs feel easy.",
-        "task": "Push a config to a device with a script, then sit two full practice exams and write down what you keep missing.",
-        "portfolio": "Scripted config change plus practice exam scores",
-        "duration": "4 weeks",
-        "requirement": "Milestones 2-5",
+        "title": "الأتمتة والامتحان",
+        "skill": "اظبط من غير ما تدوس",
+        "detail": "الـ CCNA بقى بيسأل عن الأتمتة: JSON و REST و Python أساسي على جهاز شبكة. احجز الامتحان لما اللابات تبقى سهلة.",
+        "task": "ادفع كونفيج لجهاز بسكريبت، وبعدين اعمل امتحانين تجريبيين كاملين واكتب اللي بتغلطه دايمًا.",
+        "portfolio": "تغيير كونفيج بسكريبت ونتايج امتحانات تجريبية",
+        "duration": "4 أسابيع",
+        "requirement": "مراحل 2-5",
         "resources": [
           {
             "label": "Cisco DevNet Learning Labs - free",
@@ -3947,9 +4089,9 @@
           }
         ],
         "tasks": [
-          "Push one configuration change to a device with a script instead of the CLI",
-          "Sit two full practice exams and list the three topics you keep missing",
-          "Build a one-page troubleshooting checklist you would actually use at work"
+          "ادفع تغيير كونفيج واحد لجهاز بسكريبت بدل الـ CLI",
+          "اعمل امتحانين تجريبيين كاملين واكتب تلات مواضيع بتغلطهم دايمًا",
+          "ابنِ checklist صفحة واحدة لاستكشاف الأعطال هتستخدمها فعلًا في الشغل"
         ],
         "certificate": {
           "name": "Cisco Certified Network Associate",
@@ -3959,7 +4101,8 @@
           "note": "Optional and paid, booked through Cisco or Pearson VUE. Cisco's own exam page blocks automated readers, so this links to their official CCNA training and exam path instead.",
           "link": "https://www.netacad.com/courses/ccna",
           "linkLabel": "See Cisco's CCNA training and exam path"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -3980,13 +4123,13 @@
     "cover": "/covers/embedded-systems.svg",
     "stops": [
       {
-        "title": "C for hardware",
-        "skill": "Write C without a garbage collector",
-        "detail": "Pointers, structs, bit operations and memory you manage yourself. This is the language the hardware speaks.",
-        "task": "Write a ring buffer and a bit-field register map in plain C, with tests that run on your laptop.",
-        "portfolio": "Ring buffer and register map with tests",
-        "duration": "4 weeks",
-        "requirement": "None",
+        "title": "C للهاردوير",
+        "skill": "اكتب C من غير garbage collector",
+        "detail": "المؤشرات والـ structs وعمليات البت والذاكرة اللي بتديرها بنفسك. دي اللغة اللي الهاردوير بيتكلمها.",
+        "task": "اكتب ring buffer وخريطة registers بـ bit fields في C عادي، مع اختبارات بتشتغل على لابتوبك.",
+        "portfolio": "ring buffer وخريطة registers مع اختبارات",
+        "duration": "4 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "Learn C - free interactive tutorial",
@@ -3998,19 +4141,20 @@
           }
         ],
         "tasks": [
-          "Write a ring buffer with put, get and a full check, and test it on your laptop",
-          "Define a register map with bit fields and set and clear single bits",
-          "Explain in a note why malloc is usually avoided on a microcontroller"
-        ]
+          "اكتب ring buffer فيه put و get وفحص امتلاء، واختبره على لابتوبك",
+          "عرّف خريطة registers بـ bit fields واضبط وامسح بت واحدة",
+          "اشرح في ملاحظة ليه malloc بيتجنب على microcontroller"
+        ],
+        "translated": true
       },
       {
-        "title": "Electronics you can touch",
-        "skill": "Read a schematic and not burn a board",
-        "detail": "Voltage, current, resistance, pull-ups, and the difference between a signal line and a power line.",
-        "task": "Build a circuit with a button, a resistor and an LED on a breadboard, and measure it with a multimeter.",
-        "portfolio": "Photographed circuit with the measurements",
-        "duration": "3 weeks",
-        "requirement": "None",
+        "title": "إلكترونيات تلمسها",
+        "skill": "اقرا schematic من غير ما تحرق بوردة",
+        "detail": "الجهد والتيار والمقاومة والـ pull-ups، والفرق بين خط إشارة وخط كهرباء.",
+        "task": "ابنِ دايرة بزرار ومقاومة و LED على breadboard، وقيسها بأفوميتر.",
+        "portfolio": "دايرة مصوّرة مع القياسات",
+        "duration": "3 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "SparkFun - voltage, current, resistance and Ohm's law",
@@ -4022,19 +4166,20 @@
           }
         ],
         "tasks": [
-          "Build the button, resistor and LED circuit and photograph it",
-          "Measure voltage and current with a multimeter and compare with what you calculated",
-          "Explain why the pull-up resistor is there, in two sentences"
-        ]
+          "ابنِ دايرة الزرار والمقاومة والـ LED وصوّرها",
+          "قيس الجهد والتيار بأفوميتر وقارن باللي حسبته",
+          "اشرح ليه مقاومة الـ pull-up موجودة، في جملتين"
+        ],
+        "translated": true
       },
       {
-        "title": "Your first microcontroller",
-        "skill": "Make a board do something",
-        "detail": "Arduino is the fastest way to see a pin change: GPIO, ADC, serial, and the loop that never ends.",
-        "task": "Build a device that reads a sensor and shows the value, then move the same program off the Arduino IDE.",
-        "portfolio": "Sensor device with code and a demo video",
-        "duration": "4 weeks",
-        "requirement": "Milestones 1-2",
+        "title": "أول microcontroller",
+        "skill": "خلّي بوردة تعمل حاجة",
+        "detail": "Arduino أسرع طريقة تشوف بيها pin بيتغير: GPIO و ADC و serial والحلقة اللي مبتخلصش.",
+        "task": "ابنِ جهاز بيقرا حساس ويعرض القيمة، وبعدين انقل نفس البرنامج برة Arduino IDE.",
+        "portfolio": "جهاز حساس بالكود وفيديو تجربة",
+        "duration": "4 أسابيع",
+        "requirement": "مراحل 1-2",
         "resources": [
           {
             "label": "Arduino - learn, official",
@@ -4046,19 +4191,20 @@
           }
         ],
         "tasks": [
-          "Read one analog sensor and print the value over serial",
-          "Show the value on a display or as an LED pattern, without a laptop attached",
-          "Rebuild the same program in plain C and flash it without the Arduino IDE"
-        ]
+          "اقرا حساس تناظري واحد واطبع القيمة على serial",
+          "اعرض القيمة على شاشة أو بنمط LED من غير لابتوب موصول",
+          "أعد بناء نفس البرنامج بـ C عادي واعمله flash من غير Arduino IDE"
+        ],
+        "translated": true
       },
       {
-        "title": "Bare metal ARM",
-        "skill": "Leave the training wheels",
-        "detail": "Registers, clocks, interrupts, and a datasheet you actually read. This is the step that separates embedded from Arduino.",
-        "task": "Blink an LED on an STM32 by writing registers directly, then again with a timer interrupt.",
-        "portfolio": "Register-level blink plus an interrupt version",
-        "duration": "5 weeks",
-        "requirement": "Milestone 3",
+        "title": "ARM عالـ bare metal",
+        "skill": "شيل عجلات التدريب",
+        "detail": "الـ registers والساعات والـ interrupts و datasheet بتقراه فعلًا. دي الخطوة اللي بتفرّق بين embedded و Arduino.",
+        "task": "خلّي LED يرمش على STM32 بكتابة الـ registers مباشرة، وبعدين بتايمر interrupt.",
+        "portfolio": "رمش على مستوى الـ registers ونسخة بالـ interrupt",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "Arm - official developer documentation",
@@ -4070,19 +4216,20 @@
           }
         ],
         "tasks": [
-          "Blink an LED on an STM32 by writing the registers yourself, no library",
-          "Do it again with a timer interrupt and explain what changed",
-          "Write down the three datasheet pages you actually needed"
-        ]
+          "خلّي LED يرمش على STM32 بكتابة الـ registers بنفسك، من غير مكتبة",
+          "اعملها تاني بتايمر interrupt واشرح إيه اللي اتغير",
+          "اكتب تلات صفحات datasheet انت محتاجها فعلًا"
+        ],
+        "translated": true
       },
       {
-        "title": "An RTOS, and why",
-        "skill": "Run several things on one core",
-        "detail": "Tasks, priorities, queues and the bugs that only appear under timing pressure.",
-        "task": "Move your sensor device onto FreeRTOS with two tasks and a queue, and log what changed.",
-        "portfolio": "FreeRTOS version of the device",
-        "duration": "4 weeks",
-        "requirement": "Milestone 4",
+        "title": "RTOS، وليه",
+        "skill": "شغّل كذا حاجة على نواة واحدة",
+        "detail": "الـ tasks والأولويات والـ queues والأخطاء اللي بتظهر بس تحت ضغط التوقيت.",
+        "task": "انقل جهاز الحساس لـ FreeRTOS بـ taskين و queue، وسجّل اللي اتغير.",
+        "portfolio": "نسخة FreeRTOS من الجهاز",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "FreeRTOS - the official kernel documentation",
@@ -4094,19 +4241,20 @@
           }
         ],
         "tasks": [
-          "Split the device into a sensor task and a display task with a queue between them",
-          "Give the two tasks different priorities and record what happened",
-          "Write down one bug that only appeared under timing pressure, and how you found it"
-        ]
+          "قسّم الجهاز لـ task حساس و task عرض وفيه queue بينهم",
+          "ادّي الـ taskين أولويات مختلفة وسجّل اللي حصل",
+          "اكتب بج واحد ظهر بس تحت ضغط التوقيت، وإزاي لقيته"
+        ],
+        "translated": true
       },
       {
-        "title": "Talk to other chips",
-        "skill": "Make two devices understand each other",
-        "detail": "UART, I2C and SPI: the three buses behind almost every sensor, and how to debug them with a logic analyser.",
-        "task": "Connect one sensor over I2C and one over SPI, and capture both on a logic analyser.",
-        "portfolio": "Two sensors, two buses, captured traces",
-        "duration": "4 weeks",
-        "requirement": "Milestone 3",
+        "title": "اتكلم مع شرائح تانية",
+        "skill": "خلّي جهازين يفهموا بعض",
+        "detail": "UART و I2C و SPI: التلات buses اللي ورا كل حساس تقريبًا، وإزاي تنقّحهم بـ logic analyser.",
+        "task": "وصّل حساس على I2C وحساس على SPI، والتقط الاتنين على logic analyser.",
+        "portfolio": "حساسين، busين، traces متلقطة",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 3",
         "resources": [
           {
             "label": "SparkFun - serial communication",
@@ -4118,10 +4266,11 @@
           }
         ],
         "tasks": [
-          "Read one sensor over I2C and print its values",
-          "Read a second sensor over SPI and capture both traces",
-          "Explain the difference between the two buses in five lines"
-        ]
+          "اقرا حساس على I2C واطبع قيمه",
+          "اقرا حساس تاني على SPI والتقط الاتنين",
+          "اشرح الفرق بين الـ busين في خمس سطور"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -4142,13 +4291,13 @@
     "cover": "/covers/unity-game-dev.svg",
     "stops": [
       {
-        "title": "C# and the Unity editor",
-        "skill": "Move from tutorials to your own scripts",
-        "detail": "C# basics, the editor, prefabs, and the component model that makes Unity click.",
-        "task": "Rebuild one tutorial game from scratch without following the video the second time.",
-        "portfolio": "Second build of a tutorial game, unaided",
-        "duration": "4 weeks",
-        "requirement": "None",
+        "title": "C# ومحرر Unity",
+        "skill": "اتنقل من الدروس لسكريبتات بتاعتك",
+        "detail": "أساسيات C# والمحرر والـ prefabs ونموذج الكومبوننتس اللي بيخلّي Unity تفهم.",
+        "task": "أعد بناء لعبة من درس من الصفر من غير ما تمشي على الفيديو في المرة التانية.",
+        "portfolio": "بناء تاني للعبة درس من غير مساعدة",
+        "duration": "4 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "Microsoft Learn - C# for beginners, free",
@@ -4160,19 +4309,20 @@
           }
         ],
         "tasks": [
-          "Finish one beginner Unity project on Unity Learn",
-          "Rebuild it from an empty scene without the video",
-          "Write down the three things you had to look up twice"
-        ]
+          "خلّص مشروع Unity للمبتدئين على Unity Learn",
+          "أعد بناءه من مشهد فاضي من غير الفيديو",
+          "اكتب تلات حاجات اضطرت تبص عليها مرتين"
+        ],
+        "translated": true
       },
       {
-        "title": "Make a 2D game",
-        "skill": "Finish something small",
-        "detail": "Sprites, colliders, animation and a loop that ends. Scope is the skill being tested here.",
-        "task": "Ship a 2D game with one mechanic, a win state and a lose state, playable in a browser.",
-        "portfolio": "Playable 2D game with a build link",
-        "duration": "5 weeks",
-        "requirement": "Milestone 1",
+        "title": "اعمل لعبة 2D",
+        "skill": "خلّص حاجة صغيرة",
+        "detail": "الـ sprites والـ colliders والأنيميشن وحلقة بتخلص. النطاق هو المهارة اللي بتتختبر هنا.",
+        "task": "انشر لعبة 2D فيها ميكانيكا واحدة وحالة فوز وحالة خسارة، تتلعب في المتصفح.",
+        "portfolio": "لعبة 2D تتلعب مع لينك البناء",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "Unity - 2D game development, official manual",
@@ -4184,19 +4334,20 @@
           }
         ],
         "tasks": [
-          "Build a 2D game with one mechanic and a clear win and lose state",
-          "Publish a WebGL build and send the link to one person",
-          "Cut one feature you wanted, and write why the game is better without it"
-        ]
+          "ابنِ لعبة 2D فيها ميكانيكا واحدة وحالة فوز وخسارة واضحة",
+          "انشر بناء WebGL وابعت اللينك لحد",
+          "اشطب ميزة كنت عايزها، واكتب ليه اللعبة أحسن من غيرها"
+        ],
+        "translated": true
       },
       {
-        "title": "Physics, UI and feel",
-        "skill": "Make it feel right, not just work",
-        "detail": "Rigidbodies, input, menus, sound and the small tuning that separates a prototype from a game.",
-        "task": "Add a menu, a score, sound and one difficulty curve, then get three people to play it.",
-        "portfolio": "Game with menu, score and three playtest notes",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "الفيزياء والواجهة والإحساس",
+        "skill": "خلّيها تحس صح، مش تشتغل بس",
+        "detail": "الـ rigidbodies والمدخلات والقوايم والصوت والضبط الصغير اللي بيفرّق بين prototype ولعبة.",
+        "task": "ضيف قايمة وسكور وصوت ومنحنى صعوبة واحد، وبعدين خلّي تلات أشخاص يلعبوها.",
+        "portfolio": "لعبة بقايمة وسكور وتلات ملاحظات تجربة",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Unity - animation, official manual",
@@ -4208,19 +4359,20 @@
           }
         ],
         "tasks": [
-          "Add a start menu, a score display and a game over screen",
-          "Add sound for two events and tune one difficulty number",
-          "Watch three people play and write down where they got confused"
-        ]
+          "ضيف قايمة بداية وعرض سكور وشاشة game over",
+          "ضيف صوت لحادثتين واضبط رقم صعوبة واحد",
+          "اتفرج على تلاتة بيلعبوا واكتب فين اتلخبطوا"
+        ],
+        "translated": true
       },
       {
-        "title": "3D and animation",
-        "skill": "Work in three dimensions",
-        "detail": "Cameras, lighting, materials and animation states. The jump from 2D is smaller than it looks.",
-        "task": "Build a small 3D scene with a controllable character and one animated interaction.",
-        "portfolio": "3D scene with a build link",
-        "duration": "4 weeks",
-        "requirement": "Milestone 2",
+        "title": "3D والأنيميشن",
+        "skill": "اشتغل في تلات أبعاد",
+        "detail": "الكاميرات والإضاءة والمواد وحالات الأنيميشن. النقلة من 2D أصغر مما بتبان.",
+        "task": "ابنِ مشهد 3D صغير فيه شخصية تتحكم فيها وتفاعل واحد متحرك.",
+        "portfolio": "مشهد 3D مع لينك البناء",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "Unity - the official manual",
@@ -4232,19 +4384,20 @@
           }
         ],
         "tasks": [
-          "Build a 3D scene with a character you can move and a camera that follows",
-          "Add one animated interaction with an animation state machine",
-          "Light it properly and explain what changed in the mood"
-        ]
+          "ابنِ مشهد 3D فيه شخصية تتحرك وكاميرا بتتبعها",
+          "ضيف تفاعل متحرك واحد بـ animation state machine",
+          "اضبط الإضاءة واشرح إيه اللي اتغير في المزاج"
+        ],
+        "translated": true
       },
       {
-        "title": "Ship it and show it",
-        "skill": "Publish, then explain how it was made",
-        "detail": "Builds for web and desktop, a store page, and the devlog that gets you hired more often than the game does.",
-        "task": "Publish the game, write a devlog post with three problems you solved, and collect ten plays.",
-        "portfolio": "Published game plus a devlog",
-        "duration": "3 weeks",
-        "requirement": "Milestones 2-4",
+        "title": "انشرها وورّيها",
+        "skill": "انشر، وبعدين اشرح إزاي اتعملت",
+        "detail": "بناء للويب والكمبيوتر وصفحة متجر و devlog بيجيبلك شغل أكتر من اللعبة نفسها.",
+        "task": "انشر اللعبة، اكتب بوست devlog فيه تلات مشاكل حلّيتها، واجمع عشر لعبين.",
+        "portfolio": "لعبة منشورة و devlog",
+        "duration": "3 أسابيع",
+        "requirement": "مراحل 2-4",
         "resources": [
           {
             "label": "Unity - publishing builds, official",
@@ -4256,10 +4409,11 @@
           }
         ],
         "tasks": [
-          "Publish the game on itch.io with a real page and screenshots",
-          "Write a devlog: three problems, how you solved them, what you would do next",
-          "Get ten people to play it and keep the feedback"
-        ]
+          "انشر اللعبة على itch.io بصفحة حقيقية وصور",
+          "اكتب devlog: تلات مشاكل، حليتها إزاي، وهتعمل إيه بعد كده",
+          "خلّي عشرة أشخاص يلعبوها واحفظ ملاحظاتهم"
+        ],
+        "translated": true
       }
     ],
     "projects": [
@@ -4280,13 +4434,13 @@
     "cover": "/covers/sap.svg",
     "stops": [
       {
-        "title": "What an ERP actually does",
-        "skill": "Follow one order through a company",
-        "detail": "Finance, procurement, inventory and sales as one flow, and why companies pay to have them in one system.",
-        "task": "Map one purchase order from request to payment, naming what each department does at each step.",
-        "portfolio": "One-page process map of procure-to-pay",
-        "duration": "3 weeks",
-        "requirement": "None",
+        "title": "الـ ERP بيعمل إيه فعلًا",
+        "skill": "اتبع أوردر واحد جوه شركة",
+        "detail": "المالية والمشتريات والمخزون والمبيعات كمسار واحد، وليه الشركات بتدفع عشان يكونوا في نظام واحد.",
+        "task": "ارسم purchase order واحد من الطلب للدفع، وسمّي كل قسم بيعمل إيه في كل خطوة.",
+        "portfolio": "خريطة عملية procure-to-pay في صفحة",
+        "duration": "3 أسابيع",
+        "requirement": "مفيش",
         "resources": [
           {
             "label": "SAP Learning - free learning journeys, official",
@@ -4298,19 +4452,20 @@
           }
         ],
         "tasks": [
-          "Read one free SAP Learning journey on enterprise processes",
-          "Draw procure-to-pay as one page with the departments and the documents",
-          "Explain in writing what breaks when the same data lives in two systems"
-        ]
+          "اقرا رحلة تعلّم مجانية واحدة من SAP عن عمليات الشركات",
+          "ارسم procure-to-pay في صفحة واحدة بالأقسام والمستندات",
+          "اشرح كتابةً إيه اللي بيبوظ لما نفس البيانات تبقى في نظامين"
+        ],
+        "translated": true
       },
       {
-        "title": "Get into the system",
-        "skill": "Navigate SAP without a guide",
-        "detail": "Logon, transactions, the Fiori launchpad, and the vocabulary: client, company code, plant.",
-        "task": "Get into a free trial system and write a cheat sheet of the ten transactions you used.",
-        "portfolio": "Cheat sheet plus screenshots of your own system",
-        "duration": "4 weeks",
-        "requirement": "Milestone 1",
+        "title": "ادخل النظام",
+        "skill": "اتنقل في SAP من غير دليل",
+        "detail": "الدخول والمعاملات و Fiori launchpad والمصطلحات: client و company code و plant.",
+        "task": "ادخل نظام تجريبي مجاني واكتب ورقة غش بالعشر معاملات اللي استخدمتهم.",
+        "portfolio": "ورقة غش وصور من نظامك",
+        "duration": "4 أسابيع",
+        "requirement": "مرحلة 1",
         "resources": [
           {
             "label": "SAP Learning - free journeys and system access",
@@ -4322,19 +4477,20 @@
           }
         ],
         "tasks": [
-          "Get access to a free trial system and log in",
-          "Use ten transactions and write the cheat sheet in your own words",
-          "Create a purchase order in the trial system and screenshot it"
-        ]
+          "خد صلاحية على نظام تجريبي وادخل",
+          "استخدم عشر معاملات واكتب ورقة الغش بكلامك",
+          "اعمل purchase order في النظام التجريبي وصوّره"
+        ],
+        "translated": true
       },
       {
-        "title": "ABAP, the language inside",
-        "skill": "Read and write the code behind the screen",
-        "detail": "ABAP syntax, internal tables, and the reports that are still most of the work in SAP shops.",
-        "task": "Write three ABAP reports against a demo table and explain each line.",
-        "portfolio": "Three ABAP reports in a repo",
-        "duration": "5 weeks",
-        "requirement": "Milestone 2",
+        "title": "ABAP، اللغة اللي جوه",
+        "skill": "اقرا واكتب الكود اللي ورا الشاشة",
+        "detail": "صياغة ABAP والـ internal tables والتقارير اللي لسه معظم الشغل في شركات SAP.",
+        "task": "اكتب تلات تقارير ABAP على جدول تجريبي واشرح كل سطر.",
+        "portfolio": "تلات تقارير ABAP في ريبو",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "SAP Help Portal - ABAP documentation",
@@ -4346,19 +4502,20 @@
           }
         ],
         "tasks": [
-          "Write an ABAP report that selects from a demo table and prints the rows",
-          "Write a second one with a selection screen and a third with an internal table",
-          "Explain in a note what an internal table is and when to use a sorted one"
-        ]
+          "اكتب تقرير ABAP بيختار من جدول تجريبي ويطبع الصفوف",
+          "اكتب تقرير تاني بشاشة اختيار وتالت بـ internal table",
+          "اشرح في ملاحظة إيه الـ internal table وإمتى تستخدم واحد مرتّب"
+        ],
+        "translated": true
       },
       {
-        "title": "One module, properly",
-        "skill": "Own a slice of the system",
-        "detail": "Pick MM, SD or FI and learn its master data and the configuration behind one screen.",
-        "task": "Configure one end-to-end process in your module in a trial system and demo it in a five-minute video.",
-        "portfolio": "Module demo video plus config notes",
-        "duration": "5 weeks",
-        "requirement": "Milestone 2",
+        "title": "موديول واحد، بجد",
+        "skill": "امتلك جزء من النظام",
+        "detail": "اختار MM أو SD أو FI واتعلم الـ master data بتاعته والكونفيج اللي ورا شاشة واحدة.",
+        "task": "اظبط عملية كاملة في موديولك في نظام تجريبي واعرضها في فيديو خمس دقايق.",
+        "portfolio": "فيديو عرض الموديول وملاحظات الكونفيج",
+        "duration": "5 أسابيع",
+        "requirement": "مرحلة 2",
         "resources": [
           {
             "label": "SAP Learning - module journeys, free",
@@ -4370,19 +4527,20 @@
           }
         ],
         "tasks": [
-          "Choose MM, SD or FI and list the master data it depends on",
-          "Configure one process end to end in the trial system",
-          "Record a five-minute demo of the process working"
-        ]
+          "اختار MM أو SD أو FI واكتب الـ master data اللي بيعتمد عليها",
+          "اظبط عملية واحدة من الأول للآخر في النظام التجريبي",
+          "سجّل فيديو خمس دقايق للعملية وهي شغالة"
+        ],
+        "translated": true
       },
       {
-        "title": "S/4HANA and the cloud",
-        "skill": "Know where the market is going",
-        "detail": "S/4HANA against the older ECC, and why most Gulf projects now are migrations.",
-        "task": "Write a one-page comparison of ECC and S/4HANA that a hiring manager would accept.",
-        "portfolio": "One-page migration note",
-        "duration": "3 weeks",
-        "requirement": "Milestone 4",
+        "title": "S/4HANA والسحابة",
+        "skill": "اعرف السوق رايح فين",
+        "detail": "S/4HANA مقابل ECC القديم، وليه معظم مشاريع الخليج دلوقتي migrations.",
+        "task": "اكتب مقارنة صفحة واحدة بين ECC و S/4HANA مدير توظيف يقبلها.",
+        "portfolio": "ملاحظة migration في صفحة",
+        "duration": "3 أسابيع",
+        "requirement": "مرحلة 4",
         "resources": [
           {
             "label": "SAP Help Portal - S/4HANA documentation",
@@ -4394,19 +4552,20 @@
           }
         ],
         "tasks": [
-          "Read the S/4HANA overview and list five differences from ECC",
-          "Write the one-page comparison with a migration note",
-          "Explain what a brownfield migration is, in two sentences"
-        ]
+          "اقرا نظرة S/4HANA العامة واكتب خمس فروق عن ECC",
+          "اكتب مقارنة الصفحة الواحدة مع ملاحظة migration",
+          "اشرح يعني إيه brownfield migration في جملتين"
+        ],
+        "translated": true
       },
       {
-        "title": "Certify and get hired",
-        "skill": "Turn the learning into a role",
-        "detail": "SAP certifications are paid and usually booked with training. In Egypt the usual route is a consultancy that trains juniors.",
-        "task": "Sit one practice exam, list ten SAP consultancies hiring in Cairo, and write the three-line message you will send.",
-        "portfolio": "Target list plus practice score",
-        "duration": "3 weeks",
-        "requirement": "Milestones 4-5",
+        "title": "اتشهّد واتوظّف",
+        "skill": "حوّل التعلّم لوظيفة",
+        "detail": "شهادات SAP بفلوس وعادة بتتحجز مع تدريب. في مصر الطريق المعتاد شركة استشارات بتدرّب المبتدئين.",
+        "task": "اعمل امتحان تجريبي واحد، اكتب عشر شركات SAP بتوظّف في القاهرة، واكتب الرسالة اللي هتبعتها في تلات سطور.",
+        "portfolio": "قائمة أهداف ونتيجة امتحان تجريبي",
+        "duration": "3 أسابيع",
+        "requirement": "مراحل 4-5",
         "resources": [
           {
             "label": "SAP certifications - official list",
@@ -4418,9 +4577,9 @@
           }
         ],
         "tasks": [
-          "Sit one practice exam and write down what you keep missing",
-          "List ten consultancies in Cairo that hire SAP juniors, with the person to contact",
-          "Write the three-line message and the one-page CV that goes with it"
+          "اعمل امتحان تجريبي واكتب اللي بتغلطه دايمًا",
+          "اكتب عشر شركات استشارات في القاهرة بتوظّف SAP juniors، مع الشخص اللي تتواصل معاه",
+          "اكتب الرسالة في تلات سطور والـ CV صفحة واحدة اللي معاها"
         ],
         "certificate": {
           "name": "SAP Certified Associate",
@@ -4429,7 +4588,8 @@
           "note": "Optional and paid, usually booked together with an official SAP training course. In Egypt the common route is a consultancy that trains juniors first, so ask the employer before you pay.",
           "link": "https://learning.sap.com/certifications",
           "linkLabel": "See SAP's certifications"
-        }
+        },
+        "translated": true
       }
     ],
     "projects": [
@@ -4439,4 +4599,4 @@
       "The five-minute module demo video with your config notes"
     ]
   }
-]
+        ]
