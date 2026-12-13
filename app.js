@@ -159,7 +159,7 @@ function renderProfile(p){
 function profilePage(){
   document.title="Build your profile · ROADMAP";
   $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><div class="eyebrow">PROFILE</div><h1>Build your profile.</h1><p class="lead">Loading…</p></main>'+footer();
-  fetch(LANG==="ar"?"/profile.ar.json":"/profile.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(renderProfile).catch(function(e){
+  fetch("/profile.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(renderProfile).catch(function(e){
     console.error("profile.json failed:",e);
     $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><h1>Profile guidance could not load.</h1><p>Check your connection and refresh.</p></main>'+footer();
   });
@@ -306,6 +306,17 @@ function ic(n,c){return '<svg class="ic ic-'+n+(c?' '+c:'')+'" viewBox="0 0 24 2
     return 'en';
   }
   var LANG = resolveLang();
+
+  /* The profile page reads its content from /profile.json. In Arabic we serve the
+     translated copy instead, by redirecting that one request from inside this layer:
+     the base function lives outside this closure and cannot see LANG. */
+  if (LANG === 'ar') {
+    var baseFetch = window.fetch.bind(window);
+    window.fetch = function (u, o) {
+      if (u === '/profile.json') u = '/profile.ar.json';
+      return baseFetch(u, o);
+    };
+  }
 
   function arPath() {
     var p = location.pathname.replace(/\/$/, '') || '/';
