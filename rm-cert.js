@@ -14,6 +14,8 @@
   function sb() { return Cloud ? Cloud.client() : null; }
   function signedIn() { return !!(Cloud && Cloud.session()); }
   function siteBase() { return (CFG.site || location.origin).replace(/\/$/, ''); }
+  function P(path) { return (AR ? '/ar' : '') + path; }
+  function accountUrl(next) { return P(Cloud ? Cloud.accountUrl(next) : '/account'); }
   function cleanPath() { return (location.pathname.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '') || '/'); }
 
   /* ---------- is this track genuinely finished? ---------- */
@@ -113,7 +115,7 @@
         esc(r.title) + L(' — every milestone proven.', ' — كل المراحل متثبتة.') + '</b><p>' +
         L('Your certificate carries your name and a verification ID anyone can check. Sign in and it is yours to keep.',
           'شهادتك بتحمل اسمك ورقم تحقق أي حد يقدر يتأكد منه. ادخل وهي بقت لك.') +
-        '</p></div><a class="primary" href="' + (Cloud ? Cloud.accountUrl(location.pathname) : '/account') + '">' +
+        '</p></div><a class="primary" href="' + accountUrl(location.pathname) + '">' +
         L('Sign in to claim it ↗', 'ادخل عشان تستلمها ↗') + '</a>';
       return;
     }
@@ -130,7 +132,7 @@
       if (row) {
         state.textContent = L('Issued ' + fmtDate(row.issued_at, AR) + ' · ID ' + row.public_id,
           'صادرة في ' + fmtDate(row.issued_at, true) + ' · رقم ' + row.public_id);
-        action.innerHTML = '<a class="primary" href="/certificate/' + encodeURIComponent(row.public_id) + '">' +
+        action.innerHTML = '<a class="primary" href="' + P('/certificate/') + encodeURIComponent(row.public_id) + '">' +
           L('Open your certificate ↗', 'افتح شهادتك ↗') + '</a>';
         return;
       }
@@ -157,7 +159,7 @@
 
   function openClaim(r) {
     if (!signedIn()) {
-      location.href = Cloud ? Cloud.accountUrl(location.pathname) : '/account';
+      location.href = accountUrl(location.pathname);
       return;
     }
     var el = completion(r);
@@ -192,7 +194,7 @@
       btn.disabled = true; btn.textContent = L('Issuing…', 'بطّلع…');
       issue(r, name).then(function (row) {
         m.remove();
-        location.href = '/certificate/' + encodeURIComponent(row.public_id);
+        location.href = P('/certificate/') + encodeURIComponent(row.public_id);
       }).catch(function (e) {
         btn.disabled = false; btn.textContent = L('Issue my certificate ↗', 'طلع شهادتي ↗');
         msg.className = 'auth-msg err show';
@@ -312,15 +314,15 @@
         L('SIGN IN NEEDED', 'محتاج تدخل') + '</div><h1>' + L('Sign in to open your certificate.', 'ادخل عشان تفتح شهادتك.') +
         '</h1><p class="verify-note">' + L('The certificate belongs to your account. Anyone can still check it from its verification page.',
           'الشهادة مربوطة بحسابك. أي حد لسه يقدر يتأكد منها من صفحة التحقق.') + '</p>' +
-        '<div class="modal-actions" style="margin-top:18px"><a class="primary" href="' + (Cloud ? Cloud.accountUrl(location.pathname) : '/account') + '">' +
-        L('Sign in ↗', 'دخول ↗') + '</a><a class="filter" href="/verify/' + encodeURIComponent(publicId) + '">' +
+        '<div class="modal-actions" style="margin-top:18px"><a class="primary" href="' + accountUrl(location.pathname) + '">' +
+        L('Sign in ↗', 'دخول ↗') + '</a><a class="filter" href="' + P('/verify/') + encodeURIComponent(publicId) + '">' +
         L('Verification page', 'صفحة التحقق') + '</a></div></div></div></main>' + footer();
       return;
     }
     app.innerHTML = header() + '<main><div class="cert-page"><div class="cert-bar no-print"><span class="eyebrow">' +
       L('YOUR CERTIFICATE', 'شهادتك') + '</span><div class="btns"><button class="primary" id="printBtn">' +
       L('Download PDF', 'نزّل PDF') + '</button><a id="verifyLink" href="#">' + L('Verification page ↗', 'صفحة التحقق ↗') + '</a>' +
-      '<a href="/account">' + L('Your account', 'حسابك') + '</a></div></div><div id="certRoot"></div></div></main>' + footer();
+      '<a href="' + P('/account') + '">' + L('Your account', 'حسابك') + '</a></div></div><div id="certRoot"></div></div></main>' + footer();
     var root = document.getElementById('certRoot');
     root.innerHTML = '<p style="text-align:center;color:#707973">' + L('Loading…', 'بجيب…') + '</p>';
     sb().from('certificates').select('*').eq('public_id', publicId).maybeSingle().then(function (r) {
@@ -335,7 +337,7 @@
       root.innerHTML = sheetHTML(r.data);
       drawQR(document.getElementById('certQr'), siteBase() + '/verify/' + encodeURIComponent(r.data.public_id));
       var vl = document.getElementById('verifyLink');
-      if (vl) vl.href = '/verify/' + encodeURIComponent(r.data.public_id);
+      if (vl) vl.href = P('/verify/') + encodeURIComponent(r.data.public_id);
       var pb = document.getElementById('printBtn');
       if (pb) pb.onclick = function () {
         document.body.classList.add('cert-printing');
@@ -416,8 +418,8 @@
         '<div class="cert-list">' + rows.map(function (row) {
           return '<div class="cert-row"><div><b>' + esc(row.track_title) + '</b><small>' + esc(row.public_id) + ' · ' +
             esc(fmtDate(row.issued_at, AR)) + '</small></div><div style="display:flex;gap:14px;flex-wrap:wrap">' +
-            '<a href="/certificate/' + encodeURIComponent(row.public_id) + '">' + L('Open', 'افتح') + '</a>' +
-            '<a href="/verify/' + encodeURIComponent(row.public_id) + '">' + L('Verify', 'تحقق') + '</a></div></div>';
+            '<a href="' + P('/certificate/') + encodeURIComponent(row.public_id) + '">' + L('Open', 'افتح') + '</a>' +
+            '<a href="' + P('/verify/') + encodeURIComponent(row.public_id) + '">' + L('Verify', 'تحقق') + '</a></div></div>';
         }).join('') + '</div>';
     }).catch(function (e) {
       console.error(e);
