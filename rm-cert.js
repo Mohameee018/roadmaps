@@ -268,7 +268,7 @@
       ? '<div class="cd-evidence">' + S(evCount + ' evidence item' + (evCount === 1 ? '' : 's') + ' recorded, one per milestone. Each is listed on the verification page.',
           evCount + ' دليل مسجّل، واحد لكل مرحلة. كلها متسردة في صفحة التحقق.') + '</div>'
       : '';
-    return '<div class="cert-doc"' + (ar ? ' dir="rtl"' : '') + '>'
+    return '<div class="cert-doc"' + (ar ? ' dir="rtl"' : '') + '>' +
       '<div class="cd-top"><span class="cd-brand">ROADMAP<b>.</b></span><span class="cd-seal">R.</span></div>' +
       '<div class="cd-eyebrow">' + S('CERTIFICATE OF COMPLETION', 'شهادة إتمام مسار') + '</div>' +
       '<div class="cd-line">' + S('This certifies that', 'تشهد هذه الوثيقة أن') + '</div>' +
