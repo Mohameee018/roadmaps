@@ -178,3 +178,14 @@ html[dir="rtl"] .credit-links{direction:rtl}
 /* the brand credit reads as part of the footer, not a default link */
 .credit-brand-link{color:#17221c;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s,color .18s}
 .credit-brand-link:hover{color:#00a77c;border-bottom-color:#00a77c}
+
+/* ---- icons: Lucide (ISC), inline SVG, sized to the type around them ---- */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+a .ic,.back .ic,.stop .ic,.btn .ic{margin-inline-start:.34em}
+.back .ic{margin-inline-start:0;margin-inline-end:.4em}
+html[dir="rtl"] .ic-back{transform:scaleX(-1)}
+.stop-num .ic{width:1.05em;height:1.05em;vertical-align:-.16em;stroke-width:2.1}
+.stop-mark .ic,.stop-gate .ic{width:13px;height:13px;vertical-align:-2px}
+.ok .ic,.task-foot .ic{width:12px;height:12px;vertical-align:-1px;margin-inline-end:.32em;margin-inline-start:0}
+.cert-tools .ic,#printCert .ic{margin-inline-start:.34em}
+.arrow .ic,.stop .arrow .ic{width:12px;height:12px;vertical-align:-1px;margin-inline-start:0}
