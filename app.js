@@ -3,13 +3,13 @@ const path=location.pathname.replace(/\/$/,"")||"/";
 function header(){return '<header class="top"><a class="brand" href="/">ROADMAP<b>.</b></a><nav><a href="/">Explore</a><a href="/#paths">Learning paths</a></nav></header>'}
 function footer(){return '<footer class="footer"><span>ROADMAP — FIND YOUR WAY.</span><span>BUILT ONE STEP AT A TIME.</span></footer>'}
 function cover(url,label){return url?' role="img" aria-label="'+esc(label||'Roadmap cover art')+'" style="background-image:linear-gradient(0deg,#17221c30,#17221c05),url(&quot;'+esc(url)+'&quot;);background-size:cover;background-position:center"':''}
-function related(r){var sib=data.filter(function(x){return x.category===r.category&&x.id!==r.id}).slice(0,3);if(!sib.length)return '';return '<section class="section related"><div class="eyebrow">MORE IN '+esc(r.category)+'</div><div class="cards">'+sib.map(function(x){return '<article class="card"><div class="card-art"'+cover(x.cover,x.title+' cover art')+'>'+(x.cover?'':'<div class="mini-road"></div><div class="mini-pin">R.</div>')+'</div><small>'+esc(x.category)+' / '+x.stops.length+(x.stops.length===1?' MILESTONE':' MILESTONES')+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><div style="margin-top:17px"><a class="primary" href="/roadmap/'+encodeURIComponent(x.id)+'">Explore path \u2197</a></div></article>'}).join('')+'</div></section>'}
-function home(){document.title="ROADMAP — Find your way";let cat="ALL";function draw(){let rows=data.filter(r=>cat==="ALL"||r.category===cat);$("#app").innerHTML=header()+'<main><section class="hero"><div><div class="eyebrow">YOUR LEARNING, WITH DIRECTION</div><h1>Find your way.<br><em>Build your future.</em></h1><p>Curated learning paths that turn big ambitions into clear next steps. Pick a direction, follow the road, and make every milestone count.</p><div class="actions"><a class="primary" href="#paths">Explore roadmaps ↗</a></div></div><div class="hero-art"><div class="terrain"></div><div class="road"></div><div class="pin p1">01</div><div class="pin p2">02</div><div class="pin p3">03</div><div class="pin p4">04</div><div class="art-caption">A MAP TO YOUR NEXT CHAPTER</div></div></section><div class="ticker"><span>LEARN WITH PURPOSE</span><span>BUILD REAL SKILLS</span><span>MAKE YOUR NEXT MOVE</span></div><section class="section" id="paths"><div class="section-head"><div><div class="eyebrow">CHOOSE YOUR DIRECTION</div><h2>Explore roadmaps.</h2></div></div><div class="filters">'+["ALL","DEVELOPMENT","MOBILE","INFRA","AI","DATA","SECURITY","DESIGN","TESTING","NETWORKS","SYSTEMS","GAMES","BUSINESS"].map(c=>'<button class="filter '+(cat===c?"active":"")+'" data-cat="'+c+'">'+c+'</button>').join("")+'</div><div class="cards">'+(rows.map(r=>'<article class="card"><div class="card-art"'+cover(r.cover,r.title+' cover art')+'>'+(r.cover?'':'<div class="mini-road"></div><div class="mini-pin">R.</div>')+'</div>'+(r.icon?'<span class="path-icon">'+r.icon+'</span>':'')+'<small>'+esc(r.category)+' / '+r.stops.length+(r.stops.length===1?' MILESTONE':' MILESTONES')+'</small><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'+(r.source?'<div class="src">By <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+' ↗</a></div>':'')+(r.statusLabel?'<div class="pill-row"><span class="pill">'+esc(r.statusLabel)+'</span></div>':'')+'<div class="meta"><span>'+esc(r.level)+'</span><span>'+esc(r.duration)+'</span></div><div style="margin-top:17px"><a class="primary" href="/roadmap/'+encodeURIComponent(r.id)+'">Explore path ↗</a></div></article>').join("")||"<p>No roadmaps in this category yet.</p>")+'</div></section></main>'+footer();document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;draw()})}draw()}
-function detail(id){let r=data.find(x=>x.id===id);if(!r){home();return}document.title=r.title+" · ROADMAP";$("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">← All roadmaps</a><div class="detail-head"><div><div class="eyebrow">'+esc(r.category)+' / LEARNING PATH</div><h1>'+esc(r.title)+'</h1><p>'+esc(r.description)+'</p><p><b>'+esc(r.level)+'</b> · '+esc(r.duration)+' · '+r.stops.length+(r.stops.length===1?' milestone':' milestones')+'</p></div><div class="outcome"><b>YOUR DESTINATION</b>'+esc(r.outcome)+'</div></div>'+(r.source?'<div class="src-big">Roadmap by <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+' ↗</a> · steps and links as published by Elzero'+(r.statusLabel?' <span class="pill">'+esc(r.statusLabel)+'</span>':'')+'</div>':'')+(r.cover?'<div class="detail-cover"'+cover(r.cover,r.title+' cover art')+'></div>':'')+'<div class="map"><div class="map-road"></div><div class="stops">'+r.stops.map((s,i)=>'<button class="stop '+(s.type==="certificate"?"certificate-stop":"")+'" data-stop="'+i+'"><span class="stop-num">'+(s.type==="certificate"?"★":String(i+1).padStart(2,"0"))+'</span><span class="stop-info"><small>'+(s.type==="certificate"?"CERTIFICATE MILESTONE":"MILESTONE "+String(i+1).padStart(2,"0"))+'</small><b>'+esc(s.title)+'</b><span>'+esc(s.type==="certificate"?(s.provider||"Certificate checkpoint"):s.skill)+'</span>'+(s.status?'<span class="pill pill-sm">'+esc(s.status)+'</span>':'')+'</span><span class="arrow">↗</span></button>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")).join("")+'</div></div>'+related(r)+'</main>'+footer();document.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>showStop(r,+b.dataset.stop))}
+function related(r){var sib=data.filter(function(x){return x.category===r.category&&x.id!==r.id}).slice(0,3);if(!sib.length)return '';return '<section class="section related"><div class="eyebrow">MORE IN '+esc(r.category)+'</div><div class="cards">'+sib.map(function(x){return '<article class="card"><div class="card-art"'+cover(x.cover,x.title+' cover art')+'>'+(x.cover?'':'<div class="mini-road"></div><div class="mini-pin">R.</div>')+'</div><small>'+esc(x.category)+' / '+x.stops.length+(x.stops.length===1?' MILESTONE':' MILESTONES')+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><div style="margin-top:17px"><a class="primary" href="/roadmap/'+encodeURIComponent(x.id)+'">Explore path'+ic('ext')+'</a></div></article>'}).join('')+'</div></section>'}
+function home(){document.title="ROADMAP — Find your way";let cat="ALL";function draw(){let rows=data.filter(r=>cat==="ALL"||r.category===cat);$("#app").innerHTML=header()+'<main><section class="hero"><div><div class="eyebrow">YOUR LEARNING, WITH DIRECTION</div><h1>Find your way.<br><em>Build your future.</em></h1><p>Curated learning paths that turn big ambitions into clear next steps. Pick a direction, follow the road, and make every milestone count.</p><div class="actions"><a class="primary" href="#paths">Explore roadmaps'+ic('ext')+'</a></div></div><div class="hero-art"><div class="terrain"></div><div class="road"></div><div class="pin p1">01</div><div class="pin p2">02</div><div class="pin p3">03</div><div class="pin p4">04</div><div class="art-caption">A MAP TO YOUR NEXT CHAPTER</div></div></section><div class="ticker"><span>LEARN WITH PURPOSE</span><span>BUILD REAL SKILLS</span><span>MAKE YOUR NEXT MOVE</span></div><section class="section" id="paths"><div class="section-head"><div><div class="eyebrow">CHOOSE YOUR DIRECTION</div><h2>Explore roadmaps.</h2></div></div><div class="filters">'+["ALL","DEVELOPMENT","MOBILE","INFRA","AI","DATA","SECURITY","DESIGN","TESTING","NETWORKS","SYSTEMS","GAMES","BUSINESS"].map(c=>'<button class="filter '+(cat===c?"active":"")+'" data-cat="'+c+'">'+c+'</button>').join("")+'</div><div class="cards">'+(rows.map(r=>'<article class="card"><div class="card-art"'+cover(r.cover,r.title+' cover art')+'>'+(r.cover?'':'<div class="mini-road"></div><div class="mini-pin">R.</div>')+'</div>'+(r.icon?'<span class="path-icon">'+r.icon+'</span>':'')+'<small>'+esc(r.category)+' / '+r.stops.length+(r.stops.length===1?' MILESTONE':' MILESTONES')+'</small><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'+(r.source?'<div class="src">By <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+ic('ext')+'</a></div>':'')+(r.statusLabel?'<div class="pill-row"><span class="pill">'+esc(r.statusLabel)+'</span></div>':'')+'<div class="meta"><span>'+esc(r.level)+'</span><span>'+esc(r.duration)+'</span></div><div style="margin-top:17px"><a class="primary" href="/roadmap/'+encodeURIComponent(r.id)+'">Explore path'+ic('ext')+'</a></div></article>').join("")||"<p>No roadmaps in this category yet.</p>")+'</div></section></main>'+footer();document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;draw()})}draw()}
+function detail(id){let r=data.find(x=>x.id===id);if(!r){home();return}document.title=r.title+" · ROADMAP";$("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><div class="detail-head"><div><div class="eyebrow">'+esc(r.category)+' / LEARNING PATH</div><h1>'+esc(r.title)+'</h1><p>'+esc(r.description)+'</p><p><b>'+esc(r.level)+'</b> · '+esc(r.duration)+' · '+r.stops.length+(r.stops.length===1?' milestone':' milestones')+'</p></div><div class="outcome"><b>YOUR DESTINATION</b>'+esc(r.outcome)+'</div></div>'+(r.source?'<div class="src-big">Roadmap by <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+ic('ext')+'</a> · steps and links as published by Elzero'+(r.statusLabel?' <span class="pill">'+esc(r.statusLabel)+'</span>':'')+'</div>':'')+(r.cover?'<div class="detail-cover"'+cover(r.cover,r.title+' cover art')+'></div>':'')+'<div class="map"><div class="map-road"></div><div class="stops">'+r.stops.map((s,i)=>'<button class="stop '+(s.type==="certificate"?"certificate-stop":"")+'" data-stop="'+i+'"><span class="stop-num">'+(s.type==="certificate"?ic('award'):String(i+1).padStart(2,"0"))+'</span><span class="stop-info"><small>'+(s.type==="certificate"?"CERTIFICATE MILESTONE":"MILESTONE "+String(i+1).padStart(2,"0"))+'</small><b>'+esc(s.title)+'</b><span>'+esc(s.type==="certificate"?(s.provider||"Certificate checkpoint"):s.skill)+'</span>'+(s.status?'<span class="pill pill-sm">'+esc(s.status)+'</span>':'')+'</span><span class="arrow">'+ic('ext')+'</span></button>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")).join("")+'</div></div>'+related(r)+'</main>'+footer();document.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>showStop(r,+b.dataset.stop))}
 function factsHTML(s){let rows=[["WHAT TO BUILD",s.task],["PORTFOLIO",s.portfolio],["REQUIREMENT",s.requirement],["ESTIMATED TIME",s.duration],["LESSONS / PRACTICE",s.stats],["TYPE",s.badge],["STATUS",s.status]];return rows.filter(r=>r[1]).map(r=>'<div><small>'+r[0]+'</small><p>'+esc(r[1])+'</p></div>').join("")}
-function showStop(r,i){let s=r.stops[i],c=s.type==="certificate",m=document.createElement("div");m.className="modal-bg";m.innerHTML='<section class="modal '+(c?"certificate-modal":"")+'"><button class="close">×</button><div class="eyebrow">'+(c?"SPECIAL CERTIFICATE CHECKPOINT":"MILESTONE "+String(i+1).padStart(2,"0"))+'</div><h2>'+esc(s.title)+'</h2>'+(c?'<div class="certificate-ribbon">CERTIFICATE UNLOCK</div>':'')+'<b>'+esc(c?(s.provider||"Certificate milestone"):s.skill)+'</b><p>'+esc(s.detail)+'</p><div class="facts">'+(c?'<div><small>ISSUED BY</small><p>'+esc(s.provider)+'</p></div><div><small>CERTIFICATE LINK</small><p>'+(s.certificateUrl?'<a href="'+esc(s.certificateUrl)+'" target="_blank">View certificate ↗</a>':'Not added')+'</p></div>':factsHTML(s))+'</div>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")+'<div class="modal-actions">'+resourceLinks(s)+'<button class="filter" id="dismiss">Close</button></div></section>';m.onclick=e=>{if(e.target===m||e.target.closest(".close")||e.target.id==="dismiss")m.remove()};document.body.append(m)}
-function resourceLinks(s){let list=Array.isArray(s.resources)&&s.resources.length?s.resources:(s.playlist?[{label:"Open learning resource",url:s.playlist}]:[]);return list.map(function(r){return '<a class="primary" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label||"Open learning resource")+' \u2197</a>'}).join("")}
-function certBadge(c){return '<div class="cert-badge"><div class="cert-tag"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="#8a6410" d="M12 1.8a7.2 7.2 0 0 0-4.3 13L6.2 22l5.8-2.7 5.8 2.7-1.5-7.2A7.2 7.2 0 0 0 12 1.8Zm0 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2Z"/></svg>OPTIONAL CERTIFICATE</div><b>'+esc(c.name)+'</b><div class="cert-meta">'+[c.provider,c.code,c.cost].filter(Boolean).map(esc).join(" \u00b7 ")+'</div>'+(c.note?'<div class="cert-note">'+esc(c.note)+'</div>':'')+(c.link?'<a class="cert-link" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.linkLabel||"View exam")+' \u2197</a>':'')+'</div>'}
+function showStop(r,i){let s=r.stops[i],c=s.type==="certificate",m=document.createElement("div");m.className="modal-bg";m.innerHTML='<section class="modal '+(c?"certificate-modal":"")+'"><button class="close">×</button><div class="eyebrow">'+(c?"SPECIAL CERTIFICATE CHECKPOINT":"MILESTONE "+String(i+1).padStart(2,"0"))+'</div><h2>'+esc(s.title)+'</h2>'+(c?'<div class="certificate-ribbon">CERTIFICATE UNLOCK</div>':'')+'<b>'+esc(c?(s.provider||"Certificate milestone"):s.skill)+'</b><p>'+esc(s.detail)+'</p><div class="facts">'+(c?'<div><small>ISSUED BY</small><p>'+esc(s.provider)+'</p></div><div><small>CERTIFICATE LINK</small><p>'+(s.certificateUrl?'<a href="'+esc(s.certificateUrl)+'" target="_blank">View certificate'+ic('ext')+'</a>':'Not added')+'</p></div>':factsHTML(s))+'</div>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")+'<div class="modal-actions">'+resourceLinks(s)+'<button class="filter" id="dismiss">Close</button></div></section>';m.onclick=e=>{if(e.target===m||e.target.closest(".close")||e.target.id==="dismiss")m.remove()};document.body.append(m)}
+function resourceLinks(s){let list=Array.isArray(s.resources)&&s.resources.length?s.resources:(s.playlist?[{label:"Open learning resource",url:s.playlist}]:[]);return list.map(function(r){return '<a class="primary" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label||"Open learning resource")+ic('ext')+'</a>'}).join("")}
+function certBadge(c){return '<div class="cert-badge"><div class="cert-tag"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="#8a6410" d="M12 1.8a7.2 7.2 0 0 0-4.3 13L6.2 22l5.8-2.7 5.8 2.7-1.5-7.2A7.2 7.2 0 0 0 12 1.8Zm0 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2Z"/></svg>OPTIONAL CERTIFICATE</div><b>'+esc(c.name)+'</b><div class="cert-meta">'+[c.provider,c.code,c.cost].filter(Boolean).map(esc).join(" \u00b7 ")+'</div>'+(c.note?'<div class="cert-note">'+esc(c.note)+'</div>':'')+(c.link?'<a class="cert-link" href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.linkLabel||"View exam")+ic('ext')+'</a>':'')+'</div>'}
 let data=[];
 function normalize(rows){rows.forEach(function(r){r.stops=(r.stops||[]).map(function(s){if(Array.isArray(s))return {title:s[0]||"",skill:s[1]||"",detail:s[2]||"",task:s[3]||"",portfolio:s[4]||"",requirement:s[5]||"",playlist:s[6]||"",duration:s[7]||"",type:"lesson"};var o=Object.assign({type:"lesson"},s);if(typeof o.certificate==="string"){o.requirement=o.requirement||o.certificate;delete o.certificate}return o})});return rows}
 function render(){if(path.startsWith("/roadmap/"))detail(decodeURIComponent(path.split("/")[2]));else home()}
@@ -23,42 +23,10 @@ function pPath(id){var a=pAll();return a[id]||{}}
 function pStop(id,i){var p=pPath(id);return p[i]||{t:{},skip:false}}
 function setStop(id,i,val){var a=pAll();a[id]=a[id]||{};a[id][i]=val;pSave(a)}
 function tasksOf(s){return Array.isArray(s.tasks)?s.tasks:[]}
-/* ---- what makes a milestone count -------------------------------------
-   Ticking tasks is free: you can read ahead as far as you like.
-   A milestone counts only when three things hold, and the UI says so:
-     1. every task in it is ticked
-     2. one piece of evidence exists: a link to the work, or a written note
-     3. at least EV_FLOOR_MIN minutes have passed since you first opened it
-   The floor exists because marking a milestone done two minutes after opening
-   it is not finishing work, it is clicking. */
-var EV_FLOOR_MIN = 20;
-var EV_NOTE_MIN = 200;
-
-function evGood(ev){
-  if(!ev) return false;
-  if(ev.kind === 'link') return /^https?:\/\/\S+$/i.test(String(ev.url || '').trim());
-  if(ev.kind === 'note') return String(ev.text || '').trim().length >= EV_NOTE_MIN;
-  return false;
-}
-function floorLeft(st){
-  var t = st && st.opened ? Date.parse(st.opened) : 0;
-  if(!t) return EV_FLOOR_MIN * 60000;
-  var left = t + EV_FLOOR_MIN * 60000 - Date.now();
-  return left > 0 ? left : 0;
-}
-function tasksAllDone(st, s){
-  var t = tasksOf(s);
-  if(!t.length) return false;
-  for(var j = 0; j < t.length; j++){ if(!(st.t && st.t[j])) return false; }
-  return true;
-}
-function milestoneProven(id, i, s){
-  var st = pStop(id, i);
-  if(!st || st.skip) return false;
-  return tasksAllDone(st, s) && evGood(st.ev) && floorLeft(st) === 0;
-}
-function stopDone(id,i,s){return milestoneProven(id,i,s)}
-function pathCount(r){var d=0,n=0;r.stops.forEach(function(s,i){if(s.type==='certificate')return;n++;if(stopDone(r.id,i,s))d++});return {done:d,total:n,pct:n?Math.round(d/n*100):0}}
+function stopDone(id,i,s){var st=pStop(id,i),t=tasksOf(s),all=true;
+  for(var j=0;j<t.length;j++){if(!(st.t&&st.t[j])){all=false;break}}
+  if(t.length)return all;return !!st.skip}
+function pathCount(r){var d=0;r.stops.forEach(function(s,i){if(stopDone(r.id,i,s))d++});return {done:d,total:r.stops.length,pct:Math.round(d/r.stops.length*100)}}
 function toggleTask(id,i,j){var st=pStop(id,i);st.t=st.t||{};st.t[j]=!st.t[j];setStop(id,i,st)}
 
 function header(){return '<header class="top"><a class="brand" href="/">ROADMAP<b>.</b></a><nav><a href="/">Explore</a><a href="/#paths">Learning paths</a><a href="/profile">Build your profile</a></nav></header>'}
@@ -76,15 +44,15 @@ function detail(id){
   var c=pathCount(r);
   var stops=r.stops.map(function(s,i){
     var done=stopDone(r.id,i,s),prev=i>0?stopDone(r.id,i-1,r.stops[i-1]):true,gated=!done&&!prev,tn=tasksOf(s).length;
-    return '<button class="stop '+(s.type==="certificate"?"certificate-stop":"")+(done?" stop-done":"")+(gated?" stop-gated":"")+'" data-stop="'+i+'"><span class="stop-num">'+(s.type==="certificate"?"★":String(i+1).padStart(2,"0"))+'</span><span class="stop-info"><small>'+(s.type==="certificate"?"CERTIFICATE MILESTONE":"MILESTONE "+String(i+1).padStart(2,"0"))+'</small><b>'+esc(s.title)+'</b><span>'+esc(s.type==="certificate"?(s.provider||"Certificate checkpoint"):s.skill)+'</span>'+(s.status?'<span class="pill pill-sm">'+esc(s.status)+'</span>':'')+(tn?'<span class="stop-tasks">'+(done?'✓ done · ':'')+tn+' task'+(tn===1?'':'s')+(gated?' · do the one before first':'')+'</span>':'')+'</span>'+(done?'<span class="stop-mark">✓</span>':(gated?'<span class="stop-gate">⏸</span>':''))+'<span class="arrow">↗</span></button>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")
+    return '<button class="stop '+(s.type==="certificate"?"certificate-stop":"")+(done?" stop-done":"")+(gated?" stop-gated":"")+'" data-stop="'+i+'"><span class="stop-num">'+(s.type==="certificate"?ic('award'):String(i+1).padStart(2,"0"))+'</span><span class="stop-info"><small>'+(s.type==="certificate"?"CERTIFICATE MILESTONE":"MILESTONE "+String(i+1).padStart(2,"0"))+'</small><b>'+esc(s.title)+'</b><span>'+esc(s.type==="certificate"?(s.provider||"Certificate checkpoint"):s.skill)+'</span>'+(s.status?'<span class="pill pill-sm">'+esc(s.status)+'</span>':'')+(tn?'<span class="stop-tasks">'+(done?ic('check')+' done · ':'')+tn+' task'+(tn===1?'':'s')+(gated?' · do the one before first':'')+'</span>':'')+'</span>'+(done?'<span class="stop-mark">'+ic('check')+'</span>':(gated?'<span class="stop-gate">'+ic('lock')+'</span>':''))+'<span class="arrow">'+ic('ext')+'</span></button>'+(s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")
   }).join("");
   var cta=c.pct===100
-    ? '<div class="cert-cta ready"><div><div class="eyebrow">PATH COMPLETE</div><b>'+esc(r.title)+' — every milestone proven.</b><p>Your ROADMAP certificate is unlocked. Put your name on it, then save or print it.</p></div><button class="primary" id="claim">Claim your certificate ↗</button></div>'
+    ? '<div class="cert-cta ready"><div><div class="eyebrow">PATH COMPLETE</div><b>'+esc(r.title)+' — every milestone proven.</b><p>Your ROADMAP certificate is unlocked. Put your name on it, then save or print it.</p></div><button class="primary" id="claim">Claim your certificate'+ic('ext')+'</button></div>'
     : '<div class="cert-cta"><div><div class="eyebrow">CERTIFICATE LOCKED</div><b>'+c.total+' milestones stand between you and it.</b><p>Every milestone has a short set of tasks. Finish them and the certificate unlocks here.</p></div><span class="cta-lock">'+c.done+' / '+c.total+'</span></div>';
   var projCta=(r.projects&&r.projects.length)?'<section class="prof-sec"><div class="eyebrow">THE PROJECTS THIS PATH GIVES YOU</div><h2>What you finish with.</h2><ul class="proj big">'+r.projects.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="prof-note">Build these well and this is when you are genuinely ready to work. They are the same work the milestones above ask for.</p></section>':'';
-  var profCta='<div class="prof-cta"><div class="pc-art"><svg viewBox="0 0 120 88" width="120" height="88" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="120" height="88" fill="#ffffff" stroke="#cfd8d0" stroke-width="2"/><rect x="8" y="10" width="28" height="28" fill="#eef3ee"/><rect x="16" y="16" width="12" height="12" fill="#08c99a"/><rect x="12" y="30" width="20" height="6" fill="#9fb3a6"/><rect x="44" y="12" width="56" height="7" fill="#cfd8d0"/><rect x="44" y="26" width="60" height="5" fill="#e3e8e2"/><rect x="44" y="36" width="44" height="5" fill="#e3e8e2"/><rect x="44" y="52" width="34" height="11" fill="#08c99a"/><rect x="82" y="52" width="22" height="11" fill="#e3e8e2"/><rect x="8" y="62" width="28" height="5" fill="#e3e8e2"/><rect x="8" y="72" width="46" height="5" fill="#e3e8e2"/><rect x="60" y="72" width="22" height="5" fill="#08c99a" opacity="0.55"/></svg></div><div class="pc-body"><div class="eyebrow">NEXT STEP</div><b>Path done. Now the profile.</b><p>The certificate proves the path. The profile is what gets you the interview: a headline, three lines about you, two projects with links. One evening to start it.</p></div><a class="primary" href="/profile">Start your profile \u2197</a></div>';
-  $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">← All roadmaps</a><div class="detail-head"><div><div class="eyebrow">'+esc(r.category)+' / LEARNING PATH</div><h1>'+esc(r.title)+'</h1><p>'+esc(r.description)+'</p><p><b>'+esc(r.level)+'</b> · '+esc(r.duration)+' · '+r.stops.length+(r.stops.length===1?' milestone':' milestones')+'</p></div><div class="outcome"><b>YOUR DESTINATION</b>'+esc(r.outcome)+'</div></div>'+
-  (r.source?'<div class="src-big">Roadmap by <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+' ↗</a> · steps and links as published by Elzero'+(r.statusLabel?' <span class="pill">'+esc(r.statusLabel)+'</span>':'')+'</div>':'')+
+  var profCta='<div class="prof-cta"><div class="pc-art"><svg viewBox="0 0 120 88" width="120" height="88" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="120" height="88" fill="#ffffff" stroke="#cfd8d0" stroke-width="2"/><rect x="8" y="10" width="28" height="28" fill="#eef3ee"/><rect x="16" y="16" width="12" height="12" fill="#08c99a"/><rect x="12" y="30" width="20" height="6" fill="#9fb3a6"/><rect x="44" y="12" width="56" height="7" fill="#cfd8d0"/><rect x="44" y="26" width="60" height="5" fill="#e3e8e2"/><rect x="44" y="36" width="44" height="5" fill="#e3e8e2"/><rect x="44" y="52" width="34" height="11" fill="#08c99a"/><rect x="82" y="52" width="22" height="11" fill="#e3e8e2"/><rect x="8" y="62" width="28" height="5" fill="#e3e8e2"/><rect x="8" y="72" width="46" height="5" fill="#e3e8e2"/><rect x="60" y="72" width="22" height="5" fill="#08c99a" opacity="0.55"/></svg></div><div class="pc-body"><div class="eyebrow">NEXT STEP</div><b>Path done. Now the profile.</b><p>The certificate proves the path. The profile is what gets you the interview: a headline, three lines about you, two projects with links. One evening to start it.</p></div><a class="primary" href="/profile">Start your profile'+ic('ext')+'</a></div>';
+  $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><div class="detail-head"><div><div class="eyebrow">'+esc(r.category)+' / LEARNING PATH</div><h1>'+esc(r.title)+'</h1><p>'+esc(r.description)+'</p><p><b>'+esc(r.level)+'</b> · '+esc(r.duration)+' · '+r.stops.length+(r.stops.length===1?' milestone':' milestones')+'</p></div><div class="outcome"><b>YOUR DESTINATION</b>'+esc(r.outcome)+'</div></div>'+
+  (r.source?'<div class="src-big">Roadmap by <a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.name)+ic('ext')+'</a> · steps and links as published by Elzero'+(r.statusLabel?' <span class="pill">'+esc(r.statusLabel)+'</span>':'')+'</div>':'')+
   progressPanel(r)+
   (r.cover?'<div class="detail-cover"'+cover(r.cover,r.title+' cover art')+'></div>':'')+
   '<div class="map"><div class="map-road"></div><div class="stops">'+stops+'</div></div>'+cta+projCta+profCta+related(r)+'</main>'+footer();
@@ -103,43 +71,23 @@ function refresh(r){
 function gateLine(s){var p=s.portfolio||"something you can show";return "Skip it if you must — nothing is locked. Do it anyway: this is the milestone that turns the reading into "+esc(p)+"."}
 
 function tasksHTML(r,i,s){
-  var st=pStop(r.id,i),t=tasksOf(s),proven=milestoneProven(r.id,i,s),ev=st.ev||{},left=floorLeft(st);
-  var ticked=t.filter(function(_,j){return st.t&&st.t[j]}).length;
-  var why='';
-  if(!proven){
-    if(!t.length) why='This milestone has no task list, so the evidence below is what proves it.';
-    else if(ticked<t.length) why=ticked+' of '+t.length+' tasks ticked.';
-    else if(!evGood(ev)) why='All tasks ticked. One evidence item is still missing.';
-    else if(left>0) why='All tasks ticked and evidence saved. This milestone counts in '+Math.ceil(left/60000)+' minute'+(Math.ceil(left/60000)===1?'':'s')+'.';
-  }
-  var box='';
-  if(t.length){
-    box='<div class="task-list">'+t.map(function(x,j){return '<label class="task'+(st.t&&st.t[j]?' on':'')+'"><input type="checkbox" data-t="'+j+'"'+(st.t&&st.t[j]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join("")+'</div>';
-  }
-  var evBlock='<div class="ev-block"><div class="eyebrow">EVIDENCE FOR THIS MILESTONE</div>'+
-    '<p class="ev-note">One link to the work itself: the repo, the write-up, the lab profile, the deployed thing. If the work is private or you cannot link it, write a short note here instead ('+EV_NOTE_MIN+' characters or more); the note is stored with your certificate and shown on its verification page.</p>'+
-    '<input class="ev-url" type="url" inputmode="url" placeholder="https://…" value="'+esc(ev.kind==='link'?(ev.url||''):'')+'">'+
-    '<textarea class="ev-text" rows="3" placeholder="No link? Describe what you built and where it lives">'+esc(ev.kind==='note'?(ev.text||''):'')+'</textarea>'+
-    '<p class="ev-why">Why the wait: a milestone cannot count within '+EV_FLOOR_MIN+' minutes of first opening it. That is shorter than the smallest task in any path here, so a milestone marked done that fast was clicked, not done.</p>'+
-    '</div>';
-  return '<div class="tasks"><div class="eyebrow">PROVE IT — MILESTONE '+String(i+1).padStart(2,"0")+'</div><p class="gate-note">'+gateLine(s)+'</p>'+box+evBlock+
-    '<div class="task-foot">'+(proven?'<b class="ok">✓ Milestone proven</b>':'<span>'+esc(why)+'</span>')+'<button class="linkish" data-skip="1">'+(st.skip?'Un-skip this milestone':'Skip this milestone')+'</button></div></div>';
+  var st=pStop(r.id,i),t=tasksOf(s),done=stopDone(r.id,i,s);
+  if(!t.length)return '';
+  return '<div class="tasks"><div class="eyebrow">PROVE IT — MILESTONE '+String(i+1).padStart(2,"0")+'</div><p class="gate-note">'+gateLine(s)+'</p><div class="task-list">'+
+    t.map(function(x,j){return '<label class="task'+(st.t&&st.t[j]?' on':'')+'"><input type="checkbox" data-t="'+j+'"'+(st.t&&st.t[j]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join("")+
+    '</div><div class="task-foot">'+(done?'<b class="ok">'+ic('check')+' Milestone proven</b>':'<span>'+t.filter(function(_,j){return st.t&&st.t[j]}).length+' of '+t.length+' done</span>')+'<button class="linkish" data-skip="1">'+(done?'Mark as not done':'Skip the tasks and mark it done')+'</button></div></div>';
 }
 
 function showStop(r,i){
   window.__stopIdx=i;
-  var __st=pStop(r.id,i);
-  if(!__st.opened){__st.opened=new Date().toISOString();setStop(r.id,i,__st)}
   var s=r.stops[i],c=s.type==="certificate",m=document.createElement("div");m.className="modal-bg";
-  m.innerHTML='<section class="modal '+(c?"certificate-modal":"")+'"><button class="close">×</button><div class="eyebrow">'+(c?"SPECIAL CERTIFICATE CHECKPOINT":"MILESTONE "+String(i+1).padStart(2,"0"))+'</div><h2>'+esc(s.title)+'</h2>'+(c?'<div class="certificate-ribbon">CERTIFICATE UNLOCK</div>':'')+'<b>'+esc(c?(s.provider||"Certificate milestone"):s.skill)+'</b><p>'+esc(s.detail)+'</p><div class="facts">'+(c?'<div><small>ISSUED BY</small><p>'+esc(s.provider)+'</p></div><div><small>CERTIFICATE LINK</small><p>'+(s.certificateUrl?'<a href="'+esc(s.certificateUrl)+'" target="_blank">View certificate ↗</a>':'Not added')+'</p></div>':factsHTML(s))+'</div>'+
+  m.innerHTML='<section class="modal '+(c?"certificate-modal":"")+'"><button class="close">×</button><div class="eyebrow">'+(c?"SPECIAL CERTIFICATE CHECKPOINT":"MILESTONE "+String(i+1).padStart(2,"0"))+'</div><h2>'+esc(s.title)+'</h2>'+(c?'<div class="certificate-ribbon">CERTIFICATE UNLOCK</div>':'')+'<b>'+esc(c?(s.provider||"Certificate milestone"):s.skill)+'</b><p>'+esc(s.detail)+'</p><div class="facts">'+(c?'<div><small>ISSUED BY</small><p>'+esc(s.provider)+'</p></div><div><small>CERTIFICATE LINK</small><p>'+(s.certificateUrl?'<a href="'+esc(s.certificateUrl)+'" target="_blank">View certificate'+ic('ext')+'</a>':'Not added')+'</p></div>':factsHTML(s))+'</div>'+
   (s.certificate&&typeof s.certificate==="object"?certBadge(s.certificate):"")+
   tasksHTML(r,i,s)+
   '<div class="modal-actions">'+resourceLinks(s)+'<button class="filter" id="dismiss">Close</button></div></section>';
   m.onclick=function(e){if(e.target===m||e.target.closest(".close")||e.target.id==="dismiss")m.remove()};
   m.querySelectorAll("input[data-t]").forEach(function(cb){cb.onchange=function(){toggleTask(r.id,i,+cb.dataset.t);refresh(r)}});
-  var sk=m.querySelector("[data-skip]");if(sk)sk.onclick=function(){var st=pStop(r.id,i);st.skip=!st.skip;setStop(r.id,i,st);refresh(r)};
-  var eu=m.querySelector(".ev-url");if(eu)eu.onchange=function(){var st=pStop(r.id,i),v=eu.value.trim();st.ev=v?{kind:"link",url:v,at:new Date().toISOString()}:null;setStop(r.id,i,st);refresh(r)};
-  var et=m.querySelector(".ev-text");if(et)et.onchange=function(){var st=pStop(r.id,i),v=et.value.trim();st.ev=v?{kind:"note",text:v,at:new Date().toISOString()}:null;setStop(r.id,i,st);refresh(r)};
+  var sk=m.querySelector("[data-skip]");if(sk)sk.onclick=function(){var st=pStop(r.id,i);st.skip=!stopDone(r.id,i,s);if(st.skip){st.t={}}setStop(r.id,i,st);refresh(r)};
   document.body.append(m);
 }
 
@@ -160,7 +108,7 @@ function openCert(r){
      '<div class="cs-row"><div><small>DATE</small><span>'+esc(date)+'</span></div><div><small>CERTIFICATE ID</small><span>'+esc(id)+'</span></div><div><small>ISSUED BY</small><span>ROADMAP</span></div></div>'+
      '<div class="cs-foot">A ROADMAP completion certificate for this learning path. It is not an Oracle, CompTIA or Microsoft certification, and it is not affiliated with any of them.</div>'+
    '</div></div>'+
-   '<div class="cert-tools"><button class="primary" id="printCert">Print or save as PDF ↗</button><button class="filter" id="dismiss">Close</button></div></section>';
+   '<div class="cert-tools"><button class="primary" id="printCert">Print or save as PDF'+ic('ext')+'</button><button class="filter" id="dismiss">Close</button></div></section>';
   m.onclick=function(e){if(e.target===m||e.target.closest(".close")||e.target.id==="dismiss")m.remove()};
   document.body.append(m);
   var inp=m.querySelector("#certName");
@@ -182,7 +130,7 @@ function openProgressCode(r){
 }
 
 function renderProfile(p){
-  var h=header()+'<main class="detail"><a class="back" href="/">← All roadmaps</a><div class="prof-head"><div class="eyebrow">PROFILE</div><h1>Build your profile.</h1><p class="lead">'+esc(p.intro)+'</p></div>';
+  var h=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><div class="prof-head"><div class="eyebrow">PROFILE</div><h1>Build your profile.</h1><p class="lead">'+esc(p.intro)+'</p></div>';
   h+='<div class="prof-sec"><div class="eyebrow">01 · WHEN TO START</div><h2>When to open the profile.</h2></div>';
   h+='<div class="prof-grid">'+p.when.map(function(w){return '<div class="prof-card"><small>'+esc(w.at)+'</small><b>'+esc(w.title)+'</b><p>'+esc(w.body)+'</p></div>'}).join("")+'</div>';
   h+='<section class="prof-sec"><div class="eyebrow">02 · WHAT GOES IN IT</div><h2>The five parts, in the order to fill them.</h2><div class="prof-list">'+p.parts.map(function(x,i){return '<div class="prof-part"><span class="pp-num">'+String(i+1).padStart(2,"0")+'</span><div><b>'+esc(x.h)+'</b><p>'+esc(x.p)+'</p>'+(x.example?'<p class="eg">'+esc(x.example)+'</p>':'')+'</div></div>'}).join("")+'</div></section>';
@@ -190,7 +138,7 @@ function renderProfile(p){
   p.examples.forEach(function(g){
     h+='<div class="prof-field"><h3>'+esc(g.field)+'</h3>';
     g.people.forEach(function(x){
-      h+='<div class="prof-person"><div class="pp-head2"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+' ↗</a><span>'+esc(x.role)+'</span></div><ul>'+x.why.map(function(w){return '<li>'+esc(w)+'</li>'}).join("")+'</ul></div>';
+      h+='<div class="prof-person"><div class="pp-head2"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+ic('ext')+'</a><span>'+esc(x.role)+'</span></div><ul>'+x.why.map(function(w){return '<li>'+esc(w)+'</li>'}).join("")+'</ul></div>';
     });
     h+='</div>';
   });
@@ -210,14 +158,22 @@ function renderProfile(p){
 
 function profilePage(){
   document.title="Build your profile · ROADMAP";
-  $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">← All roadmaps</a><div class="eyebrow">PROFILE</div><h1>Build your profile.</h1><p class="lead">Loading…</p></main>'+footer();
-  fetch("/profile.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(renderProfile).catch(function(e){
+  $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><div class="eyebrow">PROFILE</div><h1>Build your profile.</h1><p class="lead">Loading…</p></main>'+footer();
+  fetch(LANG==="ar"?"/profile.ar.json":"/profile.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(renderProfile).catch(function(e){
     console.error("profile.json failed:",e);
-    $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">← All roadmaps</a><h1>Profile guidance could not load.</h1><p>Check your connection and refresh.</p></main>'+footer();
+    $("#app").innerHTML=header()+'<main class="detail"><a class="back" href="/">'+ic('back')+'All roadmaps</a><h1>Profile guidance could not load.</h1><p>Check your connection and refresh.</p></main>'+footer();
   });
 }
 
 function render(){if(path==="/profile")profilePage();else if(path.startsWith("/roadmap/"))detail(decodeURIComponent(path.split("/")[2]));else home()}
+/* ---- icons: Lucide (ISC) drawn inline as SVG, one set, no network request ---- */
+var IC={
+ ext:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+ back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ award:'<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>'};
+function ic(n,c){return '<svg class="ic ic-'+n+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+IC[n]+'</svg>'}
 /* ============ language: Arabic / English ============
    Additive layer. Nothing above this block changes, so the English site renders
    exactly as it did. On /ar pages (window.__RM_LANG === 'ar') or ?lang=ar the
@@ -232,7 +188,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "Find your way.": "اعرف طريقك.",
     "Build your future.": "وابني مستقبلك.",
     "Curated learning paths that turn big ambitions into clear next steps. Pick a direction, follow the road, and make every milestone count.": "مسارات تعلّم مرتّبة تحوّل الطموح الكبير لخطوات واضحة. اختر اتجاه، امشي على الطريق، وخلّي كل مرحلة تفرق.",
-    "Explore roadmaps ↗": "استكشف المسارات ↗",
+    "Explore roadmaps": "استكشف المسارات",
     "A MAP TO YOUR NEXT CHAPTER": "خريطة فصلك الجاي",
     "LEARN WITH PURPOSE": "اتعلّم بهدف",
     "BUILD REAL SKILLS": "ابني مهارة حقيقية",
@@ -242,12 +198,12 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "ALL": "الكل", "DEVELOPMENT": "تطوير", "MOBILE": "موبايل", "INFRA": "بنية تحتية",
     "AI": "ذكاء اصطناعي", "DATA": "بيانات", "SECURITY": "أمن", "DESIGN": "تصميم",
     "TESTING": "اختبار", "NETWORKS": "شبكات", "SYSTEMS": "أنظمة", "GAMES": "ألعاب", "BUSINESS": "أعمال",
-    "Explore path ↗": "ادخل المسار ↗",
+    "Explore path": "ادخل المسار",
     "MILESTONE": "مرحلة", "MILESTONES": "مراحل",
     "No roadmaps in this category yet.": "مفيش مسارات في التصنيف ده لسه.",
     "ROADMAP — FIND YOUR WAY.": "رود ماب - اعرف طريقك.",
     "BUILT ONE STEP AT A TIME.": "خطوة كل مرة.",
-    "← All roadmaps": "→ كل المسارات",
+    "All roadmaps": "كل المسارات",
     " / LEARNING PATH": " / مسار تعلّم",
     "YOUR DESTINATION": "اللي هتوصل له",
     "YOUR PROGRESS": "تقدّمك",
@@ -268,18 +224,18 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "CERTIFICATE UNLOCK": "فتح الشهادة",
     "ISSUED BY": "جهة الإصدار",
     "CERTIFICATE LINK": "لينك الشهادة",
-    "View certificate ↗": "شوف الشهادة ↗",
+    "View certificate": "شوف الشهادة",
     "Not added": "مش مضاف",
     "Close": "اقفل",
     "Skip the tasks and mark it done": "عدّي المهام وعلّمها خلصت",
     "Mark as not done": "رجّعها مش منجزة",
-    "✓ Milestone proven": "✓ المرحلة مُثبتة",
-    "✓ done · ": "✓ خلصت · ",
+    "Milestone proven": "المرحلة مُثبتة",
+    " done · ": " خلصت · ",
     " · do the one before first": " · اعمل اللي قبلها الأول",
     " task": " مهمة", " tasks": " مهام",
     "PATH COMPLETE": "المسار كامل",
     "CERTIFICATE LOCKED": "الشهادة مقفولة",
-    "Claim your certificate ↗": "استلم شهادتك ↗",
+    "Claim your certificate": "استلم شهادتك",
     "Your ROADMAP certificate is unlocked. Put your name on it, then save or print it.": "شهادة رود ماب اتفتحت. اكتب اسمك عليها، وبعدين احفظها أو اطبعها.",
     "Every milestone has a short set of tasks. Finish them and the certificate unlocks here.": "كل مرحلة فيها شوية مهام. خلّصها والشهادة تتفتح هنا.",
     "THE PROJECTS THIS PATH GIVES YOU": "المشاريع اللي المسار ده بيديهالك",
@@ -288,7 +244,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "NEXT STEP": "الخطوة الجاية",
     "Path done. Now the profile.": "خلصت المسار. دلوقتي البروفايل.",
     "The certificate proves the path. The profile is what gets you the interview: a headline, three lines about you, two projects with links. One evening to start it.": "الشهادة بتثبت إنك خلّصت المسار. البروفايل هو اللي بيجيب الإنترفيو: عنوان، تلات سطور عنك، مشروعين بلينكات. ليلة واحدة تبدأه.",
-    "Start your profile ↗": "ابدأ بروفايلك ↗",
+    "Start your profile": "ابدأ بروفايلك",
     "By": "من",
     "MORE COURSES COMING": "كورسات جاية",
     "MORE IN ": "كمان في ",
@@ -296,7 +252,29 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     "Content unavailable": "المحتوى مش متاح",
     "The roadmaps could not load.": "المسارات محمّلتش.",
     "Check your connection and refresh the page.": "اتأكد من النت وحدّث الصفحة.",
-    "Roadmap cover art": "غلاف المسار"
+    "Roadmap cover art": "غلاف المسار",
+    "PROFILE": "بروفايل",
+    "Build your profile.": "ابنِ بروفايلك.",
+    "When to open the profile.": "إمتى تفتح البروفايل.",
+    "The five parts, in the order to fill them.": "الخمس أجزاء، بترتيب تعبئتها.",
+    "What people in these fields actually do.": "الناس في المجالات دي بتعمل إيه فعلًا.",
+    "The projects that have to be finished first.": "المشاريع اللي لازم تخلص الأول.",
+    "Where to look, what to send, in what order.": "تدوّر فين، تبعت إيه، وبأي ترتيب.",
+    "If you only do five things.": "لو هتعمل خمس حاجات بس.",
+    "01 · WHEN TO START": "01 · إمتى تبدأ",
+    "02 · WHAT GOES IN IT": "02 · إيه اللي يدخل فيه",
+    "03 · REAL PROFILES": "03 · بروفايلات حقيقية",
+    "04 · PROJECTS TO FINISH FIRST": "04 · مشاريع تخلصها الأول",
+    "05 · APPLYING": "05 · التقديم",
+    "06 · THE SHORT VERSION": "06 · النسخة القصيرة",
+    "Loading…": "بيحمّل…",
+    "Profile guidance could not load.": "محتوى البروفايل ماجاش.",
+    "Check your connection and refresh.": "اتأكد من النت وحدّث الصفحة.",
+    "Copied": "اتنسخ",
+    "That code could not be read.": "الكود ده مش مقروء.",
+    "Saved in this browser only · export a code": "محفوظ في المتصفح ده بس · صدّر كود",
+    "Saved in this browser only": "محفوظ في المتصفح ده بس",
+    "Mark as done": "علّمها خلصت"
   };
   var RX = [
     [/^(\d+)\s*\/\s*(\d+)\s+milestones$/, "$1 / $2 مرحلة"],
@@ -337,8 +315,18 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
     return location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
   }
 
+  var TITLES = { 'ROADMAP — Find your way': 'رود ماب — اعرف طريقك',
+                 'Build your profile · ROADMAP': 'ابنِ بروفايلك · رود ماب' };
+  function fixTitle() {
+    if (LANG !== 'ar') return;
+    var t = document.title;
+    if (TITLES[t]) { document.title = TITLES[t]; return; }
+    if (/ · ROADMAP$/.test(t)) document.title = t.replace(/ · ROADMAP$/, ' · رود ماب');
+  }
+
   function translate(root) {
     if (!root || LANG !== 'ar') return;
+    fixTitle();
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
     while ((n = w.nextNode())) {
       var t = n.nodeValue;
@@ -371,7 +359,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
         .replace(/(\d+)\s+tasks\b/g, '$1 مهام')
         .replace(/(\d+)\s+task\b/g, '$1 مهمة')
         .replace(/do the one before first/g, 'اعمل اللي قبلها الأول')
-        .replace(/✓ done · /g, '✓ خلصت · ');
+                .replace(/ done · /g, ' خلصت · ');
       if (o2 !== t2) n2.nodeValue = o2;
     }
     todo.forEach(function (p) { p[0].nodeValue = p[1]; });
@@ -393,6 +381,7 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
   }
 
 
+
   /* ---- footer credit: made by BPC Core, his name, his accounts ---- */
   var BPC_URL = 'https://bpc-business-platform-core.vercel.app/';
   var LINKS = [
@@ -405,11 +394,11 @@ function render(){if(path==="/profile")profilePage();else if(path.startsWith("/r
       var label = l[0];
       if (ar && label === 'Portfolio') label = 'البورتفوليو';
       if (ar && label === 'WHAT IF on TikTok') label = 'WHAT IF على TikTok';
-      return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + label + ' \u2197</a>';
+      return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + label + ic('ext')+'</a>';
     }).join('<span class="credit-dot">\u00b7</span>');
     return '<div class="credit">' +
       '<div class="credit-line"><span class="credit-made">' + (ar ? 'صُنع بواسطة' : 'MADE BY') + '</span>' +
-      '<a class="credit-brand credit-brand-link" href="' + BPC_URL + '" target="_blank" rel="noopener">BPC<b>.</b><i>Core</i>\u2197</a></div>' +
+      '<a class="credit-brand credit-brand-link" href="' + BPC_URL + '" target="_blank" rel="noopener">BPC<b>.</b><i>Core</i>'+ic('ext')+'</a></div>' +
       '<div class="credit-name">' + (ar ? 'محمد أحمد' : 'Mohamed Ahmed') + '</div>' +
       '<div class="credit-links">' + links + '</div></div>';
   }
