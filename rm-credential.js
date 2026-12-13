@@ -54,9 +54,7 @@
         }
         var list = (vc.credentialSubject && vc.credentialSubject.evidence) || vc.evidence || [];
         if (!Array.isArray(list) || !list.length) return;
-        var host = document.getElementById('ev-list');
-        if (!host) return;
-        host.innerHTML = '<div class="eyebrow">' + L('THE EVIDENCE ON RECORD', 'الأدلة المسجّلة') + '</div>' +
+        evHtml = '<div class="eyebrow">' + L('THE EVIDENCE ON RECORD', 'الأدلة المسجّلة') + '</div>' +
           '<ul class="ev-list">' + list.map(function (e) {
             var label = esc(String(e.name || '').slice(0, 90));
             if (e.url) {
@@ -69,6 +67,9 @@
           }).join('') + '</ul>' +
           '<p class="verify-note">' + L('These are the items the holder attached to each milestone. The signature above covers this list, so it cannot be edited after issue.',
             'دي الحاجات اللي صاحب الشهادة ربطها بكل مرحلة. التوقيع اللي فوق بيغطي القايمة دي، فمش ممكن تتعدّل بعد الإصدار.') + '</p>';
+        /* the card may already be on screen, or it may render later: cover both */
+        var host = document.getElementById('ev-list');
+        if (host) host.innerHTML = evHtml;
       })
       .catch(function () { });
 
@@ -123,8 +124,7 @@
           '<div class="vrow"><small>' + L('Certificate ID', 'رقم الشهادة') + '</small><span>' + esc(rec.public_id) + '</span></div>' +
           '<div class="vrow"><small>' + L('Issued by', 'جهة الإصدار') + '</small><span>ROADMAP</span></div>' +
           '<div style="margin-top:18px"><div class="eyebrow">' + L('THE TWO CHECKS', 'الفحصين') + '</div>' + sigHtml + '</div>' +
-          evHtml +
-          '<div id="ev-list" style="margin-top:18px"></div>' +
+          '<div id="ev-list" style="margin-top:18px">' + evHtml + '</div>' +
           '<div class="modal-actions" style="margin-top:18px">' +
           '<a class="filter" href="/api/roadmap?op=credential&id=' + encodeURIComponent(publicId) + '">' + L('The credential file', 'ملف الشهادة') + '</a>' +
           '<a class="filter" href="/.well-known/roadmap-issuer.json">' + L('Issuer public keys', 'المفاتيح العامة للمُصدر') + '</a></div>' +
